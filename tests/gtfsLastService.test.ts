@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { findGtfsLastService } from "../shared/gtfs/lastService";
+import { findGtfsLastDeparture, findGtfsLastService } from "../shared/gtfs/lastService";
 import { useLineFrequencyTimetable } from "../src/features/line-map/useLineFrequencyTimetable";
 import type { GtfsLineTimetableResponse } from "../src/types/lineFrequencyTimetable";
 
@@ -12,6 +12,21 @@ const timetable: Pick<GtfsLineTimetableResponse, "status" | "stops" | "trips"> =
   ] }],
 };
 describe("shared GTFS last service", () => {
+  it("keeps the latest boardable departure to the exact destination, even after midnight", () => {
+    const [boarding, destination] = timetable.trips[0]!.calls;
+    const source = { ...timetable, stops: [...timetable.stops, { id: "other-branch", name: "Other branch" }],
+      trips: [
+        timetable.trips[0]!,
+        { id: "other", serviceDate: "20261013", calls: [{ ...boarding!, departure: 93000 }, { ...destination!, stopId: "other-branch" }] },
+        { id: "opposite", serviceDate: "20261013", calls: [destination!, { ...boarding!, departure: 95000 }] },
+        { id: "no-boarding", serviceDate: "20261013", calls: [{ ...boarding!, departure: 97000, pickupType: 1 }, destination!] },
+      ] };
+    expect(findGtfsLastDeparture(source, "station-a", "platform-b")).toEqual({ seconds: 90000, stopName: "A", destinationName: "B" });
+    expect(findGtfsLastDeparture(source, "station-a", "platform-b", 90099)).toBeUndefined();
+    expect(findGtfsLastDeparture(source, "station-a", "platform-b", 90100)?.seconds).toBe(90000);
+    expect(findGtfsLastDeparture(source, "station-a")).toMatchObject({ seconds: 93000, destinationName: "Other branch" });
+    expect(findGtfsLastDeparture(source, "station-a", "missing")).toBeUndefined();
+  });
   it("matches official parent and topology references and retains service hours beyond midnight", () => {
     expect(findGtfsLastService(timetable, "station-a")).toEqual({ seconds: 90000, stopName: "A" });
     expect(findGtfsLastService(timetable, "123")).toEqual({ seconds: 90000, stopName: "A" });

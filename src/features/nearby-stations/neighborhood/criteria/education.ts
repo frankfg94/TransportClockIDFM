@@ -70,6 +70,7 @@ function buildEducationGroupFacts(establishments: readonly ScoredPlace[]): Neigh
       polarity: "positive",
       family: `education:${definition.id}`,
       priority: definition.priority,
+      educationPlaces: group,
       values: {
         establishments: group.map(formatEducationPlaceLabel).join(" · "),
         count: group.length,

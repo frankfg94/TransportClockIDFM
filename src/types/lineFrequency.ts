@@ -42,6 +42,8 @@ export interface GtfsLineFrequencyResponse {
   sections: FrequencySection[];
   /** Local station summaries used when a nearby score has a station target. */
   stations?: FrequencyStation[];
+  /** Station used by the nearby Verdict projection. */
+  selectedStationId?: string;
   stationCount: number;
   sampledStationCount: number;
 }

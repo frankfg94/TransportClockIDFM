@@ -3,12 +3,24 @@ import { describe, expect, it } from "vitest";
 import type { GlobalMapLine, GlobalMapPath, GlobalMapStation } from "../src/features/transport-map/contracts/manifest";
 import type { TransportMapNetwork } from "../src/features/transport-map/contracts/network";
 import type { NeighborhoodScoreResult } from "../src/features/nearby-stations/neighborhood/contracts";
-import { boundsAroundPoint, collectVerdictGreenReferences, collectVerdictHeavyAccess, groupVerdictHeavyStations, verdictPdfBusTermini, projectVerdictPdfStation, createRadiusGeometry,
+import { boundsAroundPoint, collectVerdictCanopyReferences, collectVerdictGreenReferences, collectVerdictHeavyAccess, groupVerdictHeavyStations, verdictPdfBusTermini, projectVerdictPdfStation, placeVerdictPdfCallout, createRadiusGeometry,
+  mergeCommerceLegendCategories,
   createVerdictPdfStationFeatures, createVerdictPdfTransitFeatures, createVerdictPdfTransitLegend } from "../src/features/nearby-stations/verdictPdfMaps";
 import { buildNearbyNoiseWmsUrl } from "../src/features/nearby-stations/useNearbyNoiseWms";
 import { lonLatToWorld } from "../src/features/transport-map/geo/coordinateKernel";
 
 describe("Verdict PDF map data", () => {
+  it("merges commerce legend rows by localized label while keeping walk bands separate", () => {
+    const merged = mergeCommerceLegendCategories([
+      { id: "locksmith", labelKey: "nearbyStations.placeTypes.locksmith", iconId: "key", color: "#2244aa", count: 2, band: 5 },
+      { id: "key-cutter", labelKey: "nearbyStations.placeTypes.service", iconId: "store", color: "#2244aa", count: 3, band: 5 },
+      { id: "city-locksmith", labelKey: "nearbyStations.placeTypes.locksmith", iconId: "key", color: "#2244aa", count: 4 },
+    ], () => "Serrurerie");
+    expect(merged.map(({ id, count }) => [id, count])).toEqual([
+      ["5:serrurerie", 5], ["all:serrurerie", 4],
+    ]);
+  });
+
   it("collects each cited park or woodland once and skips canopy-wide references", () => {
     const park = { scope: "park", id: "way:100", version: "v1" } as const;
     const woodland = { scope: "woodland", id: "forest:200", lat: 48.8, lon: 2.3, version: "v1" } as const;
@@ -18,6 +30,23 @@ describe("Verdict PDF map data", () => {
         neutralFacts: [{ greenMap: { scope: "commune", code: "92019", version: "v1" } }] }],
     } as unknown as NeighborhoodScoreResult;
     expect(collectVerdictGreenReferences(result)).toEqual([{ reference: park, name: "Parc" }, { reference: woodland, name: "Bois" }]);
+  });
+
+  it("collects distinct address and commune canopy references with their source and measurement period", () => {
+    const address = { scope: "address", lat: 48.8, lon: 2.3, version: "v2" } as const;
+    const commune = { scope: "commune", code: "92019", version: "v2" } as const;
+    const fact = (id: string, kind: string, reference: typeof address | typeof commune, percent: number) => ({
+      id, kind, greenMap: reference, labelValues: { percent, period: "2024" },
+      evidence: { sourceName: "IGN", sourceUrl: "https://example.test/nature", referencePeriod: "2024" },
+    });
+    const result = {
+      categories: [{ positiveFacts: [fact("address", "addressCanopy", address, 18)], neutralFacts: [fact("city", "cityGreenDensity", commune, 31)] }],
+      positiveFacts: [], neutralFacts: [],
+    } as unknown as NeighborhoodScoreResult;
+    expect(collectVerdictCanopyReferences(result)).toEqual([
+      { reference: address, name: "", sourceName: "IGN", sourceUrl: "https://example.test/nature", period: "2024", percentage: 18 },
+      { reference: commune, name: "", sourceName: "IGN", sourceUrl: "https://example.test/nature", period: "2024", percentage: 31 },
+    ]);
   });
 
   it("lists only termini reachable by boarding the bus at the selected stop", () => {
@@ -83,6 +112,39 @@ describe("Verdict PDF map data", () => {
     expect(point.angle).toBeLessThan(-90);
     const inside = { x: 50, y: 100 };
     expect(projectVerdictPdfStation(inside, { x: 350, y: 450 }, 700, 600).anchor).toEqual(inside);
+  });
+
+  it("keeps a bottom-edge callout beside its projected anchor when the inward slot is blocked", () => {
+    const station = { x: 420, y: 900 };
+    const origin = { x: 350, y: 300 };
+    const projected = projectVerdictPdfStation(station, origin, 700, 600);
+    const placement = placeVerdictPdfCallout(projected.anchor, 700, 600, 160, 58, [
+      { x: projected.anchor.x - 80, y: projected.anchor.y - 67, width: 160, height: 58 },
+    ]);
+    expect(projected.outside).toBe(true);
+    expect(projected.anchor.y).toBe(588);
+    expect(placement).toBeDefined();
+    expect(placement!.rect.x).toBeGreaterThanOrEqual(6);
+    expect(placement!.rect.y).toBeGreaterThanOrEqual(6);
+    expect(placement!.rect.x + placement!.rect.width).toBeLessThanOrEqual(694);
+    expect(placement!.rect.y + placement!.rect.height).toBeLessThanOrEqual(594);
+    expect(placement!.leaderLength).toBeLessThan(190);
+    expect(placement!.rect.x >= projected.anchor.x - 80 && placement!.rect.x <= projected.anchor.x + 80).toBe(false);
+    expect(projectVerdictPdfStation(station, origin, 700, 600)).toEqual(projected);
+  });
+
+  it("keeps a corner callout entirely inside the map frame", () => {
+    const projected = projectVerdictPdfStation({ x: -500, y: -400 }, { x: 350, y: 300 }, 700, 600);
+    const placement = placeVerdictPdfCallout(projected.anchor, 700, 600, 180, 62);
+    expect(projected.anchor.x).toBeGreaterThanOrEqual(12);
+    expect(projected.anchor.x).toBeLessThan(30);
+    expect(projected.anchor.y).toBeGreaterThanOrEqual(12);
+    expect(projected.anchor.y).toBeLessThan(30);
+    expect(placement).toBeDefined();
+    expect(placement!.rect.x).toBeGreaterThanOrEqual(6);
+    expect(placement!.rect.y).toBeGreaterThanOrEqual(6);
+    expect(placement!.rect.x + placement!.rect.width).toBeLessThanOrEqual(694);
+    expect(placement!.rect.y + placement!.rect.height).toBeLessThanOrEqual(594);
   });
 
   it("builds a 1 km report frame and a closed radius outline around the address", () => {

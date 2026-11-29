@@ -220,7 +220,7 @@ async function* dayConnections(event: Context, manifest: GtfsManifest, index: Gt
       if (!index.stops[from] || !index.stops[to] || !trip || arrival < departure) throw new Error("Invalid GTFS connection");
       let section: NearbyJourneySection | undefined;
       batch.push({ from, to, departure, arrival, routeId: line.id, tripId: trip.name, tripKey: trip.key, pickup: flags & 3, dropOff: (flags >> 2) & 3, last: Boolean(flags & 16),
-        get section() { return section ??= { type: "public_transport", timingSource: "schedule", mode: line.mode.toLowerCase(), lineMode: line.mode, lineId: line.id, lineCode: line.code, lineColor: line.color,
+        get section() { return section ??= { type: "public_transport", stopCount: 1, timingSource: "schedule", mode: line.mode.toLowerCase(), lineMode: line.mode, lineId: line.id, lineCode: line.code, lineColor: line.color,
           durationSeconds: arrival - departure,
           vehicleJourneyId: `${day}:${trip.name}`, direction: trip.headsign, mission: trip.headsign, fromStopPointId: index.stops[from]!.id, toStopPointId: index.stops[to]!.id,
           fromStopAreaId: index.stops[from]!.parentId, toStopAreaId: index.stops[to]!.parentId,

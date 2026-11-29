@@ -1,345 +1,558 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from "vue";
+import { RefreshCw, SlidersHorizontal } from "lucide-vue-next";
 import TransitBoard from "../../components/TransitBoard.vue";
 import { useUserGeolocation } from "../../composables/useUserGeolocation";
-import { useNearbyStations } from "../nearby-stations/useNearbyStations";
-import { createBoardFromDraft, createFallbackDirectionGroup } from "../../services/boardBuilder";
+import { getCoordinatesDistanceMeters } from "../../services/distance";
 import { fetchBoardDepartures, fetchDirectionGroupsForStation, searchLineStations } from "../../services/idfm";
 import { idfmLineToSiriRef } from "../../services/idfmStopReferences";
+import { createBoardFromDraft, createFallbackDirectionGroup } from "../../services/boardBuilder";
 import { getNearbyWalkingRouteMatrix } from "../../services/nearbyWalkingRoutes";
-import { getCoordinatesDistanceMeters } from "../../services/distance";
-import { toDashboardLineOption } from "../transport-map/adapters/dashboard";
-import { normalizeStationLabel } from "../nearby-stations/nearbyStationSchedules";
 import type { TransitBoardConfig, BoardDeparturesResult, Departure, DirectionDepartureGroup, StationSearchOption } from "../../types/transit";
-import type { NearbyWalkingRoute } from "../nearby-stations/nearbyWalkingRoutes";
 import { useI18n } from "../../i18n";
 import { filterTerminalOnly } from "../app-settings/appSettings";
-import { collectAutoDashboardCandidates, type AutoDashboardCandidate } from "./candidates";
-import { AutoDashboardStabilizer, isAutoDashboardEligible } from "./eligibility";
+import { normalizeStationLabel } from "../nearby-stations/nearbyStationSchedules";
+import { useNearbyStations } from "../nearby-stations/useNearbyStations";
+import type { NearbyWalkingRoute } from "../nearby-stations/nearbyWalkingRoutes";
+import { toDashboardLineOption } from "../transport-map/adapters/dashboard";
+import { collectAutoDashboardCandidates, selectAutoDashboardRouteStations, type AutoDashboardCandidate } from "./candidates";
+import { isAutoDashboardEligible } from "./eligibility";
+import { isAutoDashboardMovement, readAutoDashboardFix, walkingMetrics, type AutoDashboardFix } from "./position";
+import {
+  AUTO_DASHBOARD_MAX_RADIUS_METERS, AUTO_DASHBOARD_MODES, AUTO_DASHBOARD_RADII, DEFAULT_AUTO_DASHBOARD_DETECTION,
+  type AutoDashboardDetection, type AutoDashboardMode,
+} from "./detectionSettings";
 
-const emit = defineEmits<{ back: []; "show-pattern": [payload: { board: TransitBoardConfig; directionGroup: DirectionDepartureGroup; departure: Departure }] }>();
+const emit = defineEmits<{
+  back: [];
+  "update:detection": [detection: AutoDashboardDetection];
+  "show-pattern": [payload: { board: TransitBoardConfig; directionGroup: DirectionDepartureGroup; departure: Departure }];
+}>();
 const props = withDefaults(defineProps<{
   displayMode?: "grid" | "list";
   closedSummaryMode?: "last" | "next";
   terminalDirectionsOnly?: boolean;
   maxDeparturesPerDirection?: "default" | 1 | 2 | 3 | 4 | 6 | 8 | 10;
-}>(), { displayMode: "grid", closedSummaryMode: "last", terminalDirectionsOnly: false, maxDeparturesPerDirection: "default" });
-const { t } = useI18n();
+  detection?: AutoDashboardDetection;
+}>(), {
+  displayMode: "grid", closedSummaryMode: "last", terminalDirectionsOnly: false,
+  maxDeparturesPerDirection: "default", detection: () => DEFAULT_AUTO_DASHBOARD_DETECTION,
+});
+const { t, n } = useI18n();
 const location = useUserGeolocation({ autoStart: false });
-const nearby = useNearbyStations({ stationCatalog: "full" });
-nearby.radius.value = 1500;
+const nearby = useNearbyStations({ stationCatalog: "full", maxRadiusMeters: AUTO_DASHBOARD_MAX_RADIUS_METERS, rescanOnFilterChange: false });
 nearby.clusterGroupingDistanceMeters.value = 0;
+
+const MAX_CARDS = 12;
+const MAX_BOARD_CANDIDATES = 24;
+const FIX_MAX_AGE_MS = 60_000;
 
 interface Card {
   candidate: AutoDashboardCandidate;
   board: TransitBoardConfig;
   route: NearbyWalkingRoute;
+  origin: AutoDashboardFix;
   result?: BoardDeparturesResult;
   loading: boolean;
   error?: string;
   updatedAt?: Date;
   collapsed: string[];
 }
+
 const cards = ref<Card[]>([]);
+const validPosition = ref<AutoDashboardFix>();
 const loading = ref(false);
-const partial = ref(false);
+const scanComplete = ref(false);
 const scanError = ref(false);
-const limitReached = ref(false);
-const stabilizer = new AutoDashboardStabilizer();
+const partial = ref(false);
+const settingsOpen = ref(false);
+const settingsId = useId();
+const radiusControl = ref<HTMLSelectElement>();
 const boardCache = new Map<string, TransitBoardConfig>();
-const routeCache = new Map<string, { at: number; routes: NearbyWalkingRoute[] }>();
-let generation = 0;
-let controller: AbortController | undefined;
-let timer: ReturnType<typeof setTimeout> | undefined;
+const departureController = new AbortController();
+let activeScan: AbortController | undefined;
+let lastOrigin: AutoDashboardFix | undefined;
+let lastFixTimestamp = 0;
+let forceRequested = false;
 let refreshTimer: ReturnType<typeof setInterval> | undefined;
 let positionTimer: ReturnType<typeof setInterval> | undefined;
-let lastScanAt = 0;
-let lastOrigin: { lat: number; lon: number } | undefined;
-let lastFixTimestamp = 0;
-let disposed = false;
-let departuresRefreshing = false;
+let fixExpiry: ReturnType<typeof setTimeout> | undefined;
 let activationRequested = false;
 
-const validPosition = computed(() => {
-  const point = location.coordinates.value;
-  if (!point || location.isStale.value || !location.isAuthorized.value) return undefined;
-  if (point.accuracy !== null && point.accuracy > 100) return undefined;
-  if (Date.now() - point.timestamp > 60_000) return undefined;
-  return { lat: point.latitude, lon: point.longitude, timestamp: point.timestamp, accuracy: point.accuracy };
-});
-
+const permission = computed(() => location.permissionState.value);
+const locating = computed(() => !validPosition.value && location.isLoading.value);
+const searching = computed(() => loading.value || locating.value);
+const showRadar = computed(() => !cards.value.length && permission.value !== "denied" &&
+  permission.value !== "unsupported" && (loading.value || locating.value || permission.value === "checking"));
 const message = computed(() => {
-  if (location.permissionState.value === "unsupported") return t("autoDashboard.unsupported");
-  if (location.permissionState.value === "denied") return t("autoDashboard.denied");
-  if (!validPosition.value && (location.isLoading.value || location.permissionState.value === "checking")) {
-    return t("autoDashboard.permissionLoading");
-  }
-  if (
-    location.permissionState.value === "prompt" ||
-    location.permissionState.value === "unknown"
-  ) return t("autoDashboard.permissionRequest");
-  if (!validPosition.value) return t("autoDashboard.noPosition");
-  if (scanError.value) return t("autoDashboard.scanError");
+  if (permission.value === "unsupported") return t("autoDashboard.unsupported");
+  if (permission.value === "denied") return t("autoDashboard.denied");
+  if (permission.value === "checking") return t("autoDashboard.permissionLoading");
+  if (locating.value) return t(activationRequested && !location.isAuthorized.value && permission.value !== "granted"
+    ? "autoDashboard.permissionLoading" : "autoDashboard.positionLoading");
+  if (permission.value === "prompt" || permission.value === "unknown") return t("autoDashboard.permissionRequest");
+  if (!validPosition.value) return t(location.error.value ? "autoDashboard.positionError" : "autoDashboard.noPosition");
   if (loading.value) return t("autoDashboard.loading");
-  if (cards.value.length === 0) return t(partial.value ? "autoDashboard.emptyPartial" : "autoDashboard.empty");
+  if (scanError.value) return t("autoDashboard.scanError");
+  if (scanComplete.value && !cards.value.length) return t(partial.value ? "autoDashboard.emptyPartial" : "autoDashboard.empty");
   return "";
 });
 
-function invalidate(): void {
-  generation += 1;
-  controller?.abort();
-  controller = undefined;
-  if (timer !== undefined) clearTimeout(timer);
-  timer = undefined;
-  loading.value = false;
-}
+const confirmedEmpty = computed(() =>
+  scanComplete.value && !!validPosition.value && !loading.value && !scanError.value && !cards.value.length,
+);
 
-function scheduleScan(force = false): void {
+function requestScan(force = false): void {
+  if (force) {
+    forceRequested = true;
+    activeScan?.abort();
+    if (activeScan) nearby.cancelStationScan();
+  }
   const point = validPosition.value;
-  if (!point || document.hidden || disposed) return;
-  const moved = !lastOrigin || getCoordinatesDistanceMeters(lastOrigin.lat, lastOrigin.lon, point.lat, point.lon)
-    >= Math.max(30, Math.min(100, point.accuracy ?? 30));
-  if (loading.value && !moved) return;
-  if (!force && !moved && controller && !stabilizer.hasPending) return;
-  if (!force && stabilizer.hasPending && !moved && point.timestamp === lastFixTimestamp) return;
-  invalidate();
-  const delay = Math.max(0, lastScanAt + 30_000 - Date.now());
-  timer = setTimeout(() => { timer = undefined; void scan(); }, delay);
-}
-
-async function scan(): Promise<void> {
-  const point = validPosition.value;
-  if (!point || document.hidden || disposed) return;
-  const request = ++generation;
-  const currentController = new AbortController();
-  controller = currentController;
-  const current = () => !disposed && !document.hidden && generation === request && !currentController.signal.aborted;
-  lastScanAt = Date.now();
-  lastOrigin = { lat: point.lat, lon: point.lon };
-  lastFixTimestamp = point.timestamp;
+  if (departureController.signal.aborted || activeScan || !point || document.hidden || !location.isAuthorized.value) return;
+  if (Date.now() - point.timestamp >= FIX_MAX_AGE_MS) return;
+  if (!forceRequested && lastOrigin && !isAutoDashboardMovement(lastOrigin, point)) return;
+  forceRequested = false;
+  lastOrigin = point;
+  const controller = new AbortController();
+  activeScan = controller;
   loading.value = true;
   scanError.value = false;
+  partial.value = false;
+  void scan(point, props.detection, controller.signal).finally(() => {
+    if (activeScan !== controller) return;
+    activeScan = undefined;
+    // Read the latest accepted fix on handover. Intermediate fixes never queue.
+    requestScan();
+    if (!activeScan) loading.value = false;
+  });
+}
+
+async function scan(origin: AutoDashboardFix, detection: AutoDashboardDetection, signal: AbortSignal): Promise<void> {
+  const current = () => {
+    if (signal.aborted || departureController.signal.aborted || !location.isAuthorized.value) return false;
+    const latest = validPosition.value;
+    return !latest || !isAutoDashboardMovement(origin, latest);
+  };
+
   try {
-    await nearby.selectPlace({ lat: point.lat, lon: point.lon, provider: "device", label: "AUTO" });
+    nearby.radius.value = detection.radiusMeters;
+    await nearby.selectPlace({ lat: origin.lat, lon: origin.lon, provider: "device", label: "AUTO" });
     if (!current()) return;
-    if (nearby.error.value) throw new Error("station scan failed");
-    const candidates = collectAutoDashboardCandidates(nearby.stations.value, point, 1500);
-    const oldIds = new Set(cards.value.map((card) => card.candidate.station.id));
-    const stations = [...new Map(candidates.map((candidate) => [candidate.station.id, candidate.station])).values()];
-    stations.sort((a, b) => Number(oldIds.has(b.id)) - Number(oldIds.has(a.id)) ||
-      getCoordinatesDistanceMeters(point.lat, point.lon, a.lat, a.lon) - getCoordinatesDistanceMeters(point.lat, point.lon, b.lat, b.lon));
-    limitReached.value = stations.length > 64;
-    const selectedStations = stations.slice(0, 64);
-    const cacheKey = `${point.lat.toFixed(5)},${point.lon.toFixed(5)}:${selectedStations.map((station) => station.id).join("|")}`;
-    const cached = routeCache.get(cacheKey);
-    const routes = cached && Date.now() - cached.at < 60_000 ? cached.routes : await getNearbyWalkingRouteMatrix(
-      point, selectedStations.map((station) => ({ id: station.id, lat: station.lat, lon: station.lon })),
-      currentController.signal, "preferred", { persistentCache: false },
-    );
+    if (nearby.error.value) throw new Error("Station catalog unavailable");
+    const candidates = collectAutoDashboardCandidates(nearby.stations.value, origin, detection.radiusMeters);
+    const oldStations = new Set(cards.value.map((card) => card.candidate.station.id));
+    const destinations = selectAutoDashboardRouteStations(candidates, oldStations);
+    const point = { lat: origin.lat, lon: origin.lon };
+    // ORS handles the whole batch in one call. The preferred provider can
+    // fan out per stop, so use it only for the closest unresolved destinations.
+    const routes = await getNearbyWalkingRouteMatrix(point, destinations, signal, "ors-only", { persistentCache: false });
     if (!current()) return;
-    if (!cached || Date.now() - cached.at >= 60_000) {
-      if (routeCache.size >= 4) routeCache.delete(routeCache.keys().next().value!);
-      routeCache.set(cacheKey, { at: Date.now(), routes });
+    const routesByStation = new Map(routes.map((route) => [route.id, route]));
+    const unresolved = destinations.filter(({ id }) => {
+      const route = routesByStation.get(id);
+      return !route || route.fallback || route.provider === "straight-line";
+    }).slice(0, 8);
+    if (unresolved.length) {
+      const refined = await getNearbyWalkingRouteMatrix(point, unresolved, signal, "preferred", { persistentCache: false });
+      if (!current()) return;
+      for (const route of refined) routesByStation.set(route.id, route);
     }
-    const byStation = new Map(routes.map((route) => [route.id, route]));
-    const observations = new Map<string, boolean | undefined>();
-    for (const candidate of candidates) {
-      const route = byStation.get(candidate.station.id);
-      observations.set(candidate.key, route ? isAutoDashboardEligible(candidate.line.mode, route.durationSeconds) : undefined);
-    }
-    const accepted = stabilizer.update(observations);
-    partial.value = routes.some((route) => route.fallback || route.provider === "straight-line") || limitReached.value || byStation.size < selectedStations.length;
-    const previous = new Map(cards.value.map((card) => [card.candidate.key, card]));
-    const known = new Map(candidates.map((candidate) => [candidate.key, candidate]));
-    // Keep a previous card during its confirmation window or a missing route.
-    // Its old walking time is temporary; the displayed straight-line distance
-    // continues to use the latest position.
-    for (const card of cards.value) if (!known.has(card.candidate.key)) known.set(card.candidate.key, card.candidate);
-    const routeFor = (candidate: AutoDashboardCandidate) => byStation.get(candidate.station.id) ?? previous.get(candidate.key)?.route;
-    const selected = [...known.values()].filter((candidate) => accepted.has(candidate.key) && routeFor(candidate))
-      .sort((a, b) => routeFor(a)!.durationSeconds - routeFor(b)!.durationSeconds || a.key.localeCompare(b.key))
-      .slice(0, 12);
-    const next: Card[] = [];
-    const stationsByLine = new Map<string, Promise<StationSearchOption[]>>();
-    // Direction discovery is bounded to three concurrent requests and cached in memory.
+    partial.value = destinations.length < new Set(candidates.map(({ station }) => station.id)).size ||
+      routesByStation.size < destinations.length ||
+      [...routesByStation.values()].some((route) => route.fallback || route.provider === "straight-line");
+
+    const eligible = candidates.flatMap((candidate) => {
+      const route = routesByStation.get(candidate.station.id);
+      if (!route || !isAutoDashboardEligible(candidate.line.mode, route.durationSeconds, detection)) return [];
+      return [{ candidate, route }];
+    }).sort((a, b) => a.route.durationSeconds - b.route.durationSeconds ||
+      a.candidate.straightLineMeters - b.candidate.straightLineMeters ||
+      a.candidate.key.localeCompare(b.candidate.key));
+
+    const previous = new Map(cards.value.map((card) => [card.board.id, card]));
+    const previousByCandidate = new Map(cards.value.map((card) => [card.candidate.key, card]));
+    const resolved = new Map<string, { card: Card; rank: number }>();
+    const matchesByLine = new Map<string, Promise<StationSearchOption[]>>();
     let index = 0;
-    await Promise.all(Array.from({ length: Math.min(3, selected.length) }, async () => {
-      while (index < selected.length && current()) {
-        const candidate = selected[index++]!;
-        const line = toDashboardLineOption(candidate.line);
-        if (!line) continue;
-        let board = boardCache.get(candidate.key);
-        if (!board) {
-          let stations = stationsByLine.get(line.navitiaId);
-          if (!stations) {
-            stations = searchLineStations(line, "", { signal: currentController.signal });
-            stationsByLine.set(line.navitiaId, stations);
-          }
-          const source = candidate.station;
-          const label = normalizeStationLabel(source.name);
-          // Map quays and Navitia stop areas use different references.
-          // Only accept a single nearby stop with the same name on this line.
-          const matches = (await stations.catch(() => [])).filter((station) =>
-            station.scheduleStopAreaRef && station.lat !== undefined && station.lon !== undefined &&
-            normalizeStationLabel(station.label) === label &&
-            getCoordinatesDistanceMeters(source.lat, source.lon, station.lat, station.lon) <= 150,
-          );
-          if (!current()) return;
-          const station = matches.length === 1 ? matches[0] : undefined;
-          if (!station) {
-            partial.value = true;
-            continue;
-          }
-          const groups = await fetchDirectionGroupsForStation(line, station, { signal: currentController.signal })
-            .catch(() => { if (current()) partial.value = true; return [createFallbackDirectionGroup(station.label)]; });
-          if (!current()) return;
-          const resolvedGroups = groups.length ? groups : [createFallbackDirectionGroup(station.label)];
-          board = createBoardFromDraft({ family: line.family, line: { ...line, ref: idfmLineToSiriRef(line.ref) }, station }, resolvedGroups.map((group) =>
-            group.id === "all-directions" ? { ...group, label: t("autoDashboard.allDirections") } : group,
-          ));
-          board = { ...board, id: `auto-${board.id}` };
-          boardCache.set(candidate.key, board);
-        }
-        const old = previous.get(candidate.key);
-        next.push({ candidate, board, route: routeFor(candidate)!, result: old?.result,
-          loading: false, error: old?.error, updatedAt: old?.updatedAt, collapsed: old?.collapsed ?? [] });
+
+    // Publish each resolved card immediately. Keep existing cards on screen while
+    // other stop areas and directions are still resolving.
+    function publish(complete: boolean): void {
+      const next = [...resolved.values()].sort((a, b) => a.rank - b.rank).map(({ card }) => card);
+      if (!complete) {
+        const retained = cards.value.filter((card) => !resolved.has(card.board.id));
+        next.push(...retained);
+      }
+      cards.value = next.slice(0, MAX_CARDS);
+      for (const card of cards.value) {
+        if (!card.updatedAt && !card.error) void refreshCard(card);
+      }
+    }
+
+    await Promise.all(Array.from({ length: Math.min(3, eligible.length) }, async () => {
+      while (current() && index < Math.min(MAX_BOARD_CANDIDATES, eligible.length) && resolved.size < MAX_CARDS) {
+        const rank = index++;
+        const { candidate, route } = eligible[rank]!;
+        const freshBoard = await resolveBoard(candidate, matchesByLine, signal, current);
+        if (!current()) return;
+        if (!freshBoard) partial.value = true;
+        const board = freshBoard ?? previousByCandidate.get(candidate.key)?.board;
+        if (!board) continue;
+        const existing = resolved.get(board.id);
+        if (existing && existing.rank < rank) continue;
+        const card = existing?.card ?? previous.get(board.id) ?? reactive<Card>({
+          candidate, board, route, origin, collapsed: [], loading: false,
+        });
+        Object.assign(card, { candidate, board, route, origin });
+        resolved.set(board.id, { card, rank });
+        publish(false);
       }
     }));
     if (!current()) return;
-    const order = new Map(selected.map((candidate, position) => [candidate.key, position]));
-    cards.value = next.sort((a, b) => order.get(a.candidate.key)! - order.get(b.candidate.key)!);
-    void refreshDepartures(request, currentController.signal);
+    if (index >= MAX_BOARD_CANDIDATES && resolved.size < MAX_CARDS && index < eligible.length) partial.value = true;
+    publish(true);
+    scanComplete.value = true;
   } catch {
     if (current()) scanError.value = true;
-  } finally {
-    if (current()) {
-      loading.value = false;
-      // Confirm a boundary even when the OS suppresses stationary GPS updates.
-      if (stabilizer.hasPending) timer = setTimeout(() => { timer = undefined; scheduleScan(true); }, 30_000);
-    }
   }
 }
 
-async function refreshDepartures(request = generation, signal = controller?.signal): Promise<void> {
-  if (!signal || signal.aborted || document.hidden || !validPosition.value || departuresRefreshing) return;
-  departuresRefreshing = true;
+async function resolveBoard(
+  candidate: AutoDashboardCandidate,
+  matchesByLine: Map<string, Promise<StationSearchOption[]>>,
+  signal: AbortSignal,
+  current: () => boolean,
+): Promise<TransitBoardConfig | undefined> {
+  const cached = boardCache.get(candidate.key);
+  if (cached) return cached;
+  const line = toDashboardLineOption(candidate.line);
+  if (!line) return undefined;
+  let stations = matchesByLine.get(line.navitiaId);
+  if (!stations) {
+    stations = searchLineStations(line, "", { signal });
+    matchesByLine.set(line.navitiaId, stations);
+  }
+  const source = candidate.station;
+  const label = normalizeStationLabel(source.name);
+  // Keep the same-name, nearby and line-specific match. A map quay ID is
+  // not interchangeable with the official stop-area reference for departures.
+  const matches = (await stations.catch(() => [])).filter((station) =>
+    station.scheduleStopAreaRef && station.lat !== undefined && station.lon !== undefined &&
+    normalizeStationLabel(station.label) === label &&
+    getCoordinatesDistanceMeters(source.lat, source.lon, station.lat, station.lon) <= 150,
+  );
+  if (!current() || matches.length !== 1) return undefined;
+  const station = matches[0]!;
+  const groups = await fetchDirectionGroupsForStation(line, station, { signal }).catch(() => []);
+  if (!current()) return undefined;
+  const resolvedGroups = groups.length ? groups : [createFallbackDirectionGroup(station.label)];
+  const board = createBoardFromDraft(
+    { family: line.family, line: { ...line, ref: idfmLineToSiriRef(line.ref) }, station },
+    resolvedGroups.map((group) => group.id === "all-directions"
+      ? { ...group, label: t("autoDashboard.allDirections") } : group),
+  );
+  const result = { ...board, id: `auto-${board.id}` };
+  // Retry direction discovery on the next scan after a transient error.
+  if (groups.length) {
+    if (boardCache.size >= 256) boardCache.delete(boardCache.keys().next().value!);
+    boardCache.set(candidate.key, result);
+  }
+  return result;
+}
+
+async function refreshCard(card: Card): Promise<void> {
+  const signal = departureController.signal;
+  if (signal.aborted || document.hidden || card.loading) return;
+  const current = () => !signal.aborted && cards.value.includes(card);
+  card.loading = true;
+  try {
+    const board = typeof props.maxDeparturesPerDirection === "number"
+      ? { ...card.board, maxDeparturesPerDirection: props.maxDeparturesPerDirection } : card.board;
+    const result = await fetchBoardDepartures(board, {
+      signal,
+      onUpdate: (update) => { if (current()) card.result = update; },
+    });
+    if (!current()) return;
+    card.result = result;
+    card.error = undefined;
+    card.updatedAt = new Date();
+  } catch {
+    if (current()) card.error = t("autoDashboard.departuresError");
+  } finally {
+    card.loading = false;
+  }
+}
+
+async function refreshDepartures(): Promise<void> {
   const snapshot = cards.value;
   let index = 0;
-  try { await Promise.all(Array.from({ length: Math.min(3, snapshot.length) }, async () => {
-    while (index < snapshot.length && request === generation && !signal.aborted) {
+  await Promise.all(Array.from({ length: Math.min(3, snapshot.length) }, async () => {
+    while (index < snapshot.length && !document.hidden && !departureController.signal.aborted) {
       const card = snapshot[index++]!;
-      card.loading = true;
-      try {
-        const board = typeof props.maxDeparturesPerDirection === "number"
-          ? { ...card.board, maxDeparturesPerDirection: props.maxDeparturesPerDirection } : card.board;
-        const result = await fetchBoardDepartures(board, {
-          signal,
-          onUpdate: (update) => {
-            if (request === generation && !signal.aborted) card.result = update;
-          },
-        });
-        if (request !== generation || signal.aborted) return;
-        card.result = result;
-        card.error = undefined;
-        card.updatedAt = new Date();
-      } catch {
-        if (request === generation && !signal.aborted) card.error = t("autoDashboard.departuresError");
-      } finally {
-        card.loading = false;
-      }
+      if (cards.value.includes(card)) await refreshCard(card);
     }
-  })); } finally {
-    departuresRefreshing = false;
-    if (request !== generation && !loading.value && !disposed) void refreshDepartures();
-  }
+  }));
 }
 
-function currentDistance(card: Card): number {
+function walkingLabel(card: Card): string {
   const point = validPosition.value;
-  return point ? Math.round(getCoordinatesDistanceMeters(point.lat, point.lon, card.candidate.station.lat, card.candidate.station.lon)) : 0;
+  if (!point) return t("autoDashboard.walkingUnavailable");
+  const metrics = walkingMetrics(card.route, card.origin, point, card.candidate.station);
+  return t(metrics.straightLine ? "autoDashboard.straightDistance"
+    : metrics.estimated ? "autoDashboard.estimatedWalkingDistance" : "autoDashboard.walkingDistance",
+  { meters: n(metrics.meters), minutes: n(metrics.minutes) });
 }
 
 function toggle(card: Card, id: string): void {
-  card.collapsed = card.collapsed.includes(id) ? card.collapsed.filter((value) => value !== id) : [...card.collapsed, id];
+  card.collapsed = card.collapsed.includes(id)
+    ? card.collapsed.filter((value) => value !== id) : [...card.collapsed, id];
 }
 
 function onVisibility(): void {
-  if (document.hidden) invalidate();
-  else if (location.isAuthorized.value) scheduleScan(true);
+  if (document.hidden) return;
+  requestScan();
+  void refreshDepartures();
 }
+
 function activate(): void {
-  if (activationRequested || location.isLoading.value || location.permissionState.value === "checking") return;
-  if (location.permissionState.value === "granted") {
-    activationRequested = true;
-    void location.askGeolocation();
-  }
+  if (activationRequested || location.isLoading.value || permission.value !== "granted") return;
+  requestLocation();
 }
+
 function requestLocation(): void {
   activationRequested = true;
   void location.askGeolocation();
 }
-watch(() => location.coordinates.value, () => scheduleScan());
-watch([() => location.permissionState.value, () => location.isLoading.value], activate);
+
+function refresh(): void {
+  if (searching.value) return;
+  requestScan(true);
+  if (!validPosition.value) requestLocation();
+}
+
+function receiveFix(): void {
+  if (!location.isAuthorized.value) return;
+  const point = readAutoDashboardFix(location.coordinates.value, Date.now(), FIX_MAX_AGE_MS);
+  if (!point || point.timestamp < lastFixTimestamp) return;
+  lastFixTimestamp = point.timestamp;
+  validPosition.value = point;
+  if (fixExpiry !== undefined) clearTimeout(fixExpiry);
+  fixExpiry = setTimeout(() => { validPosition.value = undefined; }, FIX_MAX_AGE_MS - (Date.now() - point.timestamp));
+  requestScan();
+}
+
+async function widenSearch(): Promise<void> {
+  settingsOpen.value = true;
+  await nextTick();
+  radiusControl.value?.focus();
+}
+
+function changeRadius(event: Event): void {
+  emit("update:detection", { ...props.detection, radiusMeters: Number((event.target as HTMLSelectElement).value) });
+}
+
+function changeWalkingLimit(mode: AutoDashboardMode, event: Event): void {
+  const minutes = Number((event.target as HTMLSelectElement).value);
+  emit("update:detection", { ...props.detection, walkingMinutes: { ...props.detection.walkingMinutes, [mode]: minutes } });
+}
+
+function prepareLeavingCard(element: Element): void {
+  if (!(element instanceof HTMLElement)) return;
+  element.inert = true;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const { offsetLeft, offsetTop, offsetWidth, offsetHeight } = element;
+  Object.assign(element.style, {
+    left: `${offsetLeft}px`, top: `${offsetTop}px`, width: `${offsetWidth}px`, height: `${offsetHeight}px`,
+  });
+}
+
+watch(() => location.coordinates.value, receiveFix);
+watch([permission, () => location.isLoading.value], activate);
 watch(() => location.isAuthorized.value, (authorized) => {
-  if (!authorized) { invalidate(); cards.value = []; stabilizer.clear(); lastOrigin = undefined; }
+  if (authorized) {
+    receiveFix();
+    return;
+  }
+  activeScan?.abort();
+  nearby.cancelStationScan();
+  validPosition.value = undefined;
+  cards.value = [];
+  lastOrigin = undefined;
+  lastFixTimestamp = 0;
+  scanComplete.value = false;
 });
+watch(() => [props.detection.radiusMeters, ...AUTO_DASHBOARD_MODES.map((mode) => props.detection.walkingMinutes[mode])],
+  (next, previous) => { if (next.some((value, index) => value !== previous[index])) requestScan(true); });
+
 onMounted(() => {
   document.addEventListener("visibilitychange", onVisibility);
   activate();
-  refreshTimer = setInterval(() => { if (!loading.value) void refreshDepartures(); }, 60_000);
+  refreshTimer = setInterval(() => { void refreshDepartures(); }, 60_000);
   positionTimer = setInterval(() => {
     if (document.hidden || !location.isAuthorized.value || location.isLoading.value) return;
-    const fix = location.coordinates.value;
-    if (!fix || Date.now() - fix.timestamp >= 30_000) void location.refresh();
+    if (!validPosition.value || Date.now() - validPosition.value.timestamp >= 30_000) void location.refresh();
   }, 30_000);
 });
 onBeforeUnmount(() => {
-  disposed = true;
-  invalidate();
+  departureController.abort();
+  activeScan?.abort();
   if (refreshTimer !== undefined) clearInterval(refreshTimer);
   if (positionTimer !== undefined) clearInterval(positionTimer);
+  if (fixExpiry !== undefined) clearTimeout(fixExpiry);
   document.removeEventListener("visibilitychange", onVisibility);
-  routeCache.clear();
 });
 </script>
 
 <template>
-  <section class="auto-dashboard" aria-live="polite">
+  <section class="auto-dashboard">
     <div class="auto-dashboard__status">
-      <strong>{{ t("autoDashboard.title") }}</strong>
-      <p>{{ t("autoDashboard.explanation") }}</p>
-      <p v-if="message" role="status">{{ message }}</p>
-      <p v-if="partial && validPosition">{{ t("autoDashboard.partial") }}</p>
-      <button
-        v-if="!validPosition && !location.isLoading.value && location.permissionState.value !== 'unsupported'"
-        type="button"
-        class="button-secondary"
-        @click="requestLocation"
-      >
-        {{ t(location.permissionState.value === 'denied' ? "autoDashboard.retry" : "autoDashboard.requestLocation") }}
-      </button>
-      <button
-        v-if="validPosition && !loading && (scanError || (partial && !cards.length))"
-        type="button"
-        class="button-secondary"
-        @click="scheduleScan(true)"
-      >{{ t("autoDashboard.retryScan") }}</button>
-      <button type="button" class="button-secondary" @click="emit('back')">{{ t("autoDashboard.back") }}</button>
-    </div>
-    <div v-if="validPosition" class="boards-grid" :class="{ 'boards-grid--list': displayMode === 'list' }">
-      <div v-for="card in cards" :key="card.candidate.key" class="board-drag-item">
-        <p class="auto-dashboard__distance">{{ t(card.route.fallback || card.route.provider === 'straight-line' ? 'autoDashboard.straightDistance' : 'autoDashboard.walkingDistance', { meters: currentDistance(card), minutes: Math.ceil(card.route.durationSeconds / 60) }) }}</p>
-        <TransitBoard :board="card.board" :departures="card.result?.departures ?? []" :direction-groups="filterTerminalOnly(card.result?.directionGroups ?? [], terminalDirectionsOnly)" :collapsed-direction-ids="card.collapsed" :loading="card.loading" :error="card.error" :updated-at="card.updatedAt" :display-mode="displayMode" :closed-summary-mode="closedSummaryMode" :show-actions="false" :show-alarm-action="false" :show-station-change-action="false" @toggle-direction="toggle(card, $event)" @show-pattern="emit('show-pattern', $event)" />
+      <header class="auto-dashboard__header">
+        <strong>{{ t("autoDashboard.title") }}</strong>
+        <div class="auto-dashboard__actions">
+          <button
+            type="button" class="icon-button" :aria-label="t('autoDashboard.refresh')"
+            :title="t('autoDashboard.refresh')" :disabled="searching || permission === 'checking' || permission === 'unsupported'"
+            @click="refresh"
+          >
+            <RefreshCw :size="19" aria-hidden="true" :class="{ 'auto-dashboard__spinning': searching }" />
+          </button>
+          <button
+            type="button" class="icon-button" :aria-label="t('autoDashboard.detectionSettings')"
+            :title="t('autoDashboard.detectionSettings')" :aria-expanded="settingsOpen" :aria-controls="settingsId"
+            @click="settingsOpen = !settingsOpen"
+          >
+            <SlidersHorizontal :size="19" aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      <div v-show="settingsOpen" :id="settingsId" class="auto-dashboard__settings">
+        <label>
+          {{ t("autoDashboard.radius") }}
+          <select ref="radiusControl" :value="detection.radiusMeters" @change="changeRadius">
+            <option v-for="radius in AUTO_DASHBOARD_RADII" :key="radius" :value="radius">
+              {{ t("autoDashboard.meters", { meters: n(radius) }) }}
+            </option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>{{ t("autoDashboard.walkingLimits") }}</legend>
+          <label v-for="mode in AUTO_DASHBOARD_MODES" :key="mode">
+            {{ t(`autoDashboard.modes.${mode}`) }}
+            <select :value="detection.walkingMinutes[mode]" @change="changeWalkingLimit(mode, $event)">
+              <option v-for="minutes in 30" :key="minutes" :value="minutes">{{ n(minutes) }}</option>
+            </select>
+          </label>
+        </fieldset>
+        <button type="button" class="button-secondary" @click="emit('update:detection', DEFAULT_AUTO_DASHBOARD_DETECTION)">
+          {{ t("autoDashboard.resetDetection") }}
+        </button>
+      </div>
+
+      <div class="auto-dashboard__feedback" :class="{ 'auto-dashboard__feedback--radar': showRadar }">
+        <div v-if="showRadar" class="auto-dashboard__radar" aria-hidden="true">
+          <span v-if="validPosition" class="auto-dashboard__radar-fix"></span>
+        </div>
+        <p v-if="message" role="status">{{ message }}</p>
+      </div>
+      <p v-if="partial && validPosition && (cards.length || !loading)" class="auto-dashboard__note">{{ t("autoDashboard.partial") }}</p>
+      <div class="auto-dashboard__status-actions">
+        <button
+          v-if="!validPosition && !locating && permission !== 'unsupported' && permission !== 'checking'"
+          type="button" class="button-secondary" @click="requestLocation"
+        >
+          {{ t(permission === "prompt" || permission === "unknown" ? "autoDashboard.requestLocation" : "autoDashboard.retry") }}
+        </button>
+        <button v-if="confirmedEmpty" type="button" class="button-secondary" @click="widenSearch">
+          {{ t("autoDashboard.widenSearch") }}
+        </button>
+        <button type="button" class="button-secondary" @click="emit('back')">{{ t("autoDashboard.back") }}</button>
       </div>
     </div>
+
+    <TransitionGroup
+      tag="div" name="auto-card" class="boards-grid" :class="{ 'boards-grid--list': displayMode === 'list' }"
+      @before-leave="prepareLeavingCard"
+    >
+      <div v-for="card in cards" :key="card.board.id" class="board-drag-item">
+        <TransitBoard
+          :board="card.board" :departures="card.result?.departures ?? []"
+          :direction-groups="filterTerminalOnly(card.result?.directionGroups ?? [], terminalDirectionsOnly)"
+          :collapsed-direction-ids="card.collapsed" :loading="card.loading" :error="card.error" :updated-at="card.updatedAt"
+          :display-mode="displayMode" :closed-summary-mode="closedSummaryMode" :show-actions="false"
+          :show-alarm-action="false" :show-station-change-action="false"
+          @toggle-direction="toggle(card, $event)" @show-pattern="emit('show-pattern', $event)"
+        >
+          <template #station-details><p class="auto-dashboard__distance">{{ walkingLabel(card) }}</p></template>
+        </TransitBoard>
+      </div>
+    </TransitionGroup>
   </section>
 </template>
 
 <style scoped>
 .auto-dashboard { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-.auto-dashboard .boards-grid { min-width: 0; width: 100%; }
+.auto-dashboard .boards-grid { position: relative; min-width: 0; width: 100%; }
 .auto-dashboard__status { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; }
-.auto-dashboard__status p { margin: .5rem 0; }
-.auto-dashboard__status button { margin: .4rem .5rem 0 0; }
-.auto-dashboard__distance { margin: 0 0 .35rem; color: var(--ink); font-weight: 600; }
+.auto-dashboard__header, .auto-dashboard__actions, .auto-dashboard__status-actions { display: flex; gap: .5rem; align-items: center; }
+.auto-dashboard__header { justify-content: space-between; }
+.auto-dashboard__actions .icon-button { min-width: 44px; min-height: 44px; }
+.auto-dashboard__status-actions { flex-wrap: wrap; margin-top: .5rem; }
+.auto-dashboard__feedback p, .auto-dashboard__note { margin: .5rem 0; }
+.auto-dashboard__note { font-size: .875rem; }
+.auto-dashboard__feedback--radar { display: grid; justify-items: center; padding: .75rem 0 .25rem; text-align: center; }
+.auto-dashboard__radar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  overflow: hidden;
+  background: repeating-radial-gradient(circle, transparent 0 13px, var(--border) 14px 15px, transparent 16px 17px);
+}
+.auto-dashboard__radar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, transparent 75%, color-mix(in srgb, var(--idfm-blue) 38%, transparent));
+  animation: auto-rotation 2.4s linear infinite;
+}
+.auto-dashboard__radar-fix { z-index: 1; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--idfm-blue); }
+.auto-dashboard__spinning { animation: auto-rotation 1s linear infinite; }
+@keyframes auto-rotation { to { transform: rotate(360deg); } }
+
+.auto-dashboard__settings {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: .875rem;
+  margin: .5rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.auto-dashboard__settings fieldset { display: flex; flex-wrap: wrap; gap: .625rem 1rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.auto-dashboard__settings legend { margin-bottom: .5rem; font-weight: 600; }
+.auto-dashboard__settings label { display: grid; gap: .25rem; }
+.auto-dashboard__settings select { min-height: 40px; }
+.auto-dashboard__distance { margin: .24rem 0 0; color: var(--ink); font-size: .875rem; font-weight: 600; }
+
+.auto-card-move { transition: transform 280ms ease; }
+.auto-card-enter-active { transition: opacity 240ms ease, transform 340ms cubic-bezier(.2, .75, .35, 1); }
+.auto-card-enter-from { opacity: 0; transform: translateY(6px) scale(.97); }
+.auto-card-enter-active :deep(.board) { animation: auto-card-glow 540ms ease-out; }
+.auto-card-leave-active { position: absolute; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease; }
+.auto-card-leave-to { opacity: 0; transform: translateY(-5px) scale(.98); }
+@keyframes auto-card-glow {
+  35% { box-shadow: var(--shadow-card), 0 0 1.1rem color-mix(in srgb, var(--line-color) 44%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auto-dashboard__radar::before, .auto-dashboard__spinning, .auto-card-enter-active :deep(.board) { animation: none; }
+  .auto-card-move, .auto-card-enter-active, .auto-card-leave-active { transition: none; }
+  .auto-card-enter-from, .auto-card-leave-to { transform: none; }
+  .auto-card-enter-from { opacity: 1; }
+  .auto-card-leave-active { display: none; }
+}
 </style>

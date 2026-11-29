@@ -3,6 +3,7 @@ import { HOSPITAL_KINDS, NEIGHBORHOOD_WALKING_LIMIT_MINUTES, PHARMACY_KINDS } fr
 import { category, makeFact, withFacts } from "../facts";
 import { RULE_KEYS, SOURCE_KEYS } from "../i18nKeys";
 import { chooseFastestJourney, summarizeJourney } from "../journeys";
+import { analyzeNearbyJourneyTiming } from "../../nearbyJourneyTiming";
 import { formatPharmacyLabel, makePlaceFact, placeKind, scorePlaces } from "../places";
 import { clamp, saturatingNeighborhoodBonus } from "../primitives";
 import { HOSPITAL_ACCESS_RULE, qualifiesHospitalTransit } from "./hospitalAccessRules";
@@ -48,6 +49,19 @@ export function buildHealthCategory(input: NeighborhoodScoreInput): Neighborhood
         count: pharmaciesUnderTenMinutes.length,
         minutes: PHARMACY_LIST_MAX_WALKING_MINUTES,
       },
+      healthPlaceAccesses: pharmaciesUnderTenMinutes.map(pharmacy => ({
+        id: pharmacy.place.id,
+        factId: "pharmacy-nearby",
+        name: pharmacy.place.name.trim() || pharmacy.place.brand?.trim() || pharmacy.place.operator?.trim() || "Pharmacie",
+        kind: "pharmacy" as const,
+        lon: pharmacy.place.lon,
+        lat: pharmacy.place.lat,
+        minutes: pharmacy.minutes,
+        durationSeconds: pharmacy.durationSeconds,
+        distanceMeters: pharmacy.distanceMeters,
+        mode: "walking" as const,
+        estimated: !pharmacy.routed,
+      })),
       sourceKey: allRoutesAvailable ? SOURCE_KEYS.placesAndWalking : SOURCE_KEYS.places,
       proof: allRoutesAvailable ? "direct" : "derived",
       ruleKey: RULE_KEYS.pharmacyPresence,
@@ -63,6 +77,19 @@ export function buildHealthCategory(input: NeighborhoodScoreInput): Neighborhood
       place: nearest,
       routedKind: "pharmacyNearby",
       approximateKind: "pharmacyNearbyApprox",
+      healthPlaceAccesses: [{
+        id: nearest.place.id,
+        factId: "pharmacy-nearby",
+        name: nearest.place.name.trim() || nearest.place.brand?.trim() || nearest.place.operator?.trim() || "Pharmacie",
+        kind: "pharmacy",
+        lon: nearest.place.lon,
+        lat: nearest.place.lat,
+        minutes: nearest.minutes,
+        durationSeconds: nearest.durationSeconds,
+        distanceMeters: nearest.distanceMeters,
+        mode: "walking",
+        estimated: !nearest.routed,
+      }],
       ruleKey: RULE_KEYS.pharmacyPresence,
       ruleValues: { threshold: NEIGHBORHOOD_WALKING_LIMIT_MINUTES },
     }));
@@ -108,6 +135,22 @@ export function buildHealthCategory(input: NeighborhoodScoreInput): Neighborhood
       ruleKey: RULE_KEYS.hospitalPresence,
       ruleValues: { threshold: HOSPITAL_ACCESS_RULE.walkingMinutes },
       travel: hospital.journey ? { journey: hospital.journey } : undefined,
+      healthPlaceAccesses: [{
+        id: hospital.candidate.place.id,
+        factId,
+        name: hospital.candidate.place.name.trim() || hospital.candidate.place.brand?.trim() || "Hôpital",
+        kind: "hospital",
+        lon: hospital.candidate.place.lon,
+        lat: hospital.candidate.place.lat,
+        minutes,
+        durationSeconds: hospital.journey ? analyzeNearbyJourneyTiming(hospital.journey).scoreSeconds : hospital.candidate.durationSeconds,
+        distanceMeters: hospital.candidate.distanceMeters,
+        mode: journeySummary?.transitSectionCount ? "transit" : "walking",
+        estimated: !hospital.journey && !routedWalking,
+        journey: hospital.journey,
+        lines: journeySummary?.lines ? journeySummary.lines.split(" · ") : undefined,
+        station: hospital.journey?.sections.filter(section => section.lineMode).at(-1)?.toName,
+      }],
     }));
   }
   const serviceCount = pharmacies.length + Number(accessibleHospitals.length > 0);

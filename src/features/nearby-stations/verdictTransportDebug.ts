@@ -17,10 +17,11 @@ export function projectVerdictTransportSnapshot(snapshot: Snapshot) {
     (transport[group] ?? []).map((fact: Snapshot) => ({ ...fact, group }))) : [];
   return stable({
     context: { lon: snapshot.origin?.lon, lat: snapshot.origin?.lat, journeyDateTime: snapshot.journeyDateTime,
-      nightJourneyDateTime: snapshot.nightJourneyDateTime },
+      nightJourneyDateTime: snapshot.nightJourneyDateTime, gtfsReference: snapshot.gtfsReference },
     transport, heavyCandidates: snapshot.heavyCandidates,
     benchmarks: snapshot.diagnostics?.benchmarks, frequencies: snapshot.diagnostics?.frequencies,
-    lastServices: snapshot.diagnostics?.lastServices, noctilienJourneys: snapshot.diagnostics?.noctilienJourneys,
+    lastServices: snapshot.diagnostics?.lastServices, eveningServices: snapshot.diagnostics?.eveningServices,
+    noctilienJourneys: snapshot.diagnostics?.noctilienJourneys,
     lineTargets: snapshot.diagnostics?.lineTargets, futureProjects: snapshot.futureProjects,
     serviceQuality: snapshot.serviceQuality,
     factIds: facts.map((fact: Snapshot) => ({ id: fact.id, kind: fact.kind, label: fact.label, labelValues: fact.labelValues, group: fact.group })),

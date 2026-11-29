@@ -60,6 +60,8 @@ import {
 import type { NearbyStationEntry } from "./nearbyStations";
 import { JOURNEY_REFERENCE_BENCHMARKS, resolveReferenceBenchmarkDestinations } from "./neighborhood/verdict-transport-facts/benchmarkDestinations";
 import { buildTransportFactsContext } from "./neighborhood/verdict-transport-facts/context";
+import { selectEveningServiceTargets, type EveningServiceObservation } from "./neighborhood/verdict-transport-facts/eveningServices";
+import type { fetchNeighborhoodGtfsEveningService } from "../../services/travelRoutes/browserNeighborhoodTimetable";
 import {
   aggregateNeighborhoodScore,
   buildNeighborhoodCategories,
@@ -135,6 +137,7 @@ export interface UseNearbyNeighborhoodScoreOptions {
   travelRoutesProvider?: TravelRoutesProvider;
   fetchFrequency?: typeof fetchGtfsLineFrequency;
   fetchTopology?: typeof fetchLineTopology;
+  fetchEveningService?: typeof fetchNeighborhoodGtfsEveningService;
   fetchNightAccess?: typeof loadNoctilienAccess;
   fetchLastService?: UseLineFrequencyTimetableOptions["fetchLastService"];
   serviceQuality?: ReadonlyValue<PublicServiceQuality | undefined>;
@@ -194,6 +197,8 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
   const frequencyProfiles = shallowRef(new Map<string, GtfsLineFrequencyResponse | undefined>());
   const lineTopologies = shallowRef(new Map<string, LineTopology | undefined>());
   const lastServiceByLine = shallowRef(new Map<string, Awaited<ReturnType<typeof frequencyTimetable.getLastService>>>());
+  const eveningResults = shallowRef(new Map<string, Awaited<ReturnType<typeof fetchNeighborhoodGtfsEveningService>>>());
+  const eveningRequests = new Map<string, AbortController>();
   const hospitalJourneys = ref<Record<string, NearbyJourney[] | undefined>>({});
   const hospitalPlaces = shallowRef<NearbyPlace[]>();
   let hospitalResultKey: string | undefined;
@@ -256,13 +261,24 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
   const PLACES_CRITERIA: readonly NeighborhoodCategoryId[] = ["daily-life", "nature-leisure", "health", "education"];
   const ROUTE_CRITERIA: readonly NeighborhoodCategoryId[] = ["nature-leisure", "health", "transport"];
 
+  const effectiveWalkingRoutes = computed(() => ({ ...walkingRoutes.value, ...options.walkingRoutes?.value }));
+  const eveningTargets = computed(() => options.fetchEveningService && options.heavyCandidatesLoading?.value !== true
+    ? selectEveningServiceTargets({
+      stations: options.stations.value, stationsLoaded: true, places: [], placesLoaded: false,
+      heavyCandidates: options.heavyCandidates?.value ?? heavyCandidates.value, lineTopologies: lineTopologies.value,
+    }) : []);
+  const eveningServices = computed<EveningServiceObservation[]>(() => {
+    criterionRevision.value;
+    return eveningTargets.value.map(target => {
+      const service = eveningResults.value.get(target.key);
+      return { ...target, service,
+        status: service ? "ready" : taskErrors.has(`evening-service:${target.key}`) ? "error" : "loading" };
+    });
+  });
+
   function currentScoreInput(): NeighborhoodScoreInput {
     const currentNetwork = options.network.value;
     const stationsLoading = options.stationsLoading?.value ?? false;
-    const currentWalkingRoutes = {
-      ...walkingRoutes.value,
-      ...(options.walkingRoutes?.value ?? {}),
-    };
     const currentHeavyCandidates = options.heavyCandidatesPreview?.value
       ?? options.heavyCandidates?.value ?? heavyCandidates.value;
     const stationsLoaded = Boolean(currentNetwork)
@@ -277,7 +293,7 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
       marketTransit: marketTransit.value?.items,
       cinemas: cinemas.value?.items,
       supermarketFootprints: supermarketFootprints.value,
-      walkingRoutes: currentWalkingRoutes,
+      walkingRoutes: effectiveWalkingRoutes.value,
       stations: options.stations.value,
       stationsLoaded,
       heavyCandidates: currentHeavyCandidates,
@@ -296,6 +312,7 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
       frequencyProfiles: frequencyProfiles.value,
       lineTopologies: lineTopologies.value,
       lastServiceByLine: lastServiceByLine.value,
+      eveningServices: eveningServices.value,
       hospitalJourneys: hospitalJourneys.value,
       hospitalPlaces: hospitalPlaces.value,
       serviceQuality: options.serviceQuality?.value,
@@ -369,6 +386,7 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
       frequencyTimetable = createTimetable();
       frequencyResults.clear();
       lastServiceResults.clear();
+      eveningResults.value = new Map();
       frequencyProfiles.value = new Map();
       lastServiceByLine.value = new Map();
     }
@@ -602,13 +620,19 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
     const nextTasks = new Set(lineTargets.flatMap(({ lineId, stationId }) => [
       `branches:${lineId}`, `frequency:${lineId}`, `last-service:${JSON.stringify([lineId, stationId])}`,
     ]));
+    for (const target of eveningTargets.value) nextTasks.add(`evening-service:${target.key}`);
     for (const taskId of activeTimetableTasks) {
       if (nextTasks.has(taskId)) continue;
       const split = taskId.indexOf(":");
       const key = taskId.slice(split + 1);
-      const requests = taskId.startsWith("frequency:") ? frequencyRequests : taskId.startsWith("branches:") ? topologyRequests : lastServiceRequests;
-      requests.get(key)?.controller.abort();
-      requests.delete(key);
+      if (taskId.startsWith("evening-service:")) {
+        eveningRequests.get(key)?.abort();
+        eveningRequests.delete(key);
+      } else {
+        const requests = taskId.startsWith("frequency:") ? frequencyRequests : taskId.startsWith("branches:") ? topologyRequests : lastServiceRequests;
+        requests.get(key)?.controller.abort();
+        requests.delete(key);
+      }
       taskErrors.delete(taskId);
       pendingTasks.delete(taskId);
       taskPromises.delete(taskId);
@@ -658,6 +682,21 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
           "timetables",
         );
       }
+    }
+    const fetchEveningService = options.fetchEveningService;
+    if (fetchEveningService) for (const { key, line, station } of eveningTargets.value) {
+      const taskId = `evening-service:${key}`;
+      if (eveningResults.value.has(key) || pendingTasks.has(taskId) || taskErrors.has(taskId)) continue;
+      const controller = new AbortController();
+      eveningRequests.set(key, controller);
+      trackTransportTask(taskId, () => timetableRequestScheduler.schedule(
+        signal => fetchEveningService(line.id, station, { signal, serviceDate: options.timetableDate?.value }),
+        controller.signal, 3,
+      ).finally(() => {
+        if (eveningRequests.get(key) === controller) eveningRequests.delete(key);
+      }), token, next => {
+        eveningResults.value = new Map(eveningResults.value).set(key, next);
+      }, "timetables");
     }
     updateLoadingState();
   }
@@ -713,6 +752,7 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
     frequencyProfiles.value = new Map();
     lineTopologies.value = new Map();
     lastServiceByLine.value = new Map();
+    eveningResults.value = new Map();
     hospitalJourneys.value = {};
     hospitalPlaces.value = undefined;
     hospitalResultKey = undefined;
@@ -1577,6 +1617,8 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
       request.controller.abort();
       lastServiceRequests.delete(key);
     }
+    for (const request of eveningRequests.values()) request.abort();
+    eveningRequests.clear();
   }
 
   watch(
@@ -1631,6 +1673,7 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
       scheduleRecompute();
     },
   );
+  watch(() => eveningTargets.value.map(target => target.key).join("|"), () => loadTransportLineDetails());
   if (options.heavyCandidatesPreview) {
     watch(() => options.heavyCandidatesPreview?.value, () => {
       markCriteriaDirty(["transport"]);
@@ -1777,12 +1820,15 @@ export function useNearbyNeighborhoodScore(options: UseNearbyNeighborhoodScoreOp
         frequencies: [...frequencyProfiles.value.values()],
         topologies: [...lineTopologies.value].map(([lineId, topology]) => ({ lineId, available: Boolean(topology), stations: topology?.stations.length })),
         lastServices: [...lastServiceByLine.value.entries()],
+        eveningServices: eveningServices.value,
         benchmarks: journeyBenchmarks.value,
         noctilienJourneys: noctilienJourneys.value,
         backendVerdict: backendVerdict.value,
       };
     }),
     places: readonly(places),
+    placesLoaded: readonly(placesLoaded),
+    effectiveWalkingRoutes,
     /** Public GPE metadata is also consumed by the heavy-access resolver. */
     backendVerdict: readonly(backendVerdict),
     greenSpaceJourneys,

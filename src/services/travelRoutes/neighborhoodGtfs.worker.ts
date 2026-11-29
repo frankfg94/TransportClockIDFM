@@ -4,7 +4,8 @@ import { NEIGHBORHOOD_TRANSPORT_TIMEOUT_MS } from "../../../shared/gtfs/neighbor
 import { createGtfsTimetableLoader } from "../../../shared/gtfs/timetableRuntime";
 import { computeGtfsLineFrequency, getGtfsFrequencyServiceDate } from "../../../shared/gtfs/frequencyComputation";
 import { mapFrequencyStops } from "../../../shared/gtfs/frequencyTopology";
-import { findGtfsLastService } from "../../../shared/gtfs/lastService";
+import { findGtfsLastDeparture, findGtfsLastService } from "../../../shared/gtfs/lastService";
+import { eveningServiceDates, loadEveningService } from "../../../shared/gtfs/eveningService";
 import type { GtfsManifest } from "../../../server/services/gtfs/types";
 import type { LineTopology } from "../../../server/services/topology/types";
 import type { GtfsLineFrequencyResponse } from "../../types/lineFrequency";
@@ -164,10 +165,35 @@ async function lastService(baseUrl: string, request: Extract<NeighborhoodGtfsWor
   const loaded = selectNeighborhoodServiceTimetable(await loadTimetable(baseUrl, request.lineId, serviceDate, version), serviceDate);
   assertNeighborhoodTimetableAvailable(loaded.status, serviceDate);
   const stopIds = loaded.index && loaded.status === "ready" ? mapFrequencyStops(loaded.index.stops, await topology(baseUrl, request.lineId, version)) : new Map<string,string>();
-  return findGtfsLastService({ status: loaded.status,
+  const data = { status: loaded.status,
     stops: (loaded.index?.stops ?? []).map(stop => ({ id: stop.id, parentId: stop.parentId, name: stop.name, topologyId: stopIds.get(stop.id) })),
     trips: loaded.trips,
-  }, request.stationId);
+  };
+  return request.departure && request.stationId
+    ? findGtfsLastDeparture(data, request.stationId, request.departure.destinationId, request.departure.arriveBy)
+    : findGtfsLastService(data, request.stationId);
+}
+
+async function eveningService(baseUrl: string, request: Extract<NeighborhoodGtfsWorkerRequest, { kind: "evening-service" }>, isCancelled: () => boolean) {
+  const date = request.serviceDate ?? getGtfsFrequencyServiceDate();
+  const current = await runtime.getManifest(baseUrl);
+  const coverage = current?.timetable;
+  const version = coverage && `${coverage.path}:${current.cacheGeneration}`;
+  const lineTopology = version ? await topology(baseUrl, request.lineId, version) : undefined;
+  let mappedStops: Map<string, string> | undefined;
+  return loadEveningService({
+    dates: coverage ? eveningServiceDates(date, coverage) : [date],
+    station: request.station,
+    topology: lineTopology,
+    assertCurrent: () => { if (isCancelled()) throw new DOMException("Obsolete evening service", "AbortError"); },
+    loadDay: async serviceDate => {
+      const loaded = await timetable.loadForDate(baseUrl, request.lineId, serviceDate, { serviceDayOnly: true });
+      const stops = loaded.index?.stops ?? [];
+      if (loaded.status === "ready") mappedStops ??= mapFrequencyStops(stops, lineTopology);
+      return { status: loaded.status, datasetVersion: loaded.manifest?.datasetVersion,
+        stops: stops.map(stop => ({ ...stop, topologyId: mappedStops?.get(stop.id) })), trips: loaded.trips };
+    },
+  });
 }
 
 // Route batches overlap their street-network waits, sharing the same routing
@@ -200,6 +226,7 @@ scope.addEventListener("message", (event: MessageEvent<NeighborhoodGtfsWorkerReq
         assertCurrent: () => { if (isCancelled()) throw new DOMException("Obsolete night access", "AbortError"); },
       }) : message.kind === "frequency" ? await frequency(baseUrl, message.lineId, message.serviceDate)
         : message.kind === "last-service" ? await lastService(baseUrl, message)
+        : message.kind === "evening-service" ? await eveningService(baseUrl, message, isCancelled)
         : await route({ baseUrl, diagnostics, isCancelled }, message.request);
       if (message.kind === "routes") {
         const routing = (payload as NeighborhoodJourneysResponse).diagnostics;

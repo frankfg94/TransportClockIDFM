@@ -82,6 +82,7 @@ export function hasExceptionalFactMarker(fact: Pick<NeighborhoodFact, "emphasis"
 export function getNeighborhoodFactMarker(fact: Pick<NeighborhoodFact, "polarity" | "contributionWeight" | "emphasis" | "markerEmphasis">): string {
   if (hasExceptionalFactMarker(fact)) return "+++";
   if (fact.polarity === "positive" && fact.markerEmphasis === "strong") return "++";
+  if (fact.polarity === "positive" && fact.markerEmphasis === "half") return "1/2+";
   if (fact.polarity === "positive") return fact.contributionWeight === 0.5 ? "½+" : "+";
   return fact.polarity === "negative" ? "−" : "•";
 }
@@ -105,6 +106,8 @@ export function makeFact(options: {
   greenMap?: NeighborhoodFact["greenMap"];
   travel?: NeighborhoodFactTravel;
   places?: readonly NeighborhoodFactPlace[];
+  educationPlaces?: NeighborhoodFact["educationPlaces"];
+  healthPlaceAccesses?: NeighborhoodFact["healthPlaceAccesses"];
   transportReliabilityLines?: readonly NeighborhoodFactTransportReliabilityLine[];
 }): NeighborhoodFact {
   const keys = FACT_KEYS[options.kind];
@@ -127,6 +130,8 @@ export function makeFact(options: {
     action: options.action,
     travel: options.travel,
     places: options.places,
+    educationPlaces: options.educationPlaces,
+    healthPlaceAccesses: options.healthPlaceAccesses,
     transportReliabilityLines: options.transportReliabilityLines,
     evidence: {
       sourceKey: options.sourceKey,

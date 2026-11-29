@@ -7,7 +7,8 @@ import { fetchIrisDataset, type IrisNeighborhood } from "../transport-map/iris/i
 import { pointInIrisGeometry } from "../transport-map/iris/irisGeometry";
 import { formatDvfPriceChange } from "../../services/real-estate/priceTrends";
 import { VERDICT_MARKET_SCORE_EFFECT, verdictMarketChange } from "../../services/real-estate/verdictMarketFacts";
-import type { NearbyRealEstatePdfState, NeighborhoodScorePdfSection } from "./neighborhoodScorePdf";
+import type { NearbyRealEstatePdfState } from "./neighborhoodScorePdf";
+import { createNearbyRealEstatePdfReport } from "./realEstatePdfModel";
 
 const props = withDefaults(defineProps<{
   origin?: { lon: number; lat: number };
@@ -100,6 +101,9 @@ async function loadMarketFacts(): Promise<void> {
   const origin = props.origin;
   const id = ++requestId;
   const startedAt = Date.now();
+  let loadedManifest: Awaited<ReturnType<typeof provider.loadManifest>> | undefined;
+  let loadedCityFile: Awaited<ReturnType<typeof provider.loadCity>> | undefined;
+  let selectedNeighborhood: IrisNeighborhood | undefined;
   if (!origin || !Number.isFinite(origin.lon) || !Number.isFinite(origin.lat) || typeof window === "undefined") {
     loading.value = false;
     unavailable.value = true;
@@ -107,11 +111,15 @@ async function loadMarketFacts(): Promise<void> {
     neighborhood.value = undefined;
     rentPerSquareMeter.value = undefined;
     rentalReferencePeriod.value = undefined;
-    emit("export-state", { loading: false });
+    emit("export-state", { loading: false, report: createNearbyRealEstatePdfReport({
+      status: "missing", origin, localRadiusMeters: Math.max(250, Math.min(800, props.radiusMeters)),
+    }) });
     return;
   }
   loading.value = true;
-  emit("export-state", { loading: true, market: { status: "loading", rentStatus: "loading" } });
+  emit("export-state", { loading: true, report: createNearbyRealEstatePdfReport({
+    status: "loading", origin, localRadiusMeters: Math.max(250, Math.min(800, props.radiusMeters)),
+  }), market: { status: "loading", rentStatus: "loading" } });
   unavailable.value = false;
   city.value = undefined;
   neighborhood.value = undefined;
@@ -137,7 +145,9 @@ async function loadMarketFacts(): Promise<void> {
       provider.loadRentalIndicators().catch(() => { if (id === requestId) rentFailed.value = true; return undefined; }),
     ]);
     if (id !== requestId) return;
+    loadedManifest = manifest;
     const neighborhoodAtOrigin = findNeighborhoodAtOrigin(iris.neighborhoods, origin, props.communeCode);
+    selectedNeighborhood = neighborhoodAtOrigin;
     const communeCode = props.communeCode || neighborhoodAtOrigin?.communeCode;
     if (!communeCode) {
       unavailable.value = true;
@@ -150,6 +160,7 @@ async function loadMarketFacts(): Promise<void> {
     }
     const cityFile = await provider.loadCity(communeCode);
     if (id !== requestId) return;
+    loadedCityFile = cityFile;
     city.value = descriptor;
     referencePeriod.value = cityFile.referencePeriod;
     sourceUpdatedAt.value = manifest.source?.sourceUpdatedAt;
@@ -184,83 +195,43 @@ async function loadMarketFacts(): Promise<void> {
   } finally {
     if (id === requestId) {
       loading.value = false;
-      emit("export-state", { loading: false, section: createPdfSection(), market: {
+      emit("export-state", { loading: false, market: {
         status: unavailable.value ? (sourceFailed.value ? "error" : "missing") : isStale.value ? "stale" : "ready",
         rentStatus: rentFailed.value ? "error" : rentPerSquareMeter.value ? "ready" : "missing",
         historyStatus: marketChanges.value[1] ? "ready" : "missing",
         typeStatus: "missing",
         durationMs: Date.now() - startedAt,
         coverage: city.value ? (undividedCommune.value ? "undivided-city" : neighborhood.value?.hasEnoughSales ? "neighborhood" : "city") : undefined,
-      } });
+      }, report: createNearbyRealEstatePdfReport({
+        status: unavailable.value ? (sourceFailed.value ? "error" : "missing") : isStale.value ? "stale" : "ready",
+        origin,
+        cityFile: loadedCityFile,
+        neighborhood: selectedNeighborhood,
+        neighborhoodMetric: neighborhood.value,
+        cityName: city.value?.name,
+        communeCode: city.value?.code ?? selectedNeighborhood?.communeCode ?? props.communeCode,
+        coverage: city.value ? (undividedCommune.value ? "undivided-city" : neighborhood.value?.hasEnoughSales ? "neighborhood" : "city") : undefined,
+        marketScope: scope.value,
+        source: loadedManifest?.source ? {
+          pageUrl: loadedManifest.source.pageUrl,
+          producer: loadedManifest.source.producer,
+          license: loadedManifest.source.license,
+          attribution: loadedManifest.source.attribution,
+          privacy: loadedManifest.source.privacy,
+          sourceUpdatedAt: loadedManifest.source.sourceUpdatedAt,
+        } : undefined,
+        localRadiusMeters: Math.max(250, Math.min(800, props.radiusMeters)),
+        localMedianPriceM2: localPrice.value,
+        localTransactionCount: localSales.value,
+        remainderMedianPriceM2: remainderPrice.value,
+        remainderTransactionCount: remainderSales.value,
+        rentPerSquareMeter: rentPerSquareMeter.value,
+        rentalReferencePeriod: rentalReferencePeriod.value,
+         marketNotes: marketLines.value,
+         grossRentalYield: grossRentalYield.value,
+      }) });
     }
   }
-}
-
-function createPdfSection(): NeighborhoodScorePdfSection {
-  const items: string[] = [];
-  let subtitle: string | undefined;
-
-  if (unavailable.value) {
-    items.push(t("nearbyStations.realEstate.scoreUnavailable"));
-  } else if (city.value && neighborhood.value) {
-    subtitle = `${neighborhoodName.value} · ${cityName.value ?? city.value.name}`;
-    if (showLocalComparison.value) {
-      items.push(`${t("nearbyStations.realEstate.scoreLocalPrice")} : ${formatPrice(localPrice.value)}`);
-      items.push(`${t("nearbyStations.realEstate.scoreRestPrice")} : ${formatPrice(remainderPrice.value)}`);
-    } else {
-      items.push(`${t("nearbyStations.realEstate.scoreNeighborhoodMedian")} : ${formatPrice(neighborhood.value.medianPriceM2)}`);
-      items.push(`${t("nearbyStations.realEstate.scoreCityMedian")} : ${formatPrice(city.value.medianPriceM2)}`);
-    }
-    items.push(`${t("nearbyStations.realEstate.scoreRent")} : ${formatRent(rentPerSquareMeter.value)}`);
-    items.push(`${t("nearbyStations.realEstate.scoreYield")} : ${formatYield(grossRentalYield.value)}`);
-
-    const difference = showLocalComparison.value
-      ? priceDifference(localPrice.value, remainderPrice.value)
-      : priceDifference(neighborhood.value.medianPriceM2, city.value.medianPriceM2);
-    if (difference) {
-      items.push(t(
-        showLocalComparison.value
-          ? "nearbyStations.realEstate.scorePriceDifference"
-          : "nearbyStations.realEstate.scoreVsCity",
-        { difference },
-      ));
-    }
-    if (neighborhood.value.transactionCount !== undefined) {
-      const activity = frequencyCopy(frequency.value);
-      if (activity) items.push(activity);
-      const level = frequencyLevel(frequency.value);
-      if (level) items.push(t("nearbyStations.realEstate.scoreFrequencyScope", { level, scope: frequencyScopeLabel.value }));
-      items.push(`${t("nearbyStations.realEstate.transactionCount")} : ${n(neighborhood.value.transactionCount)}`);
-    }
-    if (city.value.transactionCount !== undefined && cityFrequency.value && cityFrequency.value !== "low") {
-      items.push(t(cityFrequency.value === "high" || cityFrequency.value === "very-high"
-        ? "nearbyStations.realEstate.scoreFrequencyCityHigh"
-        : "nearbyStations.realEstate.scoreFrequencyCityTypical"));
-    }
-    if (!neighborhood.value.hasEnoughSales) items.push(t("nearbyStations.realEstate.noNeighborhoodData"));
-  } else if (city.value) {
-    subtitle = city.value.name;
-    items.push(`${t("nearbyStations.realEstate.scoreCityMedian")} : ${formatPrice(city.value.medianPriceM2)}`);
-    items.push(`${t("nearbyStations.realEstate.mean")} : ${formatPrice(city.value.meanPriceM2)}`);
-    items.push(`${t("nearbyStations.realEstate.scoreRent")} : ${formatRent(rentPerSquareMeter.value)}`);
-    items.push(`${t("nearbyStations.realEstate.scoreYield")} : ${formatYield(grossRentalYield.value)}`);
-    if (city.value.transactionCount !== undefined && cityFrequency.value) {
-      const cityActivityKey = cityFrequency.value === "high" || cityFrequency.value === "very-high"
-        ? "nearbyStations.realEstate.scoreFrequencyCityHigh"
-        : cityFrequency.value === "low"
-          ? "nearbyStations.realEstate.scoreFrequencyCityLow"
-          : "nearbyStations.realEstate.scoreFrequencyCityTypical";
-      items.push(t(cityActivityKey));
-      const level = frequencyLevel(cityFrequency.value);
-      if (level) items.push(t("nearbyStations.realEstate.scoreFrequencyScope", { level, scope: frequencyScopeLabel.value }));
-    }
-    items.push(t(undividedCommune.value ? "nearbyStations.realEstate.marketUndivided" : "nearbyStations.realEstate.marketCityFallback"));
-  } else {
-    items.push(t("nearbyStations.realEstate.scoreUnavailable"));
-  }
-
-  if (!unavailable.value && city.value) items.push(...marketLines.value);
-  return { title: t("nearbyStations.realEstate.scoreTitle"), subtitle, items };
 }
 
 function findNeighborhoodAtOrigin(

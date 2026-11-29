@@ -3008,7 +3008,17 @@ onBeforeUnmount(() => {
               <span>{{ t("app.gtfsStaleBody", { days: gtfsStaleAlert.ageDays ?? 20 }) }}</span>
             </section>
 
-            <AutoDashboard v-if="isAutoDashboard" :display-mode="preferences.boardDisplayMode" :closed-summary-mode="preferences.closedDirectionSummaryMode" :terminal-directions-only="preferences.terminalDirectionsOnly" :max-departures-per-direction="preferences.maxDeparturesPerDirection" @back="selectTransitPlace(activePlaceId)" @show-pattern="openPatternModal" />
+            <AutoDashboard
+              v-if="isAutoDashboard"
+              :display-mode="preferences.boardDisplayMode"
+              :closed-summary-mode="preferences.closedDirectionSummaryMode"
+              :terminal-directions-only="preferences.terminalDirectionsOnly"
+              :max-departures-per-direction="preferences.maxDeparturesPerDirection"
+              :detection="settings.autoDashboardDetection"
+              @update:detection="updateSettings({ autoDashboardDetection: $event })"
+              @back="selectTransitPlace(activePlaceId)"
+              @show-pattern="openPatternModal"
+            />
             <template v-else>
             <EmptyStationsState
               v-if="visibleBoards.length === 0"

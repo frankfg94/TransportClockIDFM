@@ -80,6 +80,7 @@ export async function resolveNightAccess(request: NightAccessRequest, runtime: {
       const waiting = departure - start - walk.durationSeconds;
       if (waiting) sections.push({ type: "waiting", durationSeconds: waiting, timingSource: "schedule" });
       sections.push({ type: "public_transport", mode: "public_transport", lineId: line.id.replace(/^line:/u, ""),
+        stopCount: trip.calls.indexOf(to) - i,
         lineCode: line.code, lineMode: "NOCTILIEN", direction: trip.headsign, durationSeconds: arrivalSeconds - departure,
         timingSource: "schedule", fromName: boarding.name, toName: arrival.name,
         fromStopPointId: from.stopId, toStopPointId: to.stopId, fromStopAreaId: boarding.parentId, toStopAreaId: arrival.parentId });

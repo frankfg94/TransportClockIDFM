@@ -11,6 +11,7 @@ import { buildNoctilienFacts } from "./noctilien";
 import { buildChateletFacts } from "./chatelet";
 import { buildFrequencyFacts } from "./frequencies";
 import { buildLastServiceFacts } from "./lastServices";
+import { buildEveningServiceFacts } from "./eveningServices";
 import { createTransportFactCollection } from "./types";
 import { personalJourneyFact, personalJourneyScoreDetails } from "../personalJourneys";
 import { assessPassengerSatisfaction } from "./passengerSatisfaction";
@@ -32,7 +33,8 @@ export function buildTransportCategory(input: NeighborhoodScoreInput): Neighborh
   }
   const context = buildTransportFactsContext(input);
   const transport = calculateTransportScoreDetails(context);
-  const personal = personalJourneyScoreDetails(transport.score, input.personalJourneys ?? []);
+  const evening = buildEveningServiceFacts(input.eveningServices ?? [], transport.score);
+  const personal = personalJourneyScoreDetails(evening.score, input.personalJourneys ?? []);
   const facts = createTransportFactCollection();
   const regularity = buildLineRegularityFacts(context);
   facts.positiveFacts.push(...regularity.positiveFacts);
@@ -51,7 +53,7 @@ export function buildTransportCategory(input: NeighborhoodScoreInput): Neighborh
   facts.positiveFacts.push(...benchmarks.positiveFacts);
   facts.neutralFacts.push(...benchmarks.neutralFacts);
   facts.positiveFacts.push(...buildNoctilienFacts(input.noctilienJourneys, input.noctilienDepartureTime));
-  for (const family of [buildChateletFacts(context), buildFrequencyFacts(context), buildLastServiceFacts(input)]) {
+  for (const family of [buildChateletFacts(context), buildFrequencyFacts(context), buildLastServiceFacts(input, evening.replacedEarlyLines), evening.facts]) {
     facts.positiveFacts.push(...family.positiveFacts);
     facts.negativeFacts.push(...family.negativeFacts);
     facts.neutralFacts.push(...family.neutralFacts);
@@ -62,5 +64,5 @@ export function buildTransportCategory(input: NeighborhoodScoreInput): Neighborh
     (fact.polarity === "positive" ? facts.positiveFacts : fact.polarity === "negative" ? facts.negativeFacts : facts.neutralFacts).push(fact);
   }
   return withFacts({ ...base, available: true, score: personal.score, passengerSatisfaction: context.passengerSatisfaction,
-    scoreDetails: [transport.group, ...(personal.group ? [personal.group] : [])], ...facts });
+    scoreDetails: [transport.group, ...(evening.group ? [evening.group] : []), ...(personal.group ? [personal.group] : [])], ...facts });
 }

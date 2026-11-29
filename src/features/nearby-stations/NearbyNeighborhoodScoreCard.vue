@@ -11,19 +11,27 @@ import type {
   NeighborhoodCriterionState,
   NeighborhoodCriterionStatus,
   NeighborhoodDatasetStatus,
+  NeighborhoodInformationalCriterion,
 } from "./neighborhood/criterionRegistry";
 import NearbyNeighborhoodScoreFact from "./NearbyNeighborhoodScoreFact.vue";
 import NatureVerdictPanel from "./NatureVerdictPanel.vue";
+import HealthCarePanel from "./HealthCarePanel.vue";
 import { analyzeNearbyJourneyTiming } from "./nearbyJourneyTiming";
 import type { GreenSpaceTransitOptions } from "./useGreenSpaceTransit";
 import type { GreenMapReference, GreenPoint } from "../../../shared/natureInCity";
 import NeighborhoodScoreHelp from "./NeighborhoodScoreHelp.vue";
 import { getNeighborhoodFactMarker } from "./neighborhood/facts";
 import { transportSectionValues } from "./neighborhood/factPresentation";
+import TransportVerdictPanel from "./TransportVerdictPanel.vue";
+import type { JourneyPreviewRun } from "./neighborhood/journeyPreview";
+import type { TransportMapNetwork } from "../transport-map/contracts/network";
+import type { GlobalMapPath } from "../transport-map/contracts/manifest";
+import type { LonLatPoint } from "../transport-map/geo/coordinateKernel";
 import NearbyNeighborhoodScoreEducation from "./NearbyNeighborhoodScoreEducation.vue";
 import NeighborhoodTransportLoading from "./NeighborhoodTransportLoading.vue";
 import type { NeighborhoodTransportLoadingTask } from "./neighborhood/transportLoadingTasks";
 import type { NearbyPlace } from "./nearbyPlaces";
+import type { NearbyWalkingRoute } from "./nearbyWalkingRoutes";
 import type { NeighborhoodWalkingMetrics } from "./neighborhood/contracts";
 import type { NearbyRealEstatePdfState } from "./neighborhoodScorePdf";
 
@@ -33,6 +41,10 @@ const props = defineProps<{
   natureOrigin?: GreenPoint;
   natureTransit?: GreenSpaceTransitOptions;
   natureFocus?: string;
+  healthOrigin?: GreenPoint;
+  healthFocus?: string;
+  leisureFocus?: string;
+  healthWalkingRoutes?: Readonly<Record<string, NearbyWalkingRoute | undefined>>;
   educationWalkingRoutes?: Readonly<Record<string, NeighborhoodWalkingMetrics | undefined>>;
   originLabel?: string;
   workplaceLabel?: string;
@@ -42,8 +54,16 @@ const props = defineProps<{
   retrying?: boolean;
   retryDisabled?: boolean;
   criteria?: readonly NeighborhoodCriterionState[];
+  informationalCriteria?: readonly NeighborhoodInformationalCriterion[];
   realEstateMarket?: NearbyRealEstatePdfState["market"];
   transportLoadingTasks?: readonly NeighborhoodTransportLoadingTask[];
+  transportOrigin?: LonLatPoint;
+  transportJourneyRun?: JourneyPreviewRun;
+  transportNetwork?: TransportMapNetwork;
+  loadJourneyPreviewPaths?: (layer: "core" | "bus") => Promise<GlobalMapPath[]>;
+  loadJourneyDetailPaths?: (lineId: string) => Promise<GlobalMapPath[]>;
+  transportFocusOpen?: boolean;
+  transportFocusId?: string;
   directoryUrl: string;
 }>();
 
@@ -52,6 +72,9 @@ const emit = defineEmits<{
   "retry-source": [];
   "prepare-nature": [focus: string];
   "update:natureFocus": [focus: string | undefined];
+  "update:healthFocus": [focus: string | undefined];
+  "update:transportFocusOpen": [open: boolean];
+  "update:transportFocusId": [id: string];
 }>();
 
 const { d, t } = useI18n();
@@ -84,6 +107,15 @@ function expandGreenery(reference: GreenMapReference) {
   naturePanel.value?.[0]?.show(reference);
 }
 const criteriaById = computed(() => new Map((props.criteria ?? []).map((criterion) => [criterion.id, criterion])));
+const diagnosticCriteria = computed<NeighborhoodInformationalCriterion[]>(() => [
+  ...(props.result.categories ?? []).map(category => ({
+    id: category.id,
+    labelKey: category.labelKey,
+    status: criteriaById.value.get(category.id)?.status ?? "idle",
+    datasets: criteriaById.value.get(category.id)?.datasets ?? [],
+  })),
+  ...(props.informationalCriteria ?? []),
+]);
 const summaryPositiveFacts = computed(() => props.result.positiveFacts.filter((fact) => fact.category !== "education"));
 const diagnosticsOpen = ref(false);
 const scoreHelpOpen = ref(false);
@@ -127,9 +159,14 @@ const datasetLabelKeys: Record<string, TranslationKey> = {
   "personal-addresses": "nearbyStations.neighborhoodScore.personalJourneys.addressesDataset",
   "home-work-journey": "nearbyStations.neighborhoodScore.personalJourneys.commuteDataset",
   "personal-journeys": "nearbyStations.neighborhoodScore.personalJourneys.journeysDataset",
+  "airport-catalogue": "nearbyStations.neighborhoodScore.airports.catalogueDataset",
+  "airport-journeys": "nearbyStations.neighborhoodScore.airports.journeysDataset",
+  "leisure-catalogue": "nearbyStations.neighborhoodScore.leisureHubs.catalogueDataset",
+  "leisure-journeys": "nearbyStations.neighborhoodScore.leisureHubs.journeysDataset",
 };
 const diagnosticsSummary = computed(() => {
   const datasets = [...(props.criteria ?? []).flatMap((criterion) => criterion.datasets),
+    ...(props.informationalCriteria ?? []).flatMap((criterion) => criterion.datasets),
     ...(props.realEstateMarket ? [{ status: props.realEstateMarket.status }, { status: props.realEstateMarket.rentStatus },
       ...(props.realEstateMarket.historyStatus ? [{ status: props.realEstateMarket.historyStatus }] : []),
       ...(props.realEstateMarket.typeStatus ? [{ status: props.realEstateMarket.typeStatus }] : [])] : [])];
@@ -160,6 +197,10 @@ function bandColor(band: NeighborhoodScoreBand | undefined): string | undefined 
 
 function factLabel(fact: NeighborhoodScoreResult["positiveFacts"][number]): string {
   return fact.label ?? (fact.labelKey ? t(fact.labelKey, transportSectionValues(fact, fact.labelValues, t)) : "");
+}
+
+function loadTransportJourneyPaths(layer: "core" | "bus"): Promise<GlobalMapPath[]> {
+  return props.loadJourneyPreviewPaths?.(layer) ?? Promise.resolve([]);
 }
 
 function datasetLabel(datasetId: string): string {
@@ -316,30 +357,27 @@ onBeforeUnmount(() => {
               <p v-if="realEstateMarket.durationMs !== undefined">{{ t("nearbyStations.realEstate.marketLoadDuration", { duration: (realEstateMarket.durationMs / 1000).toFixed(1) }) }}</p>
             </article>
             <article
-              v-for="category in result.categories"
-              :key="`diagnostic:${category.id}`"
+              v-for="criterion in diagnosticCriteria"
+              :key="`diagnostic:${criterion.id}`"
               class="nearby-neighborhood-score-card__diagnostics-category"
+              :data-criterion="criterion.id"
             >
               <header>
                 <div class="nearby-category-title">
-            <h3>{{ t(category.labelKey) }}</h3>
-            <button v-if="category.id === 'nature-leisure'" type="button" class="nearby-nature-help"
+            <h3>{{ t(criterion.labelKey) }}</h3>
+            <button v-if="criterion.id === 'nature-leisure'" type="button" class="nearby-nature-help"
               :aria-label="t('nearbyStations.neighborhoodScore.natureRules.title')" :aria-expanded="natureHelpOpen"
               @click="natureHelpOpen = !natureHelpOpen"><CircleHelp :size="18" aria-hidden="true" /></button>
           </div>
                 <span
-                  v-if="criteriaById.get(category.id)"
                   class="nearby-neighborhood-score-card__diagnostic-status"
-                  :data-status="criteriaById.get(category.id)?.status"
-                >{{ criterionStatusLabel(criteriaById.get(category.id)!.status) }}</span>
-                <span v-else class="nearby-neighborhood-score-card__diagnostic-status" data-status="idle">
-                  {{ criterionStatusLabel("idle") }}
-                </span>
+                  :data-status="criterion.status"
+                >{{ criterionStatusLabel(criterion.status) }}</span>
               </header>
-              <ul v-if="criteriaById.get(category.id)?.datasets.length">
+              <ul v-if="criterion.datasets.length">
                 <li
-                  v-for="dataset in criteriaById.get(category.id)!.datasets"
-                  :key="`${category.id}:${dataset.id}`"
+                  v-for="dataset in criterion.datasets"
+                  :key="dataset.id"
                   class="nearby-neighborhood-score-card__diagnostic-dataset"
                   :data-status="dataset.status"
                 >
@@ -355,7 +393,9 @@ onBeforeUnmount(() => {
                   <strong>{{ datasetStatusLabel(dataset.status) }}</strong>
                   <small v-if="dataset.durationMs !== undefined">{{ dataset.durationMs }} ms</small>
                   <small v-if="dataset.id === 'passenger-satisfaction' && dataset.source"><a :href="dataset.source" target="_blank" rel="noopener noreferrer">{{ t('nearbyStations.neighborhoodScore.satisfaction.source') }}</a></small>
-                  <small v-else-if="dataset.source">{{ t(dataset.id === 'food-markets' ? 'nearbyStations.neighborhoodScore.venueAnalysis.marketSource' : 'nearbyStations.neighborhoodScore.venueAnalysis.cinemaSource') }}</small>
+                  <small v-else-if="dataset.id === 'airport-catalogue' && dataset.source"><a :href="dataset.source" target="_blank" rel="noopener noreferrer">{{ t('nearbyStations.neighborhoodScore.airports.catalogueSource') }}</a></small>
+                  <small v-else-if="dataset.id === 'leisure-catalogue' && dataset.source"><a :href="dataset.source" target="_blank" rel="noopener noreferrer">{{ t('nearbyStations.neighborhoodScore.leisureHubs.catalogueSource') }}</a></small>
+                  <small v-else-if="dataset.source && (dataset.id === 'food-markets' || dataset.id === 'cinema-access')">{{ t(dataset.id === 'food-markets' ? 'nearbyStations.neighborhoodScore.venueAnalysis.marketSource' : 'nearbyStations.neighborhoodScore.venueAnalysis.cinemaSource') }}</small>
                   <small v-if="dataset.satisfactionCoverage">
                     {{ t('nearbyStations.neighborhoodScore.satisfaction.coverage', { covered: dataset.satisfactionCoverage.covered, total: dataset.satisfactionCoverage.total }) }}
                     · {{ t(`nearbyStations.neighborhoodScore.satisfaction.${dataset.satisfactionCoverage.coverage}`) }}
@@ -450,6 +490,16 @@ onBeforeUnmount(() => {
             <NatureVerdictPanel v-if="category.id === 'nature-leisure'" ref="naturePanel"
               :facts="natureMapFacts" :origin="natureOrigin" :places="educationPlaces" :transit="natureTransit"
               :focus="natureFocus" @prepare="emit('prepare-nature', $event)" @update:focus="emit('update:natureFocus', $event)" />
+            <HealthCarePanel v-if="category.id === 'health'" :facts="category.positiveFacts" :origin="healthOrigin"
+              :focus="healthFocus" :walking-routes="healthWalkingRoutes" @update:focus="emit('update:healthFocus', $event)" />
+            <TransportVerdictPanel v-if="category.id === 'transport'"
+              :model-value="transportFocusOpen ?? false" :selected-id="transportFocusId"
+              :facts="[...category.positiveFacts, ...category.negativeFacts, ...category.neutralFacts]"
+              :origin="transportOrigin" :origin-label="originLabel" :journey-run="transportJourneyRun"
+              :network="transportNetwork" :load-paths="loadTransportJourneyPaths"
+              :load-detail-paths="loadJourneyDetailPaths"
+              @update:model-value="emit('update:transportFocusOpen', $event)"
+              @update:selected-id="emit('update:transportFocusId', $event)" />
           </div>
         </header>
         <aside v-if="category.id === 'nature-leisure' && natureHelpOpen" class="nearby-nature-explanation">
@@ -466,10 +516,11 @@ onBeforeUnmount(() => {
           {{ t(category.id === 'daily-life' ? 'nearbyStations.neighborhoodScore.venueAnalysis.marketLoading' : 'nearbyStations.neighborhoodScore.venueAnalysis.cinemaLoading') }}
         </p>
         <slot v-if="category.id === 'transport'" name="personal-journeys" />
+        <slot v-if="category.id === 'nature-leisure'" name="leisure-hubs" :focus="leisureFocus" :origin="natureOrigin" />
         <p v-if="!category.available && !category.neutralFacts.length && criterion?.status !== 'loading'" class="nearby-neighborhood-score-card__category-empty">
           {{ category.unavailableReasonKey ? t(category.unavailableReasonKey) : t("nearbyStations.neighborhoodScore.noData") }}
         </p>
-        <div v-if="category.available || category.neutralFacts.length" class="nearby-neighborhood-score-card__facts">
+        <div v-if="category.available || category.positiveFacts.length || category.negativeFacts.length || category.neutralFacts.length" class="nearby-neighborhood-score-card__facts">
           <div
             v-if="category.id === 'education'"
             class="nearby-neighborhood-score-card__fact-group nearby-neighborhood-score-card__fact-group--education"

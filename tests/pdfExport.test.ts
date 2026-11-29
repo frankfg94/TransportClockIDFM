@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { exportPdf } from "../src/services/pdfExport";
-import { downloadNeighborhoodScorePdf } from "../src/features/nearby-stations/neighborhoodScorePdf";
+import { prepareNeighborhoodScorePdf } from "../src/features/nearby-stations/neighborhoodScorePdf";
 
 const native = vi.hoisted(() => ({ platform: vi.fn(), save: vi.fn() }));
 vi.mock("@capacitor/core", () => ({
@@ -24,7 +24,11 @@ describe("PDF export platform boundary", () => {
     const root = {
       querySelectorAll: (selector: string) => selector === "[data-verdict-pdf-sheet]" ? sheets : [],
     } as unknown as HTMLElement;
-    await expect(downloadNeighborhoodScorePdf(root, "resultats.pdf", "Résultats finaux", new AbortController().signal)).resolves.toMatchObject({ status: "saved" });
+    const prepared = await prepareNeighborhoodScorePdf(root, "Résultats finaux", new AbortController().signal);
+    expect(prepared.pages).toHaveLength(3);
+    expect(prepared.pages.every(page => page.startsWith("data:image/png;"))).toBe(true);
+    expect(native.save).not.toHaveBeenCalled();
+    await expect(exportPdf(prepared.bytes, "resultats.pdf")).resolves.toMatchObject({ status: "saved" });
     expect(capture.mock.calls.map(([sheet]) => sheet)).toEqual(sheets);
     expect(capture.mock.calls[0]?.[1]).toMatchObject({ scale: 2 });
     expect(canvas).toMatchObject({ width: 0, height: 0 });
@@ -40,8 +44,9 @@ describe("PDF export platform boundary", () => {
     expect(Number(size?.[2])).toBeCloseTo(841.89, 2);
   });
 
-  it("exports with a readable text badge when a remote line pictogram fails", async () => {
-    const source = "https://www.ratp.fr/sites/default/files/lines-assets/4.svg";
+  it.each([false, true])("exports the official image when available (%s)", async available => {
+    const source = available ? "https://assets.example.test/metro4.png" : "https://www.ratp.fr/sites/default/files/lines-assets/4.svg";
+    const embedded = "data:image/png;base64,AA==";
     const fallback = {
       className: "",
       style: {},
@@ -72,21 +77,32 @@ describe("PDF export platform boundary", () => {
     });
     native.save.mockResolvedValue({ status: "saved" });
     vi.stubGlobal("location", { href: "http://localhost/", origin: "http://localhost" });
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("proxy unavailable")));
+    const fetchIcon = available
+      ? vi.fn().mockResolvedValue(new Response(new Blob(["logo"], { type: "image/png" })))
+      : vi.fn().mockRejectedValue(new Error("proxy unavailable"));
+    vi.stubGlobal("fetch", fetchIcon);
+    vi.stubGlobal("Image", class { naturalWidth = 48; naturalHeight = 48; decode = async () => {}; });
+    vi.stubGlobal("document", { createElement: () => ({ getContext: () => ({ drawImage: vi.fn() }), toDataURL: () => embedded }) });
     const image = {
       currentSrc: source,
       src: source,
-      getAttribute: () => source,
+      getAttribute: (name: string) => name === "src" ? source : null,
     };
     const root = {
       querySelectorAll: (selector: string) => selector === ".line-icon-badge img" ? [image] : [{ id: "page" }],
     } as unknown as HTMLElement;
 
-    await expect(downloadNeighborhoodScorePdf(root, "resultats.pdf", "Résultats finaux", new AbortController().signal))
-      .resolves.toMatchObject({ status: "saved" });
-    expect(fallback.className).toBe("line-icon-badge__fallback");
-    expect(fallback.textContent).toBe("4");
-    expect(clonedImage.replaceWith).toHaveBeenCalledWith(fallback);
+    const prepared = await prepareNeighborhoodScorePdf(root, "Résultats finaux", new AbortController().signal);
+    await expect(exportPdf(prepared.bytes, "resultats.pdf")).resolves.toMatchObject({ status: "saved" });
+    expect(fetchIcon).toHaveBeenCalledOnce();
+    if (available) {
+      expect(clonedImage.setAttribute).toHaveBeenCalledWith("src", embedded);
+      expect(clonedImage.replaceWith).not.toHaveBeenCalled();
+    } else {
+      expect(fallback.className).toBe("line-icon-badge__fallback");
+      expect(fallback.textContent).toBe("4");
+      expect(clonedImage.replaceWith).toHaveBeenCalledWith(fallback);
+    }
     expect(native.save).toHaveBeenCalledOnce();
   });
 

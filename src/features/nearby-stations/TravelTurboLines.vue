@@ -11,6 +11,7 @@ import { turboDurationMinutes, turboTime } from "./travelTurbo";
 const props = withDefaults(defineProps<{
   sections: readonly NearbyJourneySection[];
   showLineIcons?: boolean;
+  fallbackUntilLoaded?: boolean;
 }>(), { showLineIcons: true });
 const { t } = useI18n();
 
@@ -82,6 +83,7 @@ function formatDuration(seconds: number): string {
         <LineIconBadge
           v-if="props.showLineIcons"
           :line="{ shortName: line.section.lineCode, ...createLinePresentation({ id: line.section.lineId, code: line.section.lineCode, mode: line.section.lineMode, color: line.section.lineColor }) }"
+          :fallback-until-loaded="props.fallbackUntilLoaded"
           compact
           eager
         />

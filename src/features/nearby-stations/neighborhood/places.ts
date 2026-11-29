@@ -11,6 +11,7 @@ export interface ScoredPlace {
   minutes: number;
   distanceMeters: number;
   routed: boolean;
+  durationSeconds?: number;
 }
 
 export function formatSupermarketLabel(place: ScoredPlace): string {
@@ -168,7 +169,7 @@ export function commercialDistanceMeters(left: Pick<NearbyPlace, "lat" | "lon">,
   return Math.sqrt(latMeters ** 2 + lonMeters ** 2);
 }
 
-function scorePlace(place: NearbyPlace, route?: NeighborhoodWalkingMetrics): ScoredPlace {
+export function scorePlace(place: NearbyPlace, route?: NeighborhoodWalkingMetrics): ScoredPlace {
   const routeDistance = finiteNonNegative(route?.distanceMeters);
   const routeDuration = finitePositive(route?.durationSeconds);
   const routed = routeDuration !== undefined
@@ -179,7 +180,7 @@ function scorePlace(place: NearbyPlace, route?: NeighborhoodWalkingMetrics): Sco
   const minutes = routeDuration !== undefined && routed
     ? Math.max(1, Math.ceil(routeDuration / 60))
     : Math.max(1, Math.ceil(distanceMeters / 80));
-  return { place, minutes, distanceMeters, routed };
+  return { place, minutes, distanceMeters, routed, ...(routed && routeDuration !== undefined ? { durationSeconds: routeDuration } : {}) };
 }
 
 export function makePlaceFact(options: {
@@ -193,6 +194,7 @@ export function makePlaceFact(options: {
   approximateKind: NeighborhoodFactKind;
   ruleKey: TranslationKey;
   ruleValues: TranslationParams;
+  healthPlaceAccesses?: NeighborhoodFact["healthPlaceAccesses"];
 }): NeighborhoodFact {
   const kind = options.place.routed ? options.routedKind : options.approximateKind;
   return makeFact({
@@ -211,6 +213,7 @@ export function makePlaceFact(options: {
     proof: options.place.routed ? "direct" : "derived",
     ruleKey: options.ruleKey,
     ruleValues: options.ruleValues,
+    healthPlaceAccesses: options.healthPlaceAccesses,
   });
 }
 

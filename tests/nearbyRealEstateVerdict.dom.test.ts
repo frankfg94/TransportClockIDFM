@@ -1,6 +1,7 @@
 import { flushPromises, mount } from "@vue/test-utils";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import NearbyRealEstateVerdict from "../src/features/nearby-stations/NearbyRealEstateVerdict.vue";
+import type { NearbyRealEstatePdfState } from "../src/features/nearby-stations/neighborhoodScorePdf";
 
 const mocks = vi.hoisted(() => ({ manifest: vi.fn(), city: vi.fn(), rent: vi.fn(), iris: vi.fn() }));
 vi.mock("../src/services/real-estate/compiledRealEstate", async original => ({
@@ -13,7 +14,7 @@ vi.mock("../src/features/transport-map/iris/irisGeometry", () => ({ pointInIrisG
 const years = Array.from({ length: 5 }, (_, i) => ({ year: 2021 + i, meanPriceM2: 4000 + i * 100, medianPriceM2: 4000 + i * 100, transactionCount: 20 + i }));
 const benchmark = { neighborhoodSalesPercentiles: { p25: 10, p50: 20, p75: 30, p90: 40 }, citySalesPercentiles: { p25: 10, p50: 20, p75: 30, p90: 40 } };
 const descriptor = (code: string) => ({ code, name: `City ${code}`, departmentCode: "92", medianPriceM2: 5000, transactionCount: 100, yearlyPrices: years });
-const file = (code: string, enough = true) => ({ referencePeriod: "2021–2025", neighborhoods: [{ codeIris: code, name: code, hasEnoughSales: enough, ...(enough ? { medianPriceM2: 4000, transactionCount: 80, yearlyPrices: years } : {}) }], cells: [] });
+const file = (code: string, enough = true) => ({ referencePeriod: "2021–2025", summary: descriptor(code), neighborhoods: [{ codeIris: code, name: code, hasEnoughSales: enough, ...(enough ? { medianPriceM2: 4000, transactionCount: 80, yearlyPrices: years } : {}) }], cells: [] });
 const iris = (code: string, lon: number) => ({ codeIris: code, communeCode: code, name: `Iris ${code}`, geometry: { lon } });
 
 beforeEach(() => {
@@ -27,10 +28,15 @@ describe("real estate verdict", () => {
   it("exports observed history and the municipal rent with its local purchase reference", async () => {
     const wrapper = mount(NearbyRealEstateVerdict, { props: { origin: { lon: 1, lat: 48 } } });
     await flushPromises();
-    const state = wrapper.emitted("export-state")!.at(-1)![0] as any;
+    const state = wrapper.emitted<[NearbyRealEstatePdfState]>("export-state")!.at(-1)![0];
     expect(state.market).toMatchObject({ status: "ready", rentStatus: "ready", coverage: "neighborhood" });
-    expect(state.section.items.join(" ")).toContain("2021–2025");
-    expect(state.section.items.join(" ")).toContain("2025-T3");
+    expect(state.report).toMatchObject({
+      referencePeriod: "2021–2025",
+      annualHistory: { scope: "neighborhood", values: years },
+      rentalReferencePeriod: "2025-T3",
+      rentPerSquareMeter: 20,
+      medianPriceM2: 4000,
+    });
     expect(wrapper.get('[data-testid="market-details"]').text()).toContain("2021–2025");
     wrapper.unmount();
   });
@@ -39,9 +45,10 @@ describe("real estate verdict", () => {
     mocks.rent.mockRejectedValue(new Error("offline"));
     const wrapper = mount(NearbyRealEstateVerdict, { props: { origin: { lon: 1, lat: 48 } } });
     await flushPromises();
-    const state = wrapper.emitted("export-state")!.at(-1)![0] as any;
+    const state = wrapper.emitted<[NearbyRealEstatePdfState]>("export-state")!.at(-1)![0];
     expect(state.market).toMatchObject({ status: "ready", rentStatus: "error", coverage: "city" });
-    expect(state.section.items.join(" ")).toContain("5 000");
+    expect(state.report).toMatchObject({ coverage: "city", medianPriceM2: 5000, annualHistory: { scope: "city", values: years } });
+    expect(state.report?.rentPerSquareMeter).toBeUndefined();
     wrapper.unmount();
   });
   it("presents an undivided municipality at city scale without comparing it to itself", async () => {
@@ -49,10 +56,11 @@ describe("real estate verdict", () => {
     mocks.city.mockResolvedValue({ ...file("A"), neighborhoods: [{ ...file("A").neighborhoods[0], codeIris: "A0000" }] });
     const wrapper = mount(NearbyRealEstateVerdict, { props: { origin: { lon: 1, lat: 48 } } });
     await flushPromises();
-    const state = wrapper.emitted("export-state")!.at(-1)![0] as any;
-    expect(state.market.coverage).toBe("undivided-city");
-    expect(state.section.subtitle).toBe("City A");
-    expect(state.section.items.join(" ")).not.toContain("Écart à la médiane de la ville");
+    const state = wrapper.emitted<[NearbyRealEstatePdfState]>("export-state")!.at(-1)![0];
+    expect(state.market?.coverage).toBe("undivided-city");
+    expect(state.report).toMatchObject({ cityName: "City A", medianPriceM2: 5000, annualHistory: { scope: "city", values: years } });
+    expect(state.report?.localComparison).toBeUndefined();
+    expect(state.report?.marketNotes?.join(" ")).not.toContain("Écart à la médiane de la ville");
     expect(wrapper.text()).not.toContain("City A · City A");
     wrapper.unmount();
   });

@@ -3,17 +3,27 @@ import { RULE_KEYS, SOURCE_KEYS } from "../i18nKeys";
 import type { TransportFactsContext } from "./context";
 import { createTransportFactCollection } from "./types";
 import { getNeighborhoodFrequencyLowThreshold, NEIGHBORHOOD_FREQUENCY_CONTEXT_MAX_SECONDS } from "../contracts";
+import { findLineById } from "../journeys";
 import { NEIGHBORHOOD_TRANSPORT_ACCESS_LIMIT_SECONDS } from "./heavyTransports";
 
 export function buildFrequencyFacts(context: TransportFactsContext) {
   const { positiveFacts, negativeFacts, neutralFacts } = createTransportFactCollection();
   const { readyFrequencies } = context;
   for (const entry of readyFrequencies) {
+    const profile = context.input.frequencyProfiles?.get(entry.lineId);
+    const frequencyFact = (options: Parameters<typeof makeFact>[0]) => {
+      const fact = makeFact(options);
+      if (profile) fact.frequencyTimetable = {
+        profile: { ...profile, stations: undefined },
+        lineColor: findLineById(context.input, entry.lineId)?.color,
+      };
+      return fact;
+    };
     const peakMinutes = entry.minutes;
     const minutes = Math.round(peakMinutes * 10) / 10;
     const values = { minutes, transport: entry.label, lines: entry.label };
     if (entry.accessSeconds > NEIGHBORHOOD_TRANSPORT_ACCESS_LIMIT_SECONDS) {
-      neutralFacts.push(makeFact({
+      neutralFacts.push(frequencyFact({
         id: `frequency-context:${entry.lineId}`,
         kind: "frequencyRemote",
         category: "transport",
@@ -30,7 +40,7 @@ export function buildFrequencyFacts(context: TransportFactsContext) {
         },
       }));
     } else if (peakMinutes <= 5) {
-      positiveFacts.push(makeFact({
+      positiveFacts.push(frequencyFact({
         id: `frequency-high:${entry.lineId}`,
         kind: "frequencyVeryGood",
         category: "transport",
@@ -49,7 +59,7 @@ export function buildFrequencyFacts(context: TransportFactsContext) {
         : peakMinutes >= getNeighborhoodFrequencyLowThreshold(entry.mode)
     ) {
       const threshold = getNeighborhoodFrequencyLowThreshold(entry.mode);
-      negativeFacts.push(makeFact({
+      negativeFacts.push(frequencyFact({
         id: `frequency-low:${entry.lineId}`,
         kind: "frequencyLow",
         category: "transport",
@@ -65,7 +75,7 @@ export function buildFrequencyFacts(context: TransportFactsContext) {
         ruleValues: { threshold },
       }));
     } else {
-      neutralFacts.push(makeFact({
+      neutralFacts.push(frequencyFact({
         id: `frequency-context:${entry.lineId}`,
         kind: "frequencyContext",
         category: "transport",

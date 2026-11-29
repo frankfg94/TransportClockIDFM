@@ -101,6 +101,7 @@ export type NeighborhoodFactKind =
   | "majorStationUnder40"
   | "majorStationContext"
   | "majorStationUnavailable"
+  | "airportAccess"
   | "employmentHubContext"
   | "employmentHubUnavailable"
   | "noctilienAtNight"
@@ -121,6 +122,10 @@ export type NeighborhoodFactKind =
   | "frequencyLow"
   | "frequencyContext"
   | "frequencyRemote"
+  | "eveningLate"
+  | "eveningEarly"
+  | "eveningInfo"
+  | "eveningFrequency"
   | "lastServiceEarly"
   | "lastServices"
   | "supermarketNearby"
@@ -207,6 +212,8 @@ export interface NeighborhoodFactTravelRoute {
   /** Scoring duration of an independent station-access option. */
   accessMinutes?: number;
   direction?: string;
+  /** Public passenger access point used as the actual route destination. */
+  passengerAccess?: string;
 }
 
 export interface NeighborhoodFactTravelDirection {
@@ -225,6 +232,24 @@ export interface NeighborhoodFactPlace {
   distanceMeters: number;
 }
 
+/** Structured access details for health places; presentation labels stay out of the data model. */
+export interface NeighborhoodFactPlaceAccess {
+  id: string;
+  factId: string;
+  name: string;
+  kind: "pharmacy" | "hospital";
+  lon?: number;
+  lat?: number;
+  durationSeconds?: number;
+  minutes?: number;
+  distanceMeters?: number;
+  mode: "walking" | "transit";
+  estimated: boolean;
+  journey?: NearbyJourney;
+  lines?: readonly string[];
+  station?: string;
+}
+
 /**
  * Compact line-level detail used by the nearby transport reliability fact.
  * Keeping only presentation data here avoids exposing the full indicator
@@ -240,8 +265,9 @@ export interface NeighborhoodFact {
   greenSpaceAccess?: GreenSpaceMapAccess;
   id: string;
   transportSection?: NeighborhoodTransportSection;
+  frequencyTimetable?: { profile: GtfsLineFrequencyResponse; lineColor?: string };
   transportMapAccess?: {
-    station: { name: string; lon: number; lat: number };
+    station: { id?: string; name: string; lon: number; lat: number };
     lines: readonly GlobalMapLine[];
     minutes: number;
     via?: string;
@@ -256,7 +282,7 @@ export interface NeighborhoodFact {
   /** Exceptional signals are promoted above ordinary strengths. */
   emphasis?: "exceptional";
   /** Presentation-only badge emphasis; defaults to `emphasis` without changing fact ordering. */
-  markerEmphasis?: "standard" | "strong" | "exceptional";
+  markerEmphasis?: "standard" | "half" | "strong" | "exceptional";
   /** Relative positive contribution, defaulting to 1. */
   contributionWeight?: number;
   labelKey?: TranslationKey;
@@ -271,12 +297,16 @@ export interface NeighborhoodFact {
   nearerStationAccesses?: readonly TranslationParams[];
   /** Members of a stacked signal, ordered from the closest to the farthest. */
   places?: readonly NeighborhoodFactPlace[];
+  /** Positive health establishments, one entry per OSM place ID. */
+  educationPlaces?: readonly import("./places").ScoredPlace[];
+  healthPlaceAccesses?: readonly NeighborhoodFactPlaceAccess[];
   /** Nearby service-quality lines, ordered by decreasing reliability. */
   transportReliabilityLines?: readonly NeighborhoodFactTransportReliabilityLine[];
   /** Exact unique members counted by the structural offer fact, including future projects. */
   transportLines?: readonly (Pick<GlobalMapLine, "id" | "code" | "label" | "mode" | "color" | "textColor" | "sourceLineId" | "aliases"> & { future?: boolean })[];
   /** One observation per requested operating line; undefined seconds means unavailable. */
   lastServices?: readonly { line: GlobalMapLine; seconds?: number; stopName?: string }[];
+  eveningService?: import("./verdict-transport-facts/eveningServices").EveningServiceObservation;
   evidence: NeighborhoodFactEvidence;
 }
 
@@ -390,6 +420,7 @@ export interface NeighborhoodScoreInput {
   frequencyProfiles?: ReadonlyMap<string, GtfsLineFrequencyResponse | undefined>;
   lineTopologies?: ReadonlyMap<string, LineTopology | undefined>;
   lastServiceByLine?: ReadonlyMap<string, GtfsLastService | undefined>;
+  eveningServices?: readonly import("./verdict-transport-facts/eveningServices").EveningServiceObservation[];
   hospitalJourneys?: Readonly<Record<string, readonly NearbyJourney[] | undefined>>;
   hospitalPlaces?: readonly NearbyPlace[];
   serviceQuality?: PublicServiceQuality;

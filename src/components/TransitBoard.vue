@@ -851,6 +851,7 @@ onUnmounted(() => {
           </Transition>
         </div>
 
+        <slot name="station-details" />
         <p class="board__city">{{ board.city }}</p>
       </div>
 

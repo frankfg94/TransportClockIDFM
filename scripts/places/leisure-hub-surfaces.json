@@ -1,0 +1,23 @@
+{
+  "node:2769364445": {
+    "m2": 1500,
+    "basis": "reported",
+    "sourceUrl": "https://latetedanslesnuages.com/centres/parisopera/",
+    "reviewedOn": "2026-11-29",
+    "siteLabel": "Opéra, Paris"
+  },
+  "node:12367278649": {
+    "m2": 3900,
+    "basis": "at-least",
+    "sourceUrl": "https://latetedanslesnuages.com/centres/paris-les-4-temps-la-defense/",
+    "reviewedOn": "2026-11-29",
+    "siteLabel": "La Défense, Puteaux"
+  },
+  "node:12400492101": {
+    "m2": 2000,
+    "basis": "reported",
+    "sourceUrl": "https://www.smile-world.fr/nos-parcs-a-paris-region-parisienne/paris-gaite-montparnasse",
+    "reviewedOn": "2026-11-29",
+    "siteLabel": "Gaîté-Montparnasse, Paris"
+  }
+}

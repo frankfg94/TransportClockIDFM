@@ -10,7 +10,12 @@ import { DEFAULT_NEXT_VECTOR_STYLE_URL, applyMapLibreLabelLocale, normalizeMapLi
 import type { LonLatPoint } from "../transport-map/geo/coordinateKernel";
 import type { MappedPreviewJourney } from "./neighborhood/journeyPreview";
 
-const props = defineProps<{ origin: LonLatPoint; journeys: readonly MappedPreviewJourney[]; selectedId: string }>();
+const props = withDefaults(defineProps<{
+  origin: LonLatPoint;
+  journeys: readonly MappedPreviewJourney[];
+  selectedId: string;
+  expanded?: boolean;
+}>(), { expanded: false });
 const emit = defineEmits<{ select: [id: string] }>();
 const { t, locale } = useI18n();
 const config = useRuntimeConfig();
@@ -67,12 +72,14 @@ function updatePins() {
     return { x, y, labelX, id, label };
   });
 }
-function fit() {
+function fit(animate = false) {
   if (!map || !container.value?.clientWidth || container.value.clientHeight < 120) return;
-  map.fitBounds(bounds.value, { padding: { left: 26, right: 26, top: 52, bottom: 64 }, maxZoom: 15, duration: 0 });
+  const reducedMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  map.fitBounds(bounds.value, { padding: { left: 26, right: 26, top: 52, bottom: 64 }, maxZoom: 15,
+    duration: animate && !reducedMotion ? 560 : 0 });
   updatePins();
 }
-function recenter() { manuallyMoved = false; fit(); }
+function recenter(animate = false) { manuallyMoved = false; fit(animate); }
 
 function localizeMap() {
   if (map) applyMapLibreLabelLocale(map as unknown as MapLibreLabelStyleAdapter, locale.value);
@@ -132,15 +139,16 @@ onMounted(() => {
   }
 });
 watch(data, value => { (map?.getSource(sourceId) as GeoJSONSource | undefined)?.setData(value); });
-watch([() => props.selectedId, () => props.selectedId ? props.journeys[0]?.row.selectedIndex : undefined], recenter);
-watch(() => bounds.value.toString(), () => { if (!manuallyMoved) fit(); });
+watch([() => props.selectedId, () => props.selectedId ? props.journeys[0]?.row.selectedIndex : undefined, () => bounds.value.toString()], () => {
+  if (!manuallyMoved) recenter(true);
+});
 watch(markers, updatePins);
 watch(locale, () => { if (status.value === "ready") localizeMap(); });
 onBeforeUnmount(() => { observer?.disconnect(); map?.remove(); map = undefined; });
 </script>
 
 <template>
-  <div class="journey-map" :data-status="status">
+  <div class="journey-map" :class="{ 'journey-map--expanded': expanded }" :data-status="status">
     <div ref="container" class="journey-map__canvas" :aria-label="selectedId ? t(`${prefix}.mapLabel`, { destination: journeys[0]?.row.label ?? '' }) : t(`${prefix}.allDestinations`)" />
     <template v-if="status !== 'unsupported'">
       <template v-for="pin of pins" :key="pin.id">
@@ -153,7 +161,7 @@ onBeforeUnmount(() => { observer?.disconnect(); map?.remove(); map = undefined; 
           <span>{{ pin.label }}</span>
         </div>
       </template>
-      <button type="button" class="journey-map__fit" :title="t(`${prefix}.recenter`)" :aria-label="t(`${prefix}.recenter`)" @click="recenter"><Scan :size="18" aria-hidden="true" /></button>
+      <button type="button" class="journey-map__fit" :title="t(`${prefix}.recenter`)" :aria-label="t(`${prefix}.recenter`)" @click="recenter(true)"><Scan :size="18" aria-hidden="true" /></button>
     </template>
     <p v-if="status !== 'ready' || baseFailed" class="journey-map__notice" role="status">{{ t(status === 'loading' ? `${prefix}.mapLoading` : `${prefix}.mapUnavailable`) }}</p>
   </div>
@@ -161,6 +169,7 @@ onBeforeUnmount(() => { observer?.disconnect(); map?.remove(); map = undefined; 
 
 <style scoped>
 .journey-map { position: relative; overflow: hidden; height: clamp(260px, 32vw, 340px); border: 1px solid var(--border); border-radius: 10px; background: #edf1ef; }
+.journey-map--expanded { box-sizing: border-box; min-height: 240px; height: auto; border: 0; border-radius: 8px; }
 .journey-map__canvas { position: absolute; inset: 0; }
 .journey-map__fit { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; color: #233d4d; border: 1px solid #becacb; border-radius: 8px; background: #fff; cursor: pointer; }
 .journey-map__pin { position: absolute; z-index: 1; transform: translate(-50%, -50%); width: 14px; height: 14px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: #233d4d; box-shadow: 0 0 0 1.5px #233d4d; pointer-events: none; }

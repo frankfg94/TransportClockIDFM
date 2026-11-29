@@ -41,6 +41,8 @@ export type NearbyHeavyCardinalDirection = "N" | "E" | "S" | "W";
 export interface NearbyJourneyRequest {
   /** Scheduling only; never changes routing limits or returned journeys. */
   purpose?: "transport" | "transport-benchmark" | "night-transport" | "places";
+  /** Deliver this destination independently of other probes for the same origin. */
+  independentDestination?: boolean;
   origin: Pick<GeocoderPoint, "lon" | "lat">;
   destination: Pick<GeocoderPoint, "id" | "lon" | "lat">;
   /** Optional Navitia stop-area URI used instead of the map centroid. */
@@ -203,6 +205,8 @@ export interface NearbyJourneySection {
   geometry?: NearbyJourneyPoint[];
   /** Optional ordered stop names when a journey provider can expose them. */
   stopNames?: string[];
+  /** Stops reached after boarding, including the alighting stop. */
+  stopCount?: number;
   /** Data-derived service pattern when the provider/network can identify it. */
   serviceType?: NearbyJourneyServiceType;
 }

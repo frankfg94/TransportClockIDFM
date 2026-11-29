@@ -8,6 +8,33 @@ export interface AutoDashboardCandidate extends GlobalMapDashboardTarget {
   straightLineMeters: number;
 }
 
+/** A walking matrix accepts 64 destinations. Reserve room for nearby modes
+ * that would otherwise be crowded out by bus stops in dense areas. */
+export function selectAutoDashboardRouteStations(
+  candidates: readonly AutoDashboardCandidate[],
+  previouslyVisible: ReadonlySet<string>,
+): Array<{ id: string; lat: number; lon: number }> {
+  const stations = new Map<string, { id: string; lat: number; lon: number }>();
+  const nearestByMode = new Map<GlobalMapDashboardTarget["line"]["mode"], Set<string>>();
+  for (const { line, station } of candidates) {
+    const nearest = nearestByMode.get(line.mode) ?? new Set<string>();
+    if (nearest.size >= 2) continue;
+    nearest.add(station.id);
+    nearestByMode.set(line.mode, nearest);
+    stations.set(station.id, { id: station.id, lat: station.lat, lon: station.lon });
+  }
+  for (const { station } of candidates) {
+    if (previouslyVisible.has(station.id)) {
+      stations.set(station.id, { id: station.id, lat: station.lat, lon: station.lon });
+    }
+  }
+  for (const { station } of candidates) {
+    if (stations.size >= 64) break;
+    stations.set(station.id, { id: station.id, lat: station.lat, lon: station.lon });
+  }
+  return [...stations.values()];
+}
+
 /** Select an actual physical stop for each supported line, independently. */
 export function collectAutoDashboardCandidates(
   entries: readonly NearbyStationEntry[],

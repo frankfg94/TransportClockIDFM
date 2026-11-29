@@ -25,6 +25,18 @@ import {
 import { GLOBAL_TRANSPORT_PLAN_CONFIG } from "../src/features/transport-map/config/globalTransportPlanConfig";
 
 describe("app settings", () => {
+  it("defaults and persists the AUTO dashboard radius and individual walking limits", () => {
+    const defaults = createDefaultAppSettings().autoDashboardDetection;
+    expect(defaults).toEqual({ radiusMeters: 1500, walkingMinutes: { BUS: 5, NOCTILIEN: 5, TRAM: 10, RER: 15 } });
+    expect(normalizeAppSettings({ version: 2 }).autoDashboardDetection).toEqual(defaults);
+    const stored = JSON.stringify({ autoDashboardDetection: {
+      radiusMeters: 5000, walkingMinutes: { BUS: 8, NOCTILIEN: -1, TRAM: 12, RER: "30" },
+    } });
+    expect(normalizeAppSettings(JSON.parse(stored)).autoDashboardDetection).toEqual({
+      radiusMeters: 5000, walkingMinutes: { BUS: 8, NOCTILIEN: 5, TRAM: 12, RER: 15 },
+    });
+  });
+
   it("persists the opt-in Verdict journey preview and defaults legacy settings to off", () => {
     expect(normalizeAppSettings({ version: 2 }).verdictJourneyPreviewEnabled).toBe(false);
     expect(normalizeAppSettings({ verdictJourneyPreviewEnabled: "true" }).verdictJourneyPreviewEnabled).toBe(false);

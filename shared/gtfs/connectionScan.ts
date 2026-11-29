@@ -231,6 +231,8 @@ export function routingSections(node: RoutingNode): NearbyJourneySection[] {
     if (section.vehicleJourneyId && preceding?.vehicleJourneyId === section.vehicleJourneyId) {
       if (dwell) sections.pop();
       preceding.durationSeconds += section.durationSeconds + (dwell ? last!.durationSeconds : 0);
+      preceding.stopCount = preceding.stopCount !== undefined && section.stopCount !== undefined
+        ? preceding.stopCount + section.stopCount : undefined;
       preceding.arrivalDateTime = section.arrivalDateTime;
       preceding.toStopPointId = section.toStopPointId; preceding.toStopAreaId = section.toStopAreaId;
       preceding.toPoint = section.toPoint; preceding.toName = section.toName;

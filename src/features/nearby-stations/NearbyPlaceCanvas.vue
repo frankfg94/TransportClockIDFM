@@ -49,6 +49,8 @@ type Entry = Point & {
   targetWidth: number;
   inViewport: boolean;
   target?: HTMLButtonElement;
+  scatterX: number;
+  scatterY: number;
   enterAt: number;
   leaveAt?: number;
 };
@@ -124,7 +126,7 @@ function rebuild(): void {
     const ariaLabel = t("nearbyStations.placeAria", { name: presentation.name, type: presentation.typeLabel,
       meters: nearbyPlaceWalkingDistanceMeters(point.place, route),
       walking: t("nearbyStations.walkingTime", { minutes: nearbyPlaceWalkingMinutes(point.place, route) }) });
-    const entry: Entry = { ...point, presentation, name, outside, ink,
+    const entry: Entry = { ...point, presentation, name, outside, ink, scatterX: 0, scatterY: 0,
       sprite: old?.ink === ink && old.presentation.iconId === presentation.iconId ? old.sprite : undefined,
       label: old?.name === name ? old?.label : undefined,
       targetWidth: 24,
@@ -140,6 +142,12 @@ function rebuild(): void {
   });
   entries.value = nextEntries;
   markerGroups.value = clusterNearbyPlaceMarkers(nextEntries, worldScaleAtZoom(reference.zoom));
+  for (const group of markerGroups.value) {
+    if (group.kind !== "place" || (!group.offsetX && !group.offsetY) || !group.item.inViewport) continue;
+    const point = worldToScreen({ x: group.item.worldX, y: group.item.worldY }, reference);
+    group.item.scatterX = Math.max(18 - point.x, Math.min(reference.viewportWidthCssPx - 18 - point.x, group.offsetX));
+    group.item.scatterY = Math.max(18 - point.y, Math.min(reference.viewportHeightCssPx - 18 - point.y, group.offsetY));
+  }
   clusterTargets.value = markerGroups.value.flatMap((group) => {
     if (group.kind !== "cluster") return [];
     const screen = worldToScreen({ x: group.centerWorldX, y: group.centerWorldY }, reference);
@@ -282,7 +290,8 @@ function prepareHoverRepaint(ctx: CanvasRenderingContext2D, camera: CameraState)
   for (const id of dirtyPlaces) {
     const entry = byId.get(id);
     if (!entry) continue;
-    const point = worldToScreen({ x: entry.worldX, y: entry.worldY }, camera);
+    const projected = worldToScreen({ x: entry.worldX, y: entry.worldY }, camera);
+    const point = { x: projected.x + entry.scatterX, y: projected.y + entry.scatterY };
     const offset = entry.name ? (fontSize * 1.1 + 6) / 2 : 0;
     const halfWidth = Math.max(22, (entry.label?.width ?? 0) / ratio / 2) + 1;
     const bottom = Math.max(22 - offset, entry.label ? 10 - offset + entry.label.height / ratio : 0) + 1;
@@ -352,8 +361,8 @@ function paint(now: number): void {
     if (isLeaving && (reducedMotion || elapsed >= NEARBY_PLACE_POP_MS)) {
       leaving.delete(entry.place.id); return;
     }
-    const x = (entry.worldX - camera.centerWorldX) * scale + camera.viewportWidthCssPx / 2;
-    const y = (entry.worldY - camera.centerWorldY) * scale + camera.viewportHeightCssPx / 2;
+    const x = (entry.worldX - camera.centerWorldX) * scale + camera.viewportWidthCssPx / 2 + entry.scatterX;
+    const y = (entry.worldY - camera.centerWorldY) * scale + camera.viewportHeightCssPx / 2 + entry.scatterY;
     if (!isLeaving) syncEntryVisibility(entry, x, y);
     if (x < -64 || y < -48 || x > camera.viewportWidthCssPx + 64 || y > camera.viewportHeightCssPx + 48) {
       if (isLeaving) leaving.delete(entry.place.id);
@@ -453,13 +462,13 @@ function hitTest(event: MouseEvent | PointerEvent): Entry | undefined {
     centerWorldY: world.y,
     viewportWidthCssPx: radiusPx * 2,
     viewportHeightCssPx: radiusPx * 2,
-  });
+  }, 64);
   let closest: { entry: Entry; distance: number } | undefined;
   for (const candidate of candidates) {
     const entry = entryById.value.get(candidate.place.id);
     if (!entry) continue;
     const projected = worldToScreen({ x: entry.worldX, y: entry.worldY }, camera);
-    const distance = Math.hypot(projected.x - point.x, projected.y - point.y);
+    const distance = Math.hypot(projected.x + entry.scatterX - point.x, projected.y + entry.scatterY - point.y);
     if (distance <= radiusPx && (!closest || distance < closest.distance)) {
       closest = { entry, distance };
     }
@@ -526,8 +535,18 @@ function handleCanvasKeydown(event: KeyboardEvent): void {
 }
 
 function activeStyle(entry: Entry) {
-  const point = worldToScreen({ x: entry.worldX, y: entry.worldY }, props.camera);
+  const projected = worldToScreen({ x: entry.worldX, y: entry.worldY }, props.camera);
+  const point = { x: projected.x + entry.scatterX, y: projected.y + entry.scatterY };
   return { left: `${point.x}px`, top: `${point.y}px` };
+}
+function targetPosition(entry: Entry) {
+  const zoom = 2 ** (props.camera.zoom - reference.zoom);
+  return {
+    left: `${entry.x + entry.scatterX / zoom}px`,
+    top: `${entry.y + entry.scatterY / zoom}px`,
+    width: `${entry.targetWidth}px`,
+    height: entry.name ? `${fontSize * 1.1 + 30}px` : "24px",
+  };
 }
 function clearHover(id = hoveredId.value): void { if (hoveredId.value === id) hoveredId.value = undefined; }
 defineExpose({ clearHover });
@@ -585,7 +604,7 @@ onBeforeUnmount(() => {
         :ref="element => { entry.target = element as HTMLButtonElement | undefined; }"
         v-memo="[entry, entry.place.id === selectedPlaceId]"
         class="nearby-map__place" :class="{ 'nearby-map__place--outside': entry.outside, 'nearby-map__place--active': entry.place.id === selectedPlaceId }"
-        :style="{ left: `${entry.x}px`, top: `${entry.y}px`, width: `${entry.targetWidth}px`, height: entry.name ? `${fontSize * 1.1 + 30}px` : '24px' }"
+        :style="targetPosition(entry)"
         :data-place-id="entry.place.id" :aria-label="entry.ariaLabel" :aria-pressed="selectedPlaceId === entry.place.id"
         :tabindex="entry.inViewport ? 0 : -1" :aria-hidden="entry.inViewport ? undefined : true" type="button"
         @mouseenter="hoveredId = entry.place.id" @mouseleave="clearHover(entry.place.id)"

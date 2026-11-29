@@ -40,6 +40,9 @@ export interface UseNearbyStationsOptions {
   createDataSource?: () => TransportMapDataSource;
   /** Use the normalized bootstrap for nearby lookup instead of the full map catalogue. */
   stationCatalog?: "bootstrap" | "full";
+  maxRadiusMeters?: number;
+  /** Let the caller coordinate filter changes with its own station scans. */
+  rescanOnFilterChange?: boolean;
   initialDraft?: NearbyStationsDraft;
 }
 
@@ -87,12 +90,12 @@ export function useNearbyStations(options: UseNearbyStationsOptions = {}) {
   });
 
   watch(radius, (value) => {
-    const normalized = normalizeNearbyRadius(value);
+    const normalized = normalizeNearbyRadius(value, options.maxRadiusMeters);
     if (normalized !== value) {
       radius.value = normalized;
       return;
     }
-    if (!selectedPlace.value || !enabled.value) return;
+    if (!selectedPlace.value || !enabled.value || options.rescanOnFilterChange === false) return;
     scheduleStationScan();
   });
 
@@ -102,7 +105,7 @@ export function useNearbyStations(options: UseNearbyStationsOptions = {}) {
       clusterGroupingDistanceMeters.value = normalized;
       return;
     }
-    if (!selectedPlace.value || !enabled.value) return;
+    if (!selectedPlace.value || !enabled.value || options.rescanOnFilterChange === false) return;
     scheduleStationScan();
   });
 
@@ -475,6 +478,7 @@ export function useNearbyStations(options: UseNearbyStationsOptions = {}) {
     selectPlace,
     useCoordinates,
     scanNearbyStations,
+    cancelStationScan,
     queryTransportMapViewport,
     loadJourneyDetailPaths,
     loadJourneyPreviewPaths: async (layer: "core" | "bus") => (await ensureSource()).ensureRegionalLayer(layer),

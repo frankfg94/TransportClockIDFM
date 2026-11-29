@@ -10,17 +10,28 @@ import type { NeighborhoodJourneyBenchmark } from "./neighborhood/contracts";
 import { resolveGlobalTransportItineraryLine } from "../line-map/globalTransportItineraryGeometry";
 import { summarizeJourney } from "./neighborhood/journeys";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   run: JourneyPreviewRun;
   originLabel: string;
   network?: TransportMapNetwork;
   loadDetailPaths?: (lineId: string) => Promise<GlobalMapPath[]>;
   loadPaths: (layer: "core" | "bus") => Promise<GlobalMapPath[]>;
-}>();
+  selectedDestinationId?: string;
+  showDestinationSelector?: boolean;
+  expanded?: boolean;
+}>(), { showDestinationSelector: true, expanded: false });
+const emit = defineEmits<{ "update:selectedDestinationId": [id: string] }>();
 const NeighborhoodJourneyMap = defineAsyncComponent(() => import("./NeighborhoodJourneyMap.vue"));
 const { t } = useI18n();
 const prefix = "nearbyStations.neighborhoodScore.journeyPreview" as const;
-const destinationId = ref(props.run.destinations[0]?.id ?? "");
+const localDestinationId = ref(props.run.destinations[0]?.id ?? "");
+const destinationId = computed({
+  get: () => props.selectedDestinationId ?? localDestinationId.value,
+  set: (id: string) => {
+    if (props.selectedDestinationId !== undefined) emit("update:selectedDestinationId", id);
+    else localDestinationId.value = id;
+  },
+});
 const choices = ref<Record<string, number>>({});
 const benchmark = computed(() => props.run.benchmarks.find(b => b.id === destinationId.value));
 const corePaths = shallowRef<GlobalMapPath[]>([]);
@@ -70,13 +81,13 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="journey-preview" data-testid="verdict-journey-preview" :aria-label="t(`${prefix}.title`)">
+  <section class="journey-preview" :class="{ 'journey-preview--expanded': expanded }" data-testid="verdict-journey-preview" :aria-label="t(`${prefix}.title`)">
     <header class="journey-preview__head">
       <div class="journey-preview__origin">
         <strong>{{ t(`${prefix}.title`) }}</strong>
         <span><MapPin :size="15" aria-hidden="true" />{{ originLabel || t(`${prefix}.origin`) }}</span>
       </div>
-      <label class="journey-preview__field">
+      <label v-if="showDestinationSelector" class="journey-preview__field">
         <span>{{ t(`${prefix}.destination`) }}</span>
         <span class="journey-preview__select">
           <select v-model="destinationId" data-testid="journey-destination">
@@ -87,7 +98,7 @@ onMounted(() => {
         </span>
       </label>
     </header>
-    <NeighborhoodJourneyMap :origin="run.origin" :journeys="mapped" :selected-id="destinationId" @select="destinationId = $event" />
+    <NeighborhoodJourneyMap :origin="run.origin" :journeys="mapped" :selected-id="destinationId" :expanded="expanded" @select="destinationId = $event" />
     <div v-if="row" class="journey-preview__result" aria-live="polite" :data-destination="row.id" :data-status="row.status">
       <template v-if="row.summary">
         <div class="journey-preview__metrics">
@@ -133,6 +144,8 @@ onMounted(() => {
 
 <style scoped>
 .journey-preview { margin-bottom: 12px; padding: clamp(12px, 2vw, 20px); display: grid; gap: 12px; min-width: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); }
+.journey-preview--expanded { box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; margin: 0; padding: clamp(12px, 2vw, 22px); overflow: auto; border: 0; border-radius: 0; }
+.journey-preview--expanded > .journey-map { flex: 1 1 auto; min-height: 240px; height: auto; }
 .journey-preview__head, .journey-preview__result, .journey-preview__metrics, .journey-preview__lines { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
 .journey-preview__head, .journey-preview__result { justify-content: space-between; }
 .journey-preview__origin, .journey-preview__field { display: grid; gap: 3px; min-width: 0; }

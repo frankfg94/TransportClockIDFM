@@ -3,16 +3,17 @@ import { Capacitor, registerPlugin } from "@capacitor/core";
 export type PdfExportResult =
   | { status: "saved"; uri?: string; fileName?: string }
   | { status: "cancelled" }
-  | { status: "downloaded" };
+  | { status: "downloaded" }
+  | { status: "blocked" };
 
 interface NativePdfExportPlugin {
-  save(options: { base64: string; fileName: string }): Promise<Exclude<PdfExportResult, { status: "downloaded" }>>;
+  save(options: { base64: string; fileName: string }): Promise<Extract<PdfExportResult, { status: "saved" | "cancelled" }>>;
 }
 
 const NativePdfExport = registerPlugin<NativePdfExportPlugin>("PdfExport");
 
 /** One platform boundary for already-generated PDF bytes; no document logic. */
-export async function exportPdf(bytes: Uint8Array, fileName: string): Promise<PdfExportResult> {
+export async function exportPdf(bytes: Uint8Array, fileName: string, options: { automatic?: boolean } = {}): Promise<PdfExportResult> {
   if (String.fromCharCode(...bytes.subarray(0, 5)) !== "%PDF-") throw new Error("Invalid PDF bytes");
   if (Capacitor.getPlatform() === "android") {
     let binary = "";
@@ -24,6 +25,13 @@ export async function exportPdf(bytes: Uint8Array, fileName: string): Promise<Pd
     return result;
   }
   if (typeof document === "undefined" || typeof URL === "undefined") throw new Error("PDF download is unavailable");
+  // In an embedded browser, delay can lose the activation required for
+  // a download. Let a real click supply it instead of opening a second flow.
+  if (options.automatic && typeof window !== "undefined" && !navigator.userActivation?.isActive
+    && (window.self !== window.top || /iPhone|iPad|iPod/u.test(navigator.userAgent)
+      || (/Safari/u.test(navigator.userAgent) && !/Chrome|Chromium|Edg/u.test(navigator.userAgent)))) {
+    return { status: "blocked" };
+  }
   const objectUrl = URL.createObjectURL(new Blob([Uint8Array.from(bytes).buffer], { type: "application/pdf" }));
   const link = document.createElement("a");
   try {

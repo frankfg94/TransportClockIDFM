@@ -42,3 +42,11 @@ export function summarizeComparisonGreen(rows: readonly (ComparisonGreen | undef
       : legacySpaces ? rows.reduce((sum, row) => sum + row!.areaM2!, 0) : undefined,
   };
 }
+
+/** Use one inventory for every IRIS in a comparison. Missing coverage remains unknown. */
+export function comparisonParkInventory(rows: readonly (ComparisonGreen | undefined)[]) {
+  const hasRegional = (row: ComparisonGreen | undefined) => row?.publicParkAreaM2 !== undefined;
+  const localArea = (row: ComparisonGreen | undefined) => row?.error ? undefined : row?.areaM2;
+  const regional = rows.some(hasRegional) && (rows.every(hasRegional) || !rows.every(row => localArea(row) !== undefined));
+  return { regional, area: (row: ComparisonGreen | undefined) => regional ? row?.publicParkAreaM2 : localArea(row) };
+}

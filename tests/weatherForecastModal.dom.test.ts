@@ -1,4 +1,5 @@
 import { normalizeNewsPreferences } from "../src/features/transport-news/types";
+import { DEFAULT_AUTO_DASHBOARD_DETECTION } from "../src/features/auto-dashboard/detectionSettings";
 import { flushPromises, mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { nextTick } from "vue";
@@ -6,6 +7,7 @@ import type { AppSettings } from "../src/features/app-settings/appSettings";
 import type { WeatherResponse } from "../src/features/weather/types";
 
 const baseSettings: AppSettings = {
+  autoDashboardDetection: DEFAULT_AUTO_DASHBOARD_DETECTION,
   verdictPersonalJourneys: [],
   verdictJourneyPreviewEnabled: false,
   version: 2,

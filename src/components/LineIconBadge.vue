@@ -111,6 +111,7 @@ function getLineModeLabel(line: typeof props.line): string {
       v-if="currentIconUrl"
       v-show="!fallbackUntilLoaded || loadedIconUrl === currentIconUrl"
       :src="currentIconUrl"
+      :data-line-icon-candidates="eager ? iconCandidatesKey : undefined"
       :alt="t('lineMap.lineAlt', { line: displayLabel })"
       :loading="eager ? 'eager' : 'lazy'"
       decoding="async"

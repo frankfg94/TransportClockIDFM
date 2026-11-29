@@ -42,10 +42,10 @@ export interface NearbyStationSelection {
   lineIds: string[];
 }
 
-export function normalizeNearbyRadius(value: number): number {
+export function normalizeNearbyRadius(value: number, maxMeters = NEARBY_RADIUS_MAX_METERS): number {
   if (!Number.isFinite(value)) return NEARBY_RADIUS_DEFAULT_METERS;
   const rounded = Math.round(value / NEARBY_RADIUS_STEP_METERS) * NEARBY_RADIUS_STEP_METERS;
-  return Math.min(NEARBY_RADIUS_MAX_METERS, Math.max(NEARBY_RADIUS_MIN_METERS, rounded));
+  return Math.min(maxMeters, Math.max(NEARBY_RADIUS_MIN_METERS, rounded));
 }
 
 export function normalizeNearbyClusterGrouping(value: number): number {

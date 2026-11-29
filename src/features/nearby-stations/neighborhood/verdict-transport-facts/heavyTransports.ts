@@ -466,7 +466,7 @@ export function makeTransportAccessFact(signal: NeighborhoodTransportAccessSigna
   fact.transportSection = signal.section;
   if (signal.station) {
     fact.transportMapAccess = {
-      station: { name: signal.station.name, lon: signal.station.lon, lat: signal.station.lat },
+      station: { id: signal.station.id, name: signal.station.name, lon: signal.station.lon, lat: signal.station.lat },
       lines: [signal.line],
       minutes: signal.minutes,
       via: signal.via,

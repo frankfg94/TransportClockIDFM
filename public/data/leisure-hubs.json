@@ -1,0 +1,3165 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "region": "idf",
+      "osmTimestamp": "2026-11-27T21:21:21Z"
+    },
+    {
+      "region": "picardie",
+      "osmTimestamp": "2026-11-27T21:21:21Z"
+    }
+  ],
+  "hubs": [
+    {
+      "id": "node:10009378336",
+      "name": "Urban Jump",
+      "category": "indoor",
+      "lon": 2.0548143,
+      "lat": 49.0528491,
+      "accesses": [
+        {
+          "id": "node:10009378336",
+          "lon": 2.0548143,
+          "lat": 49.0528491,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.urban-jump.com/trampolinepark/cergy/",
+      "activities": [
+        "trampoline"
+      ]
+    },
+    {
+      "id": "node:10061230309",
+      "name": "I-Way",
+      "category": "arcade",
+      "lon": 2.040808,
+      "lat": 48.7841324,
+      "accesses": [
+        {
+          "id": "node:10061230309",
+          "lon": 2.040808,
+          "lat": 48.7841324,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://paris.i-way-world.com/",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:10061230311",
+      "name": "Smile World",
+      "category": "multi-activity",
+      "lon": 2.0425305,
+      "lat": 48.7829108,
+      "accesses": [
+        {
+          "id": "node:10061230311",
+          "lon": 2.0425305,
+          "lat": 48.7829108,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "bowling",
+        "laser-tag"
+      ],
+      "city": "Montigny-le-Bretonneux"
+    },
+    {
+      "id": "node:10121385118",
+      "name": "Espace Jeux",
+      "category": "arcade",
+      "lon": 2.3617883,
+      "lat": 48.7310779,
+      "accesses": [
+        {
+          "id": "node:10121385118",
+          "lon": 2.3617883,
+          "lat": 48.7310779,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:10175392466",
+      "name": "L'uzine",
+      "category": "indoor",
+      "lon": 3.0966277,
+      "lat": 48.8084135,
+      "accesses": [
+        {
+          "id": "node:10175392466",
+          "lon": 3.0966277,
+          "lat": 48.8084135,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:10563530378",
+      "name": "Bowling Front de Seine",
+      "category": "indoor",
+      "lon": 2.2843452,
+      "lat": 48.8492059,
+      "accesses": [
+        {
+          "id": "node:10563530378",
+          "lon": 2.2843452,
+          "lat": 48.8492059,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://xbowlingsympas.com/fr/bowling-paris-front-de-seine/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:10688364596",
+      "name": "Speed Park",
+      "category": "indoor",
+      "lon": 2.0407481,
+      "lat": 48.7838911,
+      "accesses": [
+        {
+          "id": "node:10688364596",
+          "lon": 2.0407481,
+          "lat": 48.7838911,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:10970263861",
+      "name": "Go Park",
+      "category": "theme-park",
+      "lon": 2.0796992,
+      "lat": 49.0457395,
+      "accesses": [],
+      "website": "https://www.gopark.fr/"
+    },
+    {
+      "id": "node:11006166389",
+      "name": "Crazy Park",
+      "category": "theme-park",
+      "lon": 2.4786391,
+      "lat": 48.7795918,
+      "accesses": [],
+      "website": "https://crazypark.com/"
+    },
+    {
+      "id": "node:11048291353",
+      "name": "Planet Récré",
+      "category": "indoor",
+      "lon": 3.3909237,
+      "lat": 49.0660052,
+      "accesses": [
+        {
+          "id": "node:11048291353",
+          "lon": 3.3909237,
+          "lat": 49.0660052,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:11238721411",
+      "name": "Bowling Foch",
+      "category": "indoor",
+      "lon": 2.2925544,
+      "lat": 48.8733377,
+      "accesses": [
+        {
+          "id": "node:11238721411",
+          "lon": 2.2925544,
+          "lat": 48.8733377,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.bowling-foch.com",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:11487067647",
+      "name": "Pep's Bowling",
+      "category": "indoor",
+      "lon": 2.5345763,
+      "lat": 48.6828385,
+      "accesses": [
+        {
+          "id": "node:11487067647",
+          "lon": 2.5345763,
+          "lat": 48.6828385,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:11569340569",
+      "name": "Palomano",
+      "category": "multi-activity",
+      "lon": 2.7520254,
+      "lat": 48.8574658,
+      "accesses": [
+        {
+          "id": "node:11569340569",
+          "lon": 2.7520254,
+          "lat": 48.8574658,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.palomano.com/parcs/val-deurope/",
+      "activities": [
+        "arcade",
+        "indoor-play"
+      ],
+      "city": "Chanteloup-en-Brie"
+    },
+    {
+      "id": "node:11879156416",
+      "name": "To Play",
+      "category": "indoor",
+      "lon": 2.7164928,
+      "lat": 48.3996956,
+      "accesses": [
+        {
+          "id": "node:11879156416",
+          "lon": 2.7164928,
+          "lat": 48.3996956,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.to-play.fr",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Fontainebleau"
+    },
+    {
+      "id": "node:11967677579",
+      "name": "Action Factory",
+      "category": "arcade",
+      "lon": 2.8168338,
+      "lat": 48.8303419,
+      "accesses": [
+        {
+          "id": "node:11967677579",
+          "lon": 2.8168338,
+          "lat": 48.8303419,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:12042936140",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.1017822,
+      "lat": 49.0238902,
+      "accesses": [
+        {
+          "id": "node:12042936140",
+          "lon": 2.1017822,
+          "lat": 49.0238902,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/eragny/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:1207355434",
+      "name": "Tacot des Lacs",
+      "category": "theme-park",
+      "lon": 2.7076574,
+      "lat": 48.3129917,
+      "accesses": [],
+      "website": "http://tacotdeslacs.free.fr/"
+    },
+    {
+      "id": "node:12229838617",
+      "name": "Gulli Parc",
+      "category": "indoor",
+      "lon": 2.2767802,
+      "lat": 48.6678582,
+      "accesses": [
+        {
+          "id": "node:12229838617",
+          "lon": 2.2767802,
+          "lat": 48.6678582,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.gulli-parc.com/nos-parcs/la-ville-du-bois/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:12285051302",
+      "name": "Palomano",
+      "category": "indoor",
+      "lon": 2.2006094,
+      "lat": 48.8761523,
+      "accesses": [
+        {
+          "id": "node:12285051302",
+          "lon": 2.2006094,
+          "lat": 48.8761523,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.palomano.com/parcs/rueil-malmaison/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Rueil-Malmaison"
+    },
+    {
+      "id": "node:12285059501",
+      "name": "Palomano",
+      "category": "indoor",
+      "lon": 2.3016127,
+      "lat": 48.9054731,
+      "accesses": [
+        {
+          "id": "node:12285059501",
+          "lon": 2.3016127,
+          "lat": 48.9054731,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.palomano.com/parcs/clichy/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Clichy"
+    },
+    {
+      "id": "node:12326985657",
+      "name": "Petit nuage",
+      "category": "indoor",
+      "lon": 2.33079,
+      "lat": 48.9119031,
+      "accesses": [
+        {
+          "id": "node:12326985657",
+          "lon": 2.33079,
+          "lat": 48.9119031,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:12367278649",
+      "name": "La Tête dans les Nuages",
+      "category": "arcade",
+      "lon": 2.2376355,
+      "lat": 48.8901738,
+      "accesses": [
+        {
+          "id": "node:12367278649",
+          "lon": 2.2376355,
+          "lat": 48.8901738,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://latetedanslesnuages.com/centres/paris-les-4-temps-la-defense/",
+      "activities": [
+        "arcade"
+      ],
+      "area": {
+        "m2": 3900,
+        "basis": "at-least",
+        "sourceUrl": "https://latetedanslesnuages.com/centres/paris-les-4-temps-la-defense/",
+        "reviewedOn": "2026-11-29",
+        "kind": "indoor-reported"
+      },
+      "city": "La Défense, Puteaux"
+    },
+    {
+      "id": "node:12400492101",
+      "name": "Smile World - Montparnasse",
+      "category": "arcade",
+      "lon": 2.3218704,
+      "lat": 48.8387557,
+      "accesses": [
+        {
+          "id": "node:12400492101",
+          "lon": 2.3218704,
+          "lat": 48.8387557,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.smile-world.fr/nos-parcs-a-paris-region-parisienne/paris-gaite-montparnasse",
+      "activities": [
+        "arcade"
+      ],
+      "area": {
+        "m2": 2000,
+        "basis": "reported",
+        "sourceUrl": "https://www.smile-world.fr/nos-parcs-a-paris-region-parisienne/paris-gaite-montparnasse",
+        "reviewedOn": "2026-11-29",
+        "kind": "indoor-reported"
+      },
+      "city": "Gaîté-Montparnasse, Paris"
+    },
+    {
+      "id": "node:12617862101",
+      "name": "Parc Aventure Floreval",
+      "category": "theme-park",
+      "lon": 2.1884052,
+      "lat": 48.6078473,
+      "accesses": []
+    },
+    {
+      "id": "node:12687207401",
+      "name": "Pop Corn Labyrinthe",
+      "category": "theme-park",
+      "lon": 2.2131028,
+      "lat": 48.6389585,
+      "accesses": [],
+      "website": "https://www.popcornlabyrinthe.fr/essonne/",
+      "city": "Marcoussis"
+    },
+    {
+      "id": "node:12688663842",
+      "name": "Speed Park",
+      "category": "indoor",
+      "lon": 2.3020283,
+      "lat": 48.5810613,
+      "accesses": [
+        {
+          "id": "node:12688663842",
+          "lon": 2.3020283,
+          "lat": 48.5810613,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.kartingbowling.com/bretigny-sur-orge/page-contact-et-plan-d-acces-11.html",
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:12709903345",
+      "name": "Labyrinthe Nature Val d’Europe 77",
+      "category": "theme-park",
+      "lon": 2.8353963,
+      "lat": 48.8190129,
+      "accesses": [],
+      "website": "https://labyrinthenature.fr/",
+      "city": "Villeneuve le Comte"
+    },
+    {
+      "id": "node:12729274166",
+      "name": "Sparkling VR",
+      "category": "arcade",
+      "lon": 2.3230555,
+      "lat": 48.8752573,
+      "accesses": [
+        {
+          "id": "node:12729274166",
+          "lon": 2.3230555,
+          "lat": 48.8752573,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.sparklingvr.com/",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:12741320435",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.394188,
+      "lat": 48.820318,
+      "accesses": [
+        {
+          "id": "node:12741320435",
+          "lon": 2.394188,
+          "lat": 48.820318,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/ivry/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:12846556938",
+      "name": "Pixel Games Paris",
+      "category": "arcade",
+      "lon": 2.3444323,
+      "lat": 48.8714683,
+      "accesses": [
+        {
+          "id": "node:12846556938",
+          "lon": 2.3444323,
+          "lat": 48.8714683,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://pixelgamesparis.fr",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:12846975579",
+      "name": "AbracadaParc",
+      "category": "theme-park",
+      "lon": 2.4646832,
+      "lat": 49.0126518,
+      "accesses": []
+    },
+    {
+      "id": "node:12891719050",
+      "name": "The Edge",
+      "category": "arcade",
+      "lon": 2.3571748,
+      "lat": 48.8676852,
+      "accesses": [
+        {
+          "id": "node:12891719050",
+          "lon": 2.3571748,
+          "lat": 48.8676852,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.thedge-vr.com",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:12918628186",
+      "name": "Gulli Parc",
+      "category": "indoor",
+      "lon": 2.5428355,
+      "lat": 48.6205602,
+      "accesses": [
+        {
+          "id": "node:12918628186",
+          "lon": 2.5428355,
+          "lat": 48.6205602,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.gulli-parc.com/nos-parcs/carre-senart/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:12960607932",
+      "name": "Little Studio - Little Villette",
+      "category": "indoor",
+      "lon": 2.3910644,
+      "lat": 48.8901422,
+      "accesses": [
+        {
+          "id": "node:12960607932",
+          "lon": 2.3910644,
+          "lat": 48.8901422,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://lavillette.com",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:12972934501",
+      "name": "Pop Corn Labyrinthe",
+      "category": "theme-park",
+      "lon": 2.7215477,
+      "lat": 49.0525913,
+      "accesses": [],
+      "website": "https://www.popcornlabyrinthe.fr/seine-et-marne/",
+      "city": "Rouvres"
+    },
+    {
+      "id": "node:12987540701",
+      "name": "Paris Plages, Caroussel, Boats, Fun",
+      "category": "theme-park",
+      "lon": 2.3776204,
+      "lat": 48.8870296,
+      "accesses": []
+    },
+    {
+      "id": "node:13007101107",
+      "name": "Gulli Parc",
+      "category": "indoor",
+      "lon": 2.8705373,
+      "lat": 48.9475913,
+      "accesses": [
+        {
+          "id": "node:13007101107",
+          "lon": 2.8705373,
+          "lat": 48.9475913,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.gulli-parc.com/nos-parcs/meaux/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Villenoy"
+    },
+    {
+      "id": "node:13049888286",
+      "name": "Dundee Parc",
+      "category": "multi-activity",
+      "lon": 2.4506751,
+      "lat": 48.6082968,
+      "accesses": [
+        {
+          "id": "node:13049888286",
+          "lon": 2.4506751,
+          "lat": 48.6082968,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.dundee-parc.fr",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ]
+    },
+    {
+      "id": "node:13057822782",
+      "name": "Gaming Center",
+      "category": "arcade",
+      "lon": 2.4946161,
+      "lat": 48.8175838,
+      "accesses": [
+        {
+          "id": "node:13057822782",
+          "lon": 2.4946161,
+          "lat": 48.8175838,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ],
+      "city": "Champigny-sur-Marne"
+    },
+    {
+      "id": "node:13108414409",
+      "name": "Clutch Gaming",
+      "category": "arcade",
+      "lon": 2.3292197,
+      "lat": 48.9041081,
+      "accesses": [
+        {
+          "id": "node:13108414409",
+          "lon": 2.3292197,
+          "lat": 48.9041081,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:13197164673",
+      "name": "Quiz Room",
+      "category": "arcade",
+      "lon": 2.3505206,
+      "lat": 48.873391,
+      "accesses": [
+        {
+          "id": "node:13197164673",
+          "lon": 2.3505206,
+          "lat": 48.873391,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:13204745401",
+      "name": "Palomano",
+      "category": "indoor",
+      "lon": 2.3251128,
+      "lat": 48.8193166,
+      "accesses": [
+        {
+          "id": "node:13204745401",
+          "lon": 2.3251128,
+          "lat": 48.8193166,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.palomano.com/parcs/montrouge/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Montrouge"
+    },
+    {
+      "id": "node:13230142166",
+      "name": "Laser Game Evolution",
+      "category": "multi-activity",
+      "lon": 2.2475928,
+      "lat": 48.9221193,
+      "accesses": [
+        {
+          "id": "node:13230142166",
+          "lon": 2.2475928,
+          "lat": 48.9221193,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ]
+    },
+    {
+      "id": "node:13233618620",
+      "name": "Otipi",
+      "category": "indoor",
+      "lon": 2.2721405,
+      "lat": 48.8497677,
+      "accesses": [
+        {
+          "id": "node:13233618620",
+          "lon": 2.2721405,
+          "lat": 48.8497677,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:13287750458",
+      "name": "Planet Park",
+      "category": "indoor",
+      "lon": 2.1898112,
+      "lat": 48.954373,
+      "accesses": [
+        {
+          "id": "node:13287750458",
+          "lon": 2.1898112,
+          "lat": 48.954373,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.planet-park.com/parcdejeuxindoor/parc/cormeilles-en-parisis/11/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Cormeilles-en-Parisis"
+    },
+    {
+      "id": "node:13287757532",
+      "name": "Zero Latency VR",
+      "category": "arcade",
+      "lon": 2.1895119,
+      "lat": 48.9542957,
+      "accesses": [
+        {
+          "id": "node:13287757532",
+          "lon": 2.1895119,
+          "lat": 48.9542957,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://zerolatencyvr.fr/",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:13289712170",
+      "name": "Kawatee",
+      "category": "indoor",
+      "lon": 2.2615299,
+      "lat": 48.7193325,
+      "accesses": [
+        {
+          "id": "node:13289712170",
+          "lon": 2.2615299,
+          "lat": 48.7193325,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Palaiseau"
+    },
+    {
+      "id": "node:13376346752",
+      "name": "Experience room",
+      "category": "arcade",
+      "lon": 2.3298637,
+      "lat": 48.875871,
+      "accesses": [
+        {
+          "id": "node:13376346752",
+          "lon": 2.3298637,
+          "lat": 48.875871,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://experience-room.fr",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:13414187982",
+      "name": "EVA",
+      "category": "arcade",
+      "lon": 1.8954364,
+      "lat": 48.9824491,
+      "accesses": [
+        {
+          "id": "node:13414187982",
+          "lon": 1.8954364,
+          "lat": 48.9824491,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.eva.gg/fr-FR/locations/les-mureaux-78",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:13423538662",
+      "name": "La Tribu de Bébé",
+      "category": "indoor",
+      "lon": 1.8183398,
+      "lat": 48.8015878,
+      "accesses": [
+        {
+          "id": "node:13423538662",
+          "lon": 1.8183398,
+          "lat": 48.8015878,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.latribudebebe.com",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Méré"
+    },
+    {
+      "id": "node:13453146883",
+      "name": "Toumini City",
+      "category": "indoor",
+      "lon": 2.2979943,
+      "lat": 48.5851805,
+      "accesses": [
+        {
+          "id": "node:13453146883",
+          "lon": 2.2979943,
+          "lat": 48.5851805,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://touminicity.com",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Brétigny-sur-Orge"
+    },
+    {
+      "id": "node:13533989002",
+      "name": "La Ludothèque",
+      "category": "indoor",
+      "lon": 2.2020591,
+      "lat": 48.9939378,
+      "accesses": [
+        {
+          "id": "node:13533989002",
+          "lon": 2.2020591,
+          "lat": 48.9939378,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13595800914",
+      "name": "EVA",
+      "category": "arcade",
+      "lon": 2.4248759,
+      "lat": 48.8591795,
+      "accesses": [
+        {
+          "id": "node:13595800914",
+          "lon": 2.4248759,
+          "lat": 48.8591795,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:13604106013",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.255436,
+      "lat": 49.1604072,
+      "accesses": [
+        {
+          "id": "node:13604106013",
+          "lon": 2.255436,
+          "lat": 49.1604072,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/chambly/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13644670729",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 1.8314534,
+      "lat": 48.9563236,
+      "accesses": [
+        {
+          "id": "node:13644670729",
+          "lon": 1.8314534,
+          "lat": 48.9563236,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/epone/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13644671001",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 1.676034,
+      "lat": 48.9916584,
+      "accesses": [
+        {
+          "id": "node:13644671001",
+          "lon": 1.676034,
+          "lat": 48.9916584,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/buchelay/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13644751286",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.6840176,
+      "lat": 48.8731409,
+      "accesses": [
+        {
+          "id": "node:13644751286",
+          "lon": 2.6840176,
+          "lat": 48.8731409,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/lagny/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13644756427",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.4654728,
+      "lat": 48.8714027,
+      "accesses": [
+        {
+          "id": "node:13644756427",
+          "lon": 2.4654728,
+          "lat": 48.8714027,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/montreuil/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13644812217",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.5015497,
+      "lat": 48.9791465,
+      "accesses": [
+        {
+          "id": "node:13644812217",
+          "lon": 2.5015497,
+          "lat": 48.9791465,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/parisnord2/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13644877475",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.4605046,
+      "lat": 49.2379098,
+      "accesses": [
+        {
+          "id": "node:13644877475",
+          "lon": 2.4605046,
+          "lat": 49.2379098,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/saint-maximin/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13644928210",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.2176944,
+      "lat": 48.7841124,
+      "accesses": [
+        {
+          "id": "node:13644928210",
+          "lon": 2.2176944,
+          "lat": 48.7841124,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/velizy2/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:13723467071",
+      "name": "Quiz Room Saint-Germain-en-Laye",
+      "category": "arcade",
+      "lon": 2.0749518,
+      "lat": 48.8918525,
+      "accesses": [
+        {
+          "id": "node:13723467071",
+          "lon": 2.0749518,
+          "lat": 48.8918525,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://quiz-room.com",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:13913910801",
+      "name": "Nikito",
+      "category": "theme-park",
+      "lon": 2.4687045,
+      "lat": 48.8825534,
+      "accesses": []
+    },
+    {
+      "id": "node:13945457125",
+      "name": "La Tête dans les nuages",
+      "category": "arcade",
+      "lon": 2.3487112,
+      "lat": 48.6169223,
+      "accesses": [
+        {
+          "id": "node:13945457125",
+          "lon": 2.3487112,
+          "lat": 48.6169223,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:13955723044",
+      "name": "Nikito",
+      "category": "indoor",
+      "lon": 2.4253303,
+      "lat": 48.7804166,
+      "accesses": [
+        {
+          "id": "node:13955723044",
+          "lon": 2.4253303,
+          "lat": 48.7804166,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "trampoline"
+      ]
+    },
+    {
+      "id": "node:14093159493",
+      "name": "Planet Park",
+      "category": "indoor",
+      "lon": 2.6170743,
+      "lat": 48.8078457,
+      "accesses": [
+        {
+          "id": "node:14093159493",
+          "lon": 2.6170743,
+          "lat": 48.8078457,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.planet-park.com/parcdejeuxindoor/parc/emerainville/10/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Émerainville"
+    },
+    {
+      "id": "node:14093160873",
+      "name": "Planet Park",
+      "category": "indoor",
+      "lon": 2.9555327,
+      "lat": 48.3630337,
+      "accesses": [
+        {
+          "id": "node:14093160873",
+          "lon": 2.9555327,
+          "lat": 48.3630337,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.planet-park.com/parcdejeuxindoor/parc/varennes-sur-seine/17/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Varennes-sur-Seine"
+    },
+    {
+      "id": "node:14093173185",
+      "name": "Planet Park",
+      "category": "indoor",
+      "lon": 2.4487494,
+      "lat": 48.6064372,
+      "accesses": [
+        {
+          "id": "node:14093173185",
+          "lon": 2.4487494,
+          "lat": 48.6064372,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.planet-park.com/parcdejeuxindoor/parc/corbeil-essonnes-91/16/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Corbeil-Essonnes"
+    },
+    {
+      "id": "node:14096811293",
+      "name": "Palomano",
+      "category": "indoor",
+      "lon": 2.425471,
+      "lat": 48.7804318,
+      "accesses": [
+        {
+          "id": "node:14096811293",
+          "lon": 2.425471,
+          "lat": 48.7804318,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.palomano.com/parcs/nikito-alfortville/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Alfortville"
+    },
+    {
+      "id": "node:14098563235",
+      "name": "You-kids Thierval",
+      "category": "indoor",
+      "lon": 1.908235,
+      "lat": 48.8379034,
+      "accesses": [
+        {
+          "id": "node:14098563235",
+          "lon": 1.908235,
+          "lat": 48.8379034,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://youkids-thiverval.fr/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:14309166585",
+      "name": "OCG - Oum City Games",
+      "category": "multi-activity",
+      "lon": 1.9698929,
+      "lat": 48.8283296,
+      "accesses": [
+        {
+          "id": "node:14309166585",
+          "lon": 1.9698929,
+          "lat": 48.8283296,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://oumcitygames.fr/",
+      "activities": [
+        "bowling",
+        "karting"
+      ],
+      "city": "Les Clayes-sous-Bois"
+    },
+    {
+      "id": "node:1561690407",
+      "name": "Bowling de Nogent-sur-Marne",
+      "category": "indoor",
+      "lon": 2.4892228,
+      "lat": 48.8318453,
+      "accesses": [
+        {
+          "id": "node:1561690407",
+          "lon": 2.4892228,
+          "lat": 48.8318453,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://bowling-joinville.fr/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Nogent-sur-Marne"
+    },
+    {
+      "id": "node:1673104008",
+      "name": "Bowling Mouffetard",
+      "category": "indoor",
+      "lon": 2.3501837,
+      "lat": 48.8421688,
+      "accesses": [
+        {
+          "id": "node:1673104008",
+          "lon": 2.3501837,
+          "lat": 48.8421688,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://bowlingmouffetard.fr",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:2218039541",
+      "name": "Gulli Parc",
+      "category": "indoor",
+      "lon": 2.5312992,
+      "lat": 48.8303166,
+      "accesses": [
+        {
+          "id": "node:2218039541",
+          "lon": 2.5312992,
+          "lat": 48.8303166,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.gulli-parc.com/nos-parcs/bry-sur-marne/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:2604601717",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 1.9729636,
+      "lat": 48.799812,
+      "accesses": [
+        {
+          "id": "node:2604601717",
+          "lon": 1.9729636,
+          "lat": 48.799812,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/elancourt/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:2626543568",
+      "name": "Sim Drivers",
+      "category": "arcade",
+      "lon": 2.3417999,
+      "lat": 48.851893,
+      "accesses": [
+        {
+          "id": "node:2626543568",
+          "lon": 2.3417999,
+          "lat": 48.851893,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://simdrivers-paris.fr/",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:2769364445",
+      "name": "La Tête dans les Nuages",
+      "category": "arcade",
+      "lon": 2.3393686,
+      "lat": 48.8716822,
+      "accesses": [
+        {
+          "id": "node:2769364445",
+          "lon": 2.3393686,
+          "lat": 48.8716822,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://latetedanslesnuages.com/nos-centres/paris/",
+      "activities": [
+        "arcade"
+      ],
+      "area": {
+        "m2": 1500,
+        "basis": "reported",
+        "sourceUrl": "https://latetedanslesnuages.com/centres/parisopera/",
+        "reviewedOn": "2026-11-29",
+        "kind": "indoor-reported"
+      },
+      "city": "Opéra, Paris"
+    },
+    {
+      "id": "node:2980389661",
+      "name": "BL",
+      "category": "arcade",
+      "lon": 2.2097555,
+      "lat": 48.7119171,
+      "accesses": [
+        {
+          "id": "node:2980389661",
+          "lon": 2.2097555,
+          "lat": 48.7119171,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:3045255210",
+      "name": "O'Bowling",
+      "category": "indoor",
+      "lon": 2.9496996,
+      "lat": 48.3614937,
+      "accesses": [
+        {
+          "id": "node:3045255210",
+          "lon": 2.9496996,
+          "lat": 48.3614937,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:3187768661",
+      "name": "Bowling Stadium Franconville",
+      "category": "indoor",
+      "lon": 2.2197903,
+      "lat": 48.9918312,
+      "accesses": [
+        {
+          "id": "node:3187768661",
+          "lon": 2.2197903,
+          "lat": 48.9918312,
+          "kind": "venue"
+        }
+      ],
+      "website": "http://www.bowlingstadium.fr/franconville/",
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:3324360389",
+      "name": "Acrobranche",
+      "category": "theme-park",
+      "lon": 2.1445752,
+      "lat": 48.8688276,
+      "accesses": []
+    },
+    {
+      "id": "node:3389389994",
+      "name": "AK Bowling",
+      "category": "indoor",
+      "lon": 1.9139545,
+      "lat": 48.7607716,
+      "accesses": [
+        {
+          "id": "node:3389389994",
+          "lon": 1.9139545,
+          "lat": 48.7607716,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.ak-bowling.com/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Maurepas"
+    },
+    {
+      "id": "node:3656455744",
+      "name": "Laser World",
+      "category": "multi-activity",
+      "lon": 2.328366,
+      "lat": 48.8108823,
+      "accesses": [
+        {
+          "id": "node:3656455744",
+          "lon": 2.328366,
+          "lat": 48.8108823,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.laser-world-arcueil.fr/",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ],
+      "city": "Arcueil"
+    },
+    {
+      "id": "node:3826577920",
+      "name": "Eclipso",
+      "category": "arcade",
+      "lon": 2.3874282,
+      "lat": 48.8332189,
+      "accesses": [
+        {
+          "id": "node:3826577920",
+          "lon": 2.3874282,
+          "lat": 48.8332189,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://eclipso-entertainment.com/paris/",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:3862555182",
+      "name": "Extra Life Café",
+      "category": "arcade",
+      "lon": 2.3500396,
+      "lat": 48.8410843,
+      "accesses": [
+        {
+          "id": "node:3862555182",
+          "lon": 2.3500396,
+          "lat": 48.8410843,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.extralifecafe.com/",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:4144051540",
+      "name": "Parkids",
+      "category": "theme-park",
+      "lon": 2.1970933,
+      "lat": 48.9494295,
+      "accesses": [],
+      "website": "https://www.parkids.fr/",
+      "city": "Sartrouville"
+    },
+    {
+      "id": "node:4353783853",
+      "name": "Laser Game Evolution",
+      "category": "multi-activity",
+      "lon": 2.4065022,
+      "lat": 48.8196162,
+      "accesses": [
+        {
+          "id": "node:4353783853",
+          "lon": 2.4065022,
+          "lat": 48.8196162,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://charenton.lasergame-evolution.fr/",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ],
+      "city": "Charenton-le-Pont"
+    },
+    {
+      "id": "node:4703893654",
+      "name": "Le Palladium",
+      "category": "arcade",
+      "lon": 2.6154698,
+      "lat": 48.8778863,
+      "accesses": [
+        {
+          "id": "node:4703893654",
+          "lon": 2.6154698,
+          "lat": 48.8778863,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.le-palladium.fr/",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:4782745121",
+      "name": "Reset",
+      "category": "arcade",
+      "lon": 2.3482675,
+      "lat": 48.8633682,
+      "accesses": [
+        {
+          "id": "node:4782745121",
+          "lon": 2.3482675,
+          "lat": 48.8633682,
+          "kind": "venue"
+        }
+      ],
+      "website": "http://www.reset.bar/",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:4917061287",
+      "name": "Smile World Porte de Chatillon",
+      "category": "indoor",
+      "lon": 2.3132946,
+      "lat": 48.8221893,
+      "accesses": [
+        {
+          "id": "node:4917061287",
+          "lon": 2.3132946,
+          "lat": 48.8221893,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.smile-world.fr/nos-parcs-a-paris-region-parisienne/paris-porte-de-chatillon",
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:504919763",
+      "name": "Bowlcenter",
+      "category": "indoor",
+      "lon": 1.9743574,
+      "lat": 48.9318251,
+      "accesses": [
+        {
+          "id": "node:504919763",
+          "lon": 1.9743574,
+          "lat": 48.9318251,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://orgeval.bowlcenter.fr/bowling/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Orgeval"
+    },
+    {
+      "id": "node:5185932760",
+      "name": "Feel Jump",
+      "category": "indoor",
+      "lon": 1.860038,
+      "lat": 48.9636458,
+      "accesses": [
+        {
+          "id": "node:5185932760",
+          "lon": 1.860038,
+          "lat": 48.9636458,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "trampoline"
+      ]
+    },
+    {
+      "id": "node:5310274712",
+      "name": "Gulli Parc",
+      "category": "indoor",
+      "lon": 2.386704,
+      "lat": 48.7573885,
+      "accesses": [
+        {
+          "id": "node:5310274712",
+          "lon": 2.386704,
+          "lat": 48.7573885,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.gulli-parc.com/nos-parcs/thiais/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:5344795108",
+      "name": "Kiddy Kids",
+      "category": "indoor",
+      "lon": 3.3080629,
+      "lat": 49.3628081,
+      "accesses": [
+        {
+          "id": "node:5344795108",
+          "lon": 3.3080629,
+          "lat": 49.3628081,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.kiddy-kids.fr",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:5412948852",
+      "name": "Mad Golf",
+      "category": "arcade",
+      "lon": 2.3535672,
+      "lat": 48.8685516,
+      "accesses": [
+        {
+          "id": "node:5412948852",
+          "lon": 2.3535672,
+          "lat": 48.8685516,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://madgolf.fr",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:5602252164",
+      "name": "Jeux Alda",
+      "category": "arcade",
+      "lon": 2.1273457,
+      "lat": 48.8217329,
+      "accesses": [
+        {
+          "id": "node:5602252164",
+          "lon": 2.1273457,
+          "lat": 48.8217329,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.alda.fr/",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Le Chesnay"
+    },
+    {
+      "id": "node:5636785861",
+      "name": "Laser Game Evolution",
+      "category": "multi-activity",
+      "lon": 2.303199,
+      "lat": 48.5888071,
+      "accesses": [
+        {
+          "id": "node:5636785861",
+          "lon": 2.303199,
+          "lat": 48.5888071,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://bretigny-sur-orge.lasergame-evolution.fr/",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ]
+    },
+    {
+      "id": "node:5669851255",
+      "name": "Gulli Parc",
+      "category": "indoor",
+      "lon": 2.3474643,
+      "lat": 48.6212201,
+      "accesses": [
+        {
+          "id": "node:5669851255",
+          "lon": 2.3474643,
+          "lat": 48.6212201,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.gulli-parc.com/nos-parcs/sainte-genevieve-des-bois/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Sainte-Geneviève-des-Bois"
+    },
+    {
+      "id": "node:5872364073",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.2018064,
+      "lat": 48.9130482,
+      "accesses": [
+        {
+          "id": "node:5872364073",
+          "lon": 2.2018064,
+          "lat": 48.9130482,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/bezons/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:5993658416",
+      "name": "Laser Game Evolution",
+      "category": "multi-activity",
+      "lon": 2.9518808,
+      "lat": 48.3627638,
+      "accesses": [
+        {
+          "id": "node:5993658416",
+          "lon": 2.9518808,
+          "lat": 48.3627638,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://varennes-sur-seine.lasergame-evolution.fr/",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ],
+      "city": "Varennes-sur-Seine"
+    },
+    {
+      "id": "node:6094878485",
+      "name": "Trampoline Park – Let’s Jump",
+      "category": "indoor",
+      "lon": 2.2609611,
+      "lat": 48.719976,
+      "accesses": [
+        {
+          "id": "node:6094878485",
+          "lon": 2.2609611,
+          "lat": 48.719976,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.trampolinepark.fr/les-parks.php#paris",
+      "activities": [
+        "trampoline"
+      ]
+    },
+    {
+      "id": "node:6127018003",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.6391387,
+      "lat": 48.7894745,
+      "accesses": [
+        {
+          "id": "node:6127018003",
+          "lon": 2.6391387,
+          "lat": 48.7894745,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/roissy-en-brie/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Roissy-en-Brie"
+    },
+    {
+      "id": "node:6127018005",
+      "name": "Urban Jump - Trampoline Park",
+      "category": "indoor",
+      "lon": 2.6392112,
+      "lat": 48.7890282,
+      "accesses": [
+        {
+          "id": "node:6127018005",
+          "lon": 2.6392112,
+          "lat": 48.7890282,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "trampoline"
+      ],
+      "city": "Roissy-en-Brie"
+    },
+    {
+      "id": "node:6376606659",
+      "name": "Foire du Trône",
+      "category": "theme-park",
+      "lon": 2.4044439,
+      "lat": 48.8318631,
+      "accesses": [],
+      "website": "https://foiredutrone.info/"
+    },
+    {
+      "id": "node:6579784497",
+      "name": "You Jump - Trampoline Park Chambly",
+      "category": "indoor",
+      "lon": 2.2574169,
+      "lat": 49.1588882,
+      "accesses": [
+        {
+          "id": "node:6579784497",
+          "lon": 2.2574169,
+          "lat": 49.1588882,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.youjump.fr/chambly/accueil",
+      "activities": [
+        "trampoline"
+      ],
+      "city": "Chambly"
+    },
+    {
+      "id": "node:6742401739",
+      "name": "Virtual Room",
+      "category": "arcade",
+      "lon": 2.3708317,
+      "lat": 48.8580007,
+      "accesses": [
+        {
+          "id": "node:6742401739",
+          "lon": 2.3708317,
+          "lat": 48.8580007,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://paris.virtual-room.com/",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:6833209248",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.3495448,
+      "lat": 49.0065466,
+      "accesses": [
+        {
+          "id": "node:6833209248",
+          "lon": 2.3495448,
+          "lat": 49.0065466,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/saint-brice/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "ZA des perruches"
+    },
+    {
+      "id": "node:6994841816",
+      "name": "Bowling de Thiais-Orly",
+      "category": "indoor",
+      "lon": 2.3739998,
+      "lat": 48.7522712,
+      "accesses": [
+        {
+          "id": "node:6994841816",
+          "lon": 2.3739998,
+          "lat": 48.7522712,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.xbowlingsympas.com/bowling-thiais-orly/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Thiais"
+    },
+    {
+      "id": "node:758394659",
+      "name": "SpeedPark Conflans-Sainte-Honorine",
+      "category": "multi-activity",
+      "lon": 2.076172,
+      "lat": 49.0041455,
+      "accesses": [
+        {
+          "id": "node:758394659",
+          "lon": 2.076172,
+          "lat": 49.0041455,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://speedpark.fr/?",
+      "activities": [
+        "bowling",
+        "karting",
+        "laser-tag"
+      ]
+    },
+    {
+      "id": "node:758395426",
+      "name": "Gulli Parc",
+      "category": "indoor",
+      "lon": 2.07611,
+      "lat": 49.0047387,
+      "accesses": [
+        {
+          "id": "node:758395426",
+          "lon": 2.07611,
+          "lat": 49.0047387,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.gulli-parc.com/nos-parcs/conflans-sainte-honorine/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Conflans-Sainte-Honorine"
+    },
+    {
+      "id": "node:7841988195",
+      "name": "Île de loisirs de Cergy-Pontoise",
+      "category": "theme-park",
+      "lon": 2.0507863,
+      "lat": 49.0259877,
+      "accesses": [],
+      "website": "https://www.xtremaventures-cergy.fr"
+    },
+    {
+      "id": "node:8394735578",
+      "name": "Chicago Bowling",
+      "category": "indoor",
+      "lon": 2.2287483,
+      "lat": 48.5681157,
+      "accesses": [
+        {
+          "id": "node:8394735578",
+          "lon": 2.2287483,
+          "lat": 48.5681157,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://chicago-bowling.fr/",
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "node:8446798368",
+      "name": "Espot",
+      "category": "arcade",
+      "lon": 2.3414306,
+      "lat": 48.8608576,
+      "accesses": [
+        {
+          "id": "node:8446798368",
+          "lon": 2.3414306,
+          "lat": 48.8608576,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://espot.fr",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "node:8509757116",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 1.9136957,
+      "lat": 48.7604192,
+      "accesses": [
+        {
+          "id": "node:8509757116",
+          "lon": 1.9136957,
+          "lat": 48.7604192,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://royalkids.fr/maurepas/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "node:8758823186",
+      "name": "Sky Jump",
+      "category": "indoor",
+      "lon": 2.4364478,
+      "lat": 49.3190958,
+      "accesses": [
+        {
+          "id": "node:8758823186",
+          "lon": 2.4364478,
+          "lat": 49.3190958,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.skyjump.net/",
+      "activities": [
+        "trampoline"
+      ]
+    },
+    {
+      "id": "node:8824454431",
+      "name": "Foyer des élèves",
+      "category": "arcade",
+      "lon": 3.0899332,
+      "lat": 48.8244494,
+      "accesses": [
+        {
+          "id": "node:8824454431",
+          "lon": 3.0899332,
+          "lat": 48.8244494,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:9057229348",
+      "name": "Trampoline Park",
+      "category": "indoor",
+      "lon": 1.9771582,
+      "lat": 48.7981786,
+      "accesses": [
+        {
+          "id": "node:9057229348",
+          "lon": 1.9771582,
+          "lat": 48.7981786,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.ojumppark.fr/",
+      "activities": [
+        "trampoline"
+      ]
+    },
+    {
+      "id": "node:9124531981",
+      "name": "Laser Game Evolution",
+      "category": "multi-activity",
+      "lon": 2.6401197,
+      "lat": 48.8339411,
+      "accesses": [
+        {
+          "id": "node:9124531981",
+          "lon": 2.6401197,
+          "lat": 48.8339411,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://lognes.lasergame-evolution.fr/",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ],
+      "city": "Lognes"
+    },
+    {
+      "id": "node:9129152394",
+      "name": "Game Town",
+      "category": "arcade",
+      "lon": 2.8153311,
+      "lat": 48.8304246,
+      "accesses": [
+        {
+          "id": "node:9129152394",
+          "lon": 2.8153311,
+          "lat": 48.8304246,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:9193449226",
+      "name": "Speed Park",
+      "category": "indoor",
+      "lon": 2.6549162,
+      "lat": 48.8405879,
+      "accesses": [
+        {
+          "id": "node:9193449226",
+          "lon": 2.6549162,
+          "lat": 48.8405879,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.kartingbowling.com/torcy/home.php",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Torcy"
+    },
+    {
+      "id": "node:9228207528",
+      "name": "Kid's Paradiz",
+      "category": "indoor",
+      "lon": 2.2980898,
+      "lat": 48.9968646,
+      "accesses": [
+        {
+          "id": "node:9228207528",
+          "lon": 2.2980898,
+          "lat": 48.9968646,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://kidsparadiz.fr/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Andilly"
+    },
+    {
+      "id": "node:9446107736",
+      "name": "Koezio",
+      "category": "theme-park",
+      "lon": 2.542162,
+      "lat": 48.6216334,
+      "accesses": []
+    },
+    {
+      "id": "node:9631608151",
+      "name": "Les Savants Fous",
+      "category": "indoor",
+      "lon": 2.2214115,
+      "lat": 48.910388,
+      "accesses": [
+        {
+          "id": "node:9631608151",
+          "lon": 2.2214115,
+          "lat": 48.910388,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.lessavantsfous.fr",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Nanterre"
+    },
+    {
+      "id": "node:9809567653",
+      "name": "PS5",
+      "category": "arcade",
+      "lon": 2.3618081,
+      "lat": 48.7310374,
+      "accesses": [
+        {
+          "id": "node:9809567653",
+          "lon": 2.3618081,
+          "lat": 48.7310374,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "node:9836877502",
+      "name": "Musi'Quiz Paris",
+      "category": "arcade",
+      "lon": 2.3443953,
+      "lat": 48.8714774,
+      "accesses": [
+        {
+          "id": "node:9836877502",
+          "lon": 2.3443953,
+          "lat": 48.8714774,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://musiquizlejeu.fr/paris",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Paris"
+    },
+    {
+      "id": "relation:17192855",
+      "name": "Royaume des enfants",
+      "category": "theme-park",
+      "lon": 2.0513064,
+      "lat": 49.0250748,
+      "accesses": [],
+      "area": {
+        "m2": 6131,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "relation:17192855"
+        ]
+      }
+    },
+    {
+      "id": "relation:20747838",
+      "name": "Parc Aventure Land",
+      "category": "theme-park",
+      "lon": 1.8048843,
+      "lat": 49.1466874,
+      "accesses": [],
+      "website": "https://www.aventureland.fr/",
+      "area": {
+        "m2": 94263,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "relation:20747838"
+        ]
+      }
+    },
+    {
+      "id": "relation:2147275",
+      "name": "Laser Game Evolution",
+      "category": "multi-activity",
+      "lon": 2.4557368,
+      "lat": 48.7817199,
+      "accesses": [],
+      "website": "https://creteil-soleil.lasergame-evolution.fr/",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ]
+    },
+    {
+      "id": "way:1040648468",
+      "name": "Ile de Loisirs de Vaires - Torcy : l’espace baignade",
+      "category": "theme-park",
+      "lon": 2.6570806,
+      "lat": 48.8686056,
+      "accesses": [],
+      "area": {
+        "m2": 80884,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:1040648468"
+        ]
+      }
+    },
+    {
+      "id": "way:105714938",
+      "name": "Bowling de la Matène",
+      "category": "indoor",
+      "lon": 2.4667077,
+      "lat": 48.8517135,
+      "accesses": [],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:106883526",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.476172,
+      "lat": 48.7653445,
+      "accesses": [
+        {
+          "id": "node:4569041989",
+          "lon": 2.4760869,
+          "lat": 48.7651197,
+          "kind": "entrance"
+        }
+      ],
+      "website": "https://royalkids.fr/bonneuil/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "way:111003933",
+      "name": "Bowling de Chelles",
+      "category": "indoor",
+      "lon": 2.586346,
+      "lat": 48.8689795,
+      "accesses": [],
+      "activities": [
+        "bowling"
+      ],
+      "city": "Chelles"
+    },
+    {
+      "id": "way:1111581757",
+      "name": "Parc de Coupaville - Laser Game extérieur",
+      "category": "theme-park",
+      "lon": 3.3459513,
+      "lat": 49.3655904,
+      "accesses": [],
+      "area": {
+        "m2": 36282,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:1111581757"
+        ]
+      }
+    },
+    {
+      "id": "way:112297102",
+      "name": "City Bowling d'Oz",
+      "category": "indoor",
+      "lon": 2.6635877,
+      "lat": 48.762224,
+      "accesses": [],
+      "website": "http://www.city-bowling.fr/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Ozoir-la-Ferrière"
+    },
+    {
+      "id": "way:113458709",
+      "name": "Hall U Need Carre Senart",
+      "category": "indoor",
+      "lon": 2.5417464,
+      "lat": 48.6182245,
+      "accesses": [],
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Lieusaint"
+    },
+    {
+      "id": "way:113811085",
+      "name": "Parc Saint-Paul",
+      "category": "theme-park",
+      "lon": 1.9820583,
+      "lat": 49.4223707,
+      "accesses": [
+        {
+          "id": "node:13322230883",
+          "lon": 1.9817528,
+          "lat": 49.4214982,
+          "kind": "entrance"
+        }
+      ],
+      "website": "https://www.parcsaintpaul.fr/",
+      "area": {
+        "m2": 132593,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:113811085"
+        ]
+      }
+    },
+    {
+      "id": "way:114018553",
+      "name": "Defoul'kids",
+      "category": "indoor",
+      "lon": 2.2521627,
+      "lat": 49.003011,
+      "accesses": [],
+      "website": "https://www.st-leu-la-foret.defoulkids.fr/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Saint-Leu-la-Forêt"
+    },
+    {
+      "id": "way:1216756111",
+      "name": "Royal Kids Club",
+      "category": "indoor",
+      "lon": 2.7785864,
+      "lat": 48.8698187,
+      "accesses": [],
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "way:1226866109",
+      "name": "Le royaume des enfants",
+      "category": "theme-park",
+      "lon": 2.7295553,
+      "lat": 48.9130981,
+      "accesses": [],
+      "area": {
+        "m2": 3264,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:1226866109",
+          "way:1226866107"
+        ]
+      }
+    },
+    {
+      "id": "way:1239732519",
+      "name": "Newtown Park",
+      "category": "indoor",
+      "lon": 2.3280835,
+      "lat": 48.9248177,
+      "accesses": [
+        {
+          "id": "way:1239732519",
+          "lon": 2.3280835,
+          "lat": 48.9248177,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://newtownpark.fr/",
+      "area": {
+        "m2": 2895,
+        "kind": "indoor-footprint"
+      }
+    },
+    {
+      "id": "way:1242382456",
+      "name": "L'Ile de Tortuga - Kids Zone",
+      "category": "theme-park",
+      "lon": 2.3893271,
+      "lat": 48.8960461,
+      "accesses": [],
+      "subsites": [
+        "iFly"
+      ],
+      "area": {
+        "m2": 2692,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:1242382456"
+        ]
+      }
+    },
+    {
+      "id": "way:1284663090",
+      "name": "Lys Bowl",
+      "category": "indoor",
+      "lon": 1.5883506,
+      "lat": 48.790885,
+      "accesses": [],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:13792377",
+      "name": "Jardin d'Acclimatation",
+      "category": "theme-park",
+      "lon": 2.2648884,
+      "lat": 48.8780985,
+      "accesses": [
+        {
+          "id": "node:128407713",
+          "lon": 2.2697276,
+          "lat": 48.8776211,
+          "kind": "entrance",
+          "name": "Porte des sablons"
+        }
+      ],
+      "website": "https://www.jardindacclimatation.fr/",
+      "area": {
+        "m2": 181604,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:13792377"
+        ]
+      }
+    },
+    {
+      "id": "way:138837391",
+      "name": "Speed Park",
+      "category": "indoor",
+      "lon": 2.7740349,
+      "lat": 49.4026125,
+      "accesses": [],
+      "website": "https://www.kartingbowling.com/jaux-compiegne",
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:146014546",
+      "name": "Mysterland",
+      "category": "indoor",
+      "lon": 2.2708288,
+      "lat": 48.6502684,
+      "accesses": [],
+      "website": "https://www.mysterland.fr",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Montlhéry"
+    },
+    {
+      "id": "way:146149828",
+      "name": "Bowling laser de Rambouillet",
+      "category": "indoor",
+      "lon": 1.8284339,
+      "lat": 48.6206902,
+      "accesses": [],
+      "website": "https://laser-rambouillet.fr/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Rambouillet"
+    },
+    {
+      "id": "way:146673727",
+      "name": "Magic Bowling",
+      "category": "indoor",
+      "lon": 3.6575599,
+      "lat": 49.5681919,
+      "accesses": [],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:147003064",
+      "name": "Bowling-Baluba",
+      "category": "multi-activity",
+      "lon": 3.6835501,
+      "lat": 49.4633042,
+      "accesses": [
+        {
+          "id": "node:9850857621",
+          "lon": 3.6836815,
+          "lat": 49.4632972,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://www.centerparcs.fr/fr-fr/france/fp_LA_vacances-le-lac-d-ailette",
+      "activities": [
+        "bowling",
+        "indoor-play"
+      ],
+      "subsites": [
+        "Baluba"
+      ]
+    },
+    {
+      "id": "way:1492774742",
+      "name": "Espace 360",
+      "category": "indoor",
+      "lon": 2.1865945,
+      "lat": 48.9545366,
+      "accesses": [
+        {
+          "id": "node:13679508068",
+          "lon": 2.1868834,
+          "lat": 48.9547534,
+          "kind": "entrance"
+        }
+      ],
+      "website": "https://espace360.net/cormeilles/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "way:167323334",
+      "name": "Bowling de Courbevoie",
+      "category": "indoor",
+      "lon": 2.2531828,
+      "lat": 48.8946959,
+      "accesses": [],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:19627882",
+      "name": "Parc Astérix",
+      "category": "theme-park",
+      "lon": 2.5718844,
+      "lat": 49.1329246,
+      "accesses": [
+        {
+          "id": "way:148158995",
+          "lon": 2.5729221,
+          "lat": 49.1362495,
+          "kind": "ticket"
+        }
+      ],
+      "website": "https://www.parcasterix.fr/",
+      "area": {
+        "m2": 963910,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:19627882"
+        ]
+      }
+    },
+    {
+      "id": "way:205732748",
+      "name": "Disneyland Paris",
+      "category": "theme-park",
+      "lon": 2.774056,
+      "lat": 48.8701103,
+      "accesses": [
+        {
+          "id": "node:11238857526",
+          "lon": 2.7807664,
+          "lat": 48.8682997,
+          "kind": "entrance"
+        },
+        {
+          "id": "node:3100770823",
+          "lon": 2.7793072,
+          "lat": 48.8703107,
+          "kind": "entrance"
+        }
+      ],
+      "website": "http://www.disneylandparis.com",
+      "subsites": [
+        "Disney Adventure World",
+        "Parc Disneyland"
+      ],
+      "area": {
+        "m2": 805570,
+        "kind": "park-group-footprint",
+        "sourceIds": [
+          "way:205734843",
+          "way:775180147"
+        ]
+      }
+    },
+    {
+      "id": "way:248882702",
+      "name": "Le Royaume des enfants",
+      "category": "theme-park",
+      "lon": 2.4061784,
+      "lat": 48.6934406,
+      "accesses": [
+        {
+          "id": "node:4923957338",
+          "lon": 2.4064505,
+          "lat": 48.6937384,
+          "kind": "entrance"
+        },
+        {
+          "id": "node:4923957392",
+          "lon": 2.4064621,
+          "lat": 48.6932265,
+          "kind": "entrance"
+        }
+      ],
+      "website": "https://www.royaumedesenfants.com/draveil/",
+      "area": {
+        "m2": 6686,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:248882702"
+        ]
+      },
+      "city": "Draveil"
+    },
+    {
+      "id": "way:257946558",
+      "name": "Jump Park",
+      "category": "indoor",
+      "lon": 2.1762459,
+      "lat": 49.0155194,
+      "accesses": [],
+      "activities": [
+        "trampoline"
+      ],
+      "city": "Beauchamp"
+    },
+    {
+      "id": "way:263891700",
+      "name": "Beach Bowling",
+      "category": "indoor",
+      "lon": 2.3721053,
+      "lat": 48.755375,
+      "accesses": [
+        {
+          "id": "way:263891700",
+          "lon": 2.3721053,
+          "lat": 48.755375,
+          "kind": "venue"
+        }
+      ],
+      "website": "https://belle-epine.klepierre.fr/boutiques-restaurants/beach-bowling",
+      "activities": [
+        "bowling"
+      ],
+      "area": {
+        "m2": 69,
+        "kind": "indoor-footprint"
+      }
+    },
+    {
+      "id": "way:28531020",
+      "name": "France Miniature",
+      "category": "theme-park",
+      "lon": 1.9614479,
+      "lat": 48.7765045,
+      "accesses": [],
+      "website": "https://www.franceminiature.fr/",
+      "area": {
+        "m2": 94260,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:28531020"
+        ]
+      }
+    },
+    {
+      "id": "way:286595798",
+      "name": "Crystal Bowling",
+      "category": "indoor",
+      "lon": 2.7084449,
+      "lat": 48.8281252,
+      "accesses": [],
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:310919568",
+      "name": "Base de Loisirs",
+      "category": "theme-park",
+      "lon": 2.9011989,
+      "lat": 48.3746077,
+      "accesses": [],
+      "website": "https://www.wampark.fr/base-de-loisirs-fontainebleau-la-grande-paroisse/",
+      "area": {
+        "m2": 17343,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:310919568"
+        ]
+      }
+    },
+    {
+      "id": "way:313516734",
+      "name": "Looping Kids",
+      "category": "indoor",
+      "lon": 2.2003652,
+      "lat": 48.9903919,
+      "accesses": [],
+      "website": "https://www.looping-kids.fr/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Montigny-lès-Cormeilles"
+    },
+    {
+      "id": "way:369392729",
+      "name": "Royal Kids",
+      "category": "indoor",
+      "lon": 2.181863,
+      "lat": 49.015676,
+      "accesses": [],
+      "website": "https://royalkids.fr/beauchamp/",
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "way:374126569",
+      "name": "KIDEO",
+      "category": "indoor",
+      "lon": 2.3301748,
+      "lat": 48.7557578,
+      "accesses": [],
+      "website": "https://www.kideo-parc.fr/",
+      "activities": [
+        "indoor-play"
+      ],
+      "city": "Fresnes"
+    },
+    {
+      "id": "way:390674462",
+      "name": "Ô'pti Loup",
+      "category": "indoor",
+      "lon": 2.1932253,
+      "lat": 48.9699575,
+      "accesses": [],
+      "activities": [
+        "indoor-play"
+      ]
+    },
+    {
+      "id": "way:41558651",
+      "name": "EVA Meaux",
+      "category": "arcade",
+      "lon": 2.8861958,
+      "lat": 48.9375543,
+      "accesses": [],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "way:41948536",
+      "name": "Axoplage",
+      "category": "theme-park",
+      "lon": 3.5574799,
+      "lat": 49.4718467,
+      "accesses": [],
+      "area": {
+        "m2": 299263,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:41948536"
+        ]
+      }
+    },
+    {
+      "id": "way:491563192",
+      "name": "Koezio",
+      "category": "theme-park",
+      "lon": 2.0538228,
+      "lat": 49.053132,
+      "accesses": [],
+      "area": {
+        "m2": 2722,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:491563192"
+        ]
+      },
+      "city": "Cergy"
+    },
+    {
+      "id": "way:57773929",
+      "name": "La Mer de Sable",
+      "category": "theme-park",
+      "lon": 2.6764793,
+      "lat": 49.1446596,
+      "accesses": [],
+      "website": "https://www.merdesable.fr/",
+      "area": {
+        "m2": 491956,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:57773929"
+        ]
+      }
+    },
+    {
+      "id": "way:583604448",
+      "name": "Plaza Bowling - Saint-Maximin",
+      "category": "indoor",
+      "lon": 2.4711484,
+      "lat": 49.2434456,
+      "accesses": [],
+      "website": "https://www.plazabowling.com/bowling-saint-maximin-creil/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Saint-Maximin"
+    },
+    {
+      "id": "way:60729106",
+      "name": "Winnoland",
+      "category": "theme-park",
+      "lon": 2.5170049,
+      "lat": 48.5922892,
+      "accesses": [],
+      "website": "https://winnoland.fr/",
+      "area": {
+        "m2": 118948,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:60729106"
+        ]
+      }
+    },
+    {
+      "id": "way:628760511",
+      "name": "Game On",
+      "category": "arcade",
+      "lon": 2.2393631,
+      "lat": 48.8930097,
+      "accesses": [
+        {
+          "id": "way:628760511",
+          "lon": 2.2393631,
+          "lat": 48.8930097,
+          "kind": "venue"
+        }
+      ],
+      "activities": [
+        "arcade"
+      ],
+      "area": {
+        "m2": 217,
+        "kind": "indoor-footprint"
+      }
+    },
+    {
+      "id": "way:63995807",
+      "name": "The Lucky Raccoon",
+      "category": "arcade",
+      "lon": 2.8142658,
+      "lat": 48.8362326,
+      "accesses": [],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "way:656594312",
+      "name": "Laser Game",
+      "category": "multi-activity",
+      "lon": 2.6351969,
+      "lat": 48.5625751,
+      "accesses": [],
+      "website": "https://vert-saint-denis.lasergame-evolution.fr/",
+      "activities": [
+        "arcade",
+        "laser-tag"
+      ]
+    },
+    {
+      "id": "way:695617671",
+      "name": "Sensations Bowling",
+      "category": "indoor",
+      "lon": 2.9819957,
+      "lat": 49.5696054,
+      "accesses": [],
+      "website": "https://sensationsbowling.fr/",
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:70003187",
+      "name": "Maison de l'esport",
+      "category": "arcade",
+      "lon": 2.3914837,
+      "lat": 48.8654829,
+      "accesses": [],
+      "website": "https://www.paris.fr/pages/la-maison-de-l-esport-le-tiers-lieu-parisien-dedie-au-web-26914",
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "way:76374229",
+      "name": "urban jump",
+      "category": "indoor",
+      "lon": 2.2039088,
+      "lat": 48.9138961,
+      "accesses": [],
+      "activities": [
+        "trampoline"
+      ]
+    },
+    {
+      "id": "way:775614573",
+      "name": "Speed Park",
+      "category": "indoor",
+      "lon": 2.1144599,
+      "lat": 49.4328987,
+      "accesses": [],
+      "website": "https://www.kartingbowling.com/beauvais",
+      "activities": [
+        "bowling"
+      ]
+    },
+    {
+      "id": "way:79393939",
+      "name": "Bowling du Stadium Saint-Gratien",
+      "category": "indoor",
+      "lon": 2.2849263,
+      "lat": 48.967403,
+      "accesses": [],
+      "activities": [
+        "bowling"
+      ],
+      "city": "Saint-Gratien"
+    },
+    {
+      "id": "way:817133606",
+      "name": "Adventure Inside",
+      "category": "theme-park",
+      "lon": 2.626948,
+      "lat": 49.0429839,
+      "accesses": [],
+      "area": {
+        "m2": 2508,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:817133606"
+        ]
+      }
+    },
+    {
+      "id": "way:821965197",
+      "name": "Parc Hérouval",
+      "category": "theme-park",
+      "lon": 1.7866301,
+      "lat": 49.2445283,
+      "accesses": [],
+      "website": "https://www.herouval.com/",
+      "area": {
+        "m2": 118017,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:821965197"
+        ]
+      }
+    },
+    {
+      "id": "way:830416957",
+      "name": "Au Paradis des Enfants",
+      "category": "theme-park",
+      "lon": 2.0070649,
+      "lat": 48.7823504,
+      "accesses": [],
+      "website": "https://www.auparadisdesenfants.fr/",
+      "area": {
+        "m2": 5865,
+        "kind": "park-footprint",
+        "sourceIds": [
+          "way:830416957"
+        ]
+      }
+    },
+    {
+      "id": "way:84115411",
+      "name": "La Cabane",
+      "category": "arcade",
+      "lon": 2.4569677,
+      "lat": 48.8937653,
+      "accesses": [],
+      "activities": [
+        "arcade"
+      ]
+    },
+    {
+      "id": "way:85036273",
+      "name": "Bowling de Joinville",
+      "category": "indoor",
+      "lon": 2.4748664,
+      "lat": 48.8297069,
+      "accesses": [],
+      "website": "https://bowling-joinville.fr/",
+      "activities": [
+        "bowling"
+      ],
+      "city": "Joinville-le-Pont"
+    },
+    {
+      "id": "way:85317388",
+      "name": "Quiz Room",
+      "category": "arcade",
+      "lon": 2.1828401,
+      "lat": 48.9979111,
+      "accesses": [],
+      "website": "https://www.quiz-room.com/",
+      "activities": [
+        "arcade"
+      ],
+      "city": "Herblay-sur-Seine"
+    }
+  ]
+}

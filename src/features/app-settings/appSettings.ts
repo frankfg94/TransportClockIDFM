@@ -18,6 +18,7 @@ import {
 
 import { normalizeNewsPreferences, type NewsPreferences } from "../transport-news/types";
 import { normalizePersonalJourneyPreferences, type PersonalJourneyPreference } from "../nearby-stations/neighborhood/personalJourneyPreferences";
+import { normalizeAutoDashboardDetection, type AutoDashboardDetection } from "../auto-dashboard/detectionSettings";
 
 export { transferResolverModeOptions };
 export type { TransportMapBasemapStyle };
@@ -71,6 +72,7 @@ export interface AppSettings {
   showPatternMiniMap: boolean;
   showPatternCityZones: boolean;
   terminalDirectionsOnly: boolean;
+  autoDashboardDetection: AutoDashboardDetection;
   hiddenDirectionIdsByBoardId: Record<string, string[]>;
   wakeLockDuration: WakeLockDuration;
   wakeDeviceOnAlarm: boolean;
@@ -295,6 +297,7 @@ export function createDefaultAppSettings(): AppSettings {
     showPatternMiniMap: true,
     showPatternCityZones: true,
     terminalDirectionsOnly: false,
+    autoDashboardDetection: normalizeAutoDashboardDetection(undefined),
     wakeLockDuration: "none",
     wakeDeviceOnAlarm: true,
     travelAlarmSafetyMinutes: TRAVEL_ALARM_SAFETY_MINUTES_DEFAULT,
@@ -398,6 +401,7 @@ export function normalizeAppSettings(value: unknown): AppSettings {
       value.terminalDirectionsOnly,
       defaults.terminalDirectionsOnly,
     ),
+    autoDashboardDetection: normalizeAutoDashboardDetection(value.autoDashboardDetection),
     wakeLockDuration: isWakeLockDuration(value.wakeLockDuration)
       ? value.wakeLockDuration
       : defaults.wakeLockDuration,

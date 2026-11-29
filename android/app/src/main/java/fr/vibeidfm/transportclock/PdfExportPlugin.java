@@ -14,6 +14,10 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
@@ -25,8 +29,9 @@ public class PdfExportPlugin extends Plugin {
     @PluginMethod
     public void save(PluginCall call) {
         final String fileName;
+        final byte[] bytes;
         try {
-            pdfBytes(call);
+            bytes = pdfBytes(call);
             fileName = fileName(call);
         } catch (IllegalArgumentException error) {
             call.reject("Invalid PDF export request", "PDF_INVALID_REQUEST", error);
@@ -39,6 +44,21 @@ public class PdfExportPlugin extends Plugin {
             }
             exporting = true;
         }
+        File temporaryFile = null;
+        try {
+            temporaryFile = File.createTempFile("pdf-export-", ".pdf", getContext().getCacheDir());
+            try (FileOutputStream output = new FileOutputStream(temporaryFile)) {
+                output.write(bytes);
+            }
+            // Capacitor copies the call options into Android's activity state when the picker opens.
+            call.getData().remove("base64");
+            call.getData().put("stagedPdf", temporaryFile.getName());
+        } catch (IOException error) {
+            finishExport(temporaryFile);
+            call.reject("Could not prepare the PDF document", "PDF_STAGE_FAILED", error);
+            return;
+        }
+        final File staged = temporaryFile;
         getBridge().executeOnMainThread(() -> {
             try {
                 Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
@@ -47,7 +67,7 @@ public class PdfExportPlugin extends Plugin {
                 intent.putExtra(Intent.EXTRA_TITLE, fileName);
                 startActivityForResult(call, intent, "documentCreated");
             } catch (Exception error) {
-                finishExport();
+                finishExport(staged);
                 call.reject("PDF document picker is unavailable", "PDF_PICKER_UNAVAILABLE", error);
             }
         });
@@ -55,9 +75,13 @@ public class PdfExportPlugin extends Plugin {
 
     @ActivityCallback
     private void documentCreated(PluginCall call, ActivityResult result) {
-        if (call == null) { finishExport(); return; }
+        if (call == null) { finishExport(null); return; }
+        String stagedName = call.getString("stagedPdf");
+        File staged = stagedName != null && stagedName.matches("pdf-export-[0-9]+\\.pdf")
+            ? new File(getContext().getCacheDir(), stagedName)
+            : null;
         if (result.getResultCode() == Activity.RESULT_CANCELED) {
-            finishExport();
+            finishExport(staged);
             JSObject response = new JSObject();
             response.put("status", "cancelled");
             call.resolve(response);
@@ -65,17 +89,19 @@ public class PdfExportPlugin extends Plugin {
         }
         Uri uri = result.getData() == null ? null : result.getData().getData();
         if (result.getResultCode() != Activity.RESULT_OK || uri == null) {
-            finishExport();
+            finishExport(staged);
             call.reject("No PDF destination was returned", "PDF_DESTINATION_MISSING");
             return;
         }
         getBridge().execute(() -> {
             try {
-                byte[] bytes = pdfBytes(call);
-                try (OutputStream output = getContext().getContentResolver().openOutputStream(uri, "w")) {
-                    if (output == null) throw new java.io.IOException("Document output is unavailable");
-                    output.write(bytes);
-                    output.flush();
+                if (staged == null) throw new IOException("Staged PDF is unavailable");
+                try (FileInputStream input = new FileInputStream(staged);
+                     OutputStream output = getContext().getContentResolver().openOutputStream(uri, "w")) {
+                    if (output == null) throw new IOException("Document output is unavailable");
+                    byte[] buffer = new byte[32 * 1024];
+                    int count;
+                    while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
                 }
                 JSObject response = new JSObject();
                 response.put("status", "saved");
@@ -89,12 +115,15 @@ public class PdfExportPlugin extends Plugin {
                 catch (Exception ignored) { }
                 call.reject("Could not write the PDF document", "PDF_WRITE_FAILED", error);
             } finally {
-                finishExport();
+                finishExport(staged);
             }
         });
     }
 
-    private synchronized void finishExport() { exporting = false; }
+    private synchronized void finishExport(File staged) {
+        if (staged != null) staged.delete();
+        exporting = false;
+    }
 
     private byte[] pdfBytes(PluginCall call) {
         String base64 = call.getString("base64");

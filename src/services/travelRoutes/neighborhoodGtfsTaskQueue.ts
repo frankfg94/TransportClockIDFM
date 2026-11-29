@@ -48,7 +48,7 @@ export function createNeighborhoodGtfsSchedulingQueues() {
   const timetable = createNeighborhoodGtfsTaskQueue();
   const all = [transport, benchmarks, night, places, timetable];
   return {
-    select(kind: "routes" | "frequency" | "last-service" | "night-access", purpose?: NeighborhoodJourneysRequest["purpose"]) {
+    select(kind: import("./neighborhoodGtfsWorkerProtocol").NeighborhoodGtfsWorkerAction["kind"], purpose?: NeighborhoodJourneysRequest["purpose"]) {
       if (kind === "night-access") return night;
       if (kind !== "routes") return timetable;
       if (purpose === "night-transport") return night;

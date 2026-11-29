@@ -2,27 +2,38 @@
 import { LngLatBounds, Map as MapLibreMap, setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
-import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon } from "geojson";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId } from "vue";
+import type { Feature, FeatureCollection, Geometry, LineString, MultiPolygon, Polygon } from "geojson";
 import type { GreeneryMapData } from "../../../shared/natureInCity";
 import { resolveGlobalMapMarkerIcon } from "../line-map/globalMapMarkerIcons";
 import { fetchLineTopology } from "../../services/lineTopology";
 import { getCoordinatesDistanceMeters } from "../../services/distance";
+import MiniTravelDisplay from "./MiniTravelDisplay.vue";
 import LineIconBadge from "../../components/LineIconBadge.vue";
 import { useI18n } from "../../i18n";
 import { createLinePresentation, transitFamilyToMode } from "../../services/linePresentation";
 import type { TransitFamily } from "../../types/transit";
 import { getGreenSpaceMapData } from "./greenSpaceMapData";
 import { PLACE_ICON_COMPONENTS } from "./useNearbyPlacePresenter";
-import { cityCommercePointsWithinRadius, type CityCommerceLegendCategory, type CityCommercePoint } from "./cityCommerceSnapshot";
+import { clusterNearbyPlaceMarkers } from "./nearbyPlaceClustering";
+import type { CityCommerceLegendCategory, CityCommercePoint } from "./cityCommerceSnapshot";
+import type { NearbyCommerceBand, NearbyCommercePoint } from "./nearbyCommerceModel";
 import { buildNearbyNoiseWmsUrl } from "./useNearbyNoiseWms";
 import { NearbyNoiseWmsColorizer } from "./nearbyNoiseWmsColorizerClient";
 import { DEFAULT_NEXT_VECTOR_STYLE_URL, normalizeMapLibreReferenceFilters } from "../transport-map/next/nextMapConfig";
 import { boundsAroundPoint, boundsForGeometries, createRadiusGeometry, createVerdictPdfAreaFeatures, createVerdictPdfCommuneBoundary,
   createVerdictPdfStationFeatures, createVerdictPdfTransitFeatures, groupVerdictHeavyStations, projectVerdictPdfStation, transportLineCode, verdictPdfBusTermini, verdictPdfGreenLabelPoint,
-  type VerdictPdfHeavyStation, type VerdictPdfMapPoint, type VerdictPdfMapContext, type VerdictPdfMapKind, type VerdictPdfTransitLegendEntry } from "./verdictPdfMaps";
-import { worldToLonLat } from "../transport-map/geo/coordinateKernel";
-import type { GlobalMapBounds, GlobalMapLine, GlobalMapMode, GlobalMapStation } from "../transport-map/contracts/manifest";
+  placeVerdictPdfCallout,
+  createVerdictPdfRealEstateCellFeatures, verdictPdfRealEstatePriceRange,
+  mergeCommerceLegendCategories,
+  type VerdictPdfCanopyReference, type VerdictPdfHeavyStation, type VerdictPdfLabelRect,
+  type VerdictPdfMapPoint, type VerdictPdfMapContext, type VerdictPdfMapKind, type VerdictPdfTransitLegendEntry } from "./verdictPdfMaps";
+import { createVerdictPdfHealthAccessFeatures, createVerdictPdfEmploymentFeatures, createVerdictPdfGreenAccessFeatures,
+  employmentRouteColors, healthAccessRouteColors } from "./verdictPdfAccessModels";
+import { lonLatToWorld, worldToLonLat } from "../transport-map/geo/coordinateKernel";
+import { createPreviewTransitPathResolver } from "./neighborhood/journeyPreview";
+import { isNearbyJourneyTransitSection, isNearbyJourneyWaitingSection, isNearbyJourneyWalkingSection } from "./nearbyJourneyTiming";
+import type { GlobalMapBounds, GlobalMapLine, GlobalMapMode, GlobalMapPath, GlobalMapStation } from "../transport-map/contracts/manifest";
 import { groupGlobalMapStations } from "../transport-map/search/globalMapSearch";
 import type { VerdictPdfOptions, VerdictPdfPage } from "./verdictPdfReport";
 
@@ -33,6 +44,7 @@ const captionContent = ref<HTMLElement>();
 const measuredCaptionHeight = ref<number>();
 const imageUrl = ref("");
 const ready = ref(false);
+const canopyDataReady = ref<boolean>();
 const unavailableMessage = ref("");
 const map = shallowRef<MapLibreMap>();
 const localAbort = new AbortController();
@@ -49,30 +61,73 @@ interface MapLabelPosition {
   leaderLength: number;
   leaderAngle: number;
 }
-type NamedGreenSpace = GreeneryMapData & { name: string };
+type NamedGreenSpace = GreeneryMapData & { name: string; canopyReference?: VerdictPdfCanopyReference };
 const targetPositions = ref<(MapLabelPosition & { outside: boolean; angle: number; access: VerdictPdfHeavyStation })[]>([]);
 const busPositions = ref<(MapLabelPosition & { name: string; entries: VerdictPdfTransitLegendEntry[] })[]>([]);
 const busDirections = shallowRef(new Map<string, readonly string[]>());
 const parkPositions = ref<(MapLabelPosition & { name: string })[]>([]);
 const commercePositions = ref<{ key: string; x: number; y: number; count: number; icons: { id: CityCommercePoint["iconId"]; color: string }[] }[]>([]);
+const accessPositions = ref<{ key: string; marker: number; x: number; y: number; color: string }[]>([]);
+const healthRouteFeatures = computed(() => createVerdictPdfHealthAccessFeatures(props.context.healthAccesses));
+const greenAccessRouteFeatures = computed(() => createVerdictPdfGreenAccessFeatures(props.context.greenAccesses));
+const employmentTransitPaths = computed<readonly GlobalMapPath[]>(() => [
+  ...(props.context.transit?.["city-transit"]?.paths ?? []),
+  ...(props.context.transit?.["neighborhood-transit"]?.paths ?? []),
+  ...(props.context.transit?.detailedRailPaths ?? []),
+]);
+const employmentTransitPath = computed(() => props.context.network && employmentTransitPaths.value.length
+  ? createPreviewTransitPathResolver(props.context.network, employmentTransitPaths.value)
+  : undefined);
+const employmentRouteFeatures = computed(() => createVerdictPdfEmploymentFeatures(props.context.employmentHubs, employmentTransitPath.value));
+const employmentGeometryNotes = computed(() => new Map(props.context.employmentHubs.map(hub => {
+  const features = employmentRouteFeatures.value.features.filter(feature => feature.properties?.id === hub.id);
+  const representedSections = new Set(features.map(feature => feature.properties?.sectionIndex));
+  const relevantSections = (hub.journey?.sections ?? []).filter(section => section.durationSeconds > 0
+    && !isNearbyJourneyWaitingSection(section)
+    && (isNearbyJourneyTransitSection(section) || isNearbyJourneyWalkingSection(section)));
+  return [hub.id, {
+    missing: Math.max(0, relevantSections.length - representedSections.size),
+  }] as const;
+})));
+const localTransitAccessLegend = computed(() => {
+  const accesses = props.kind === "greenery"
+    ? props.context.greenAccesses.map(access => ({ ...access, journey: access.transit?.journey }))
+    : props.kind === "health-access" ? props.context.healthAccesses : [];
+  return accesses.filter(access => access.journey?.sections.some(isNearbyJourneyTransitSection)).slice(0, 6);
+});
+const realEstateCellFeatures = computed(() => createVerdictPdfRealEstateCellFeatures(props.context.realEstate));
+const realEstatePriceRange = computed(() => verdictPdfRealEstatePriceRange(props.context.realEstate?.cells ?? []));
+const realEstatePriceBands = computed(() => {
+  const range = realEstatePriceRange.value;
+  if (!range) return [];
+  const span = range.high - range.low;
+  if (span <= 0) return [{ min: range.low, max: range.high, color: "#f4ed20" }];
+  return Array.from({ length: 5 }, (_, index) => ({
+    min: range.low + span * index / 5,
+    max: range.low + span * (index + 1) / 5,
+    color: ["#55c83b", "#b6df24", "#f4ed20", "#f49a1b", "#e4483c"][index]!,
+  }));
+});
 const commerceSnapshot = computed(() => props.context.commerce?.snapshot);
+const nearbyCommerce = computed(() => props.context.commerce?.nearby);
+
 const commercePoints = computed(() => {
-  const snapshot = commerceSnapshot.value;
-  if (!snapshot) return [];
-  return props.page.localCommerceFocus && originPoint.value
-    ? cityCommercePointsWithinRadius(snapshot, originPoint.value, props.options.maps.commerceFocusRadiusMeters)
-    : [...snapshot.commerces];
+  if (props.page.localCommerceFocus) return nearbyCommerce.value?.points ?? [];
+  return commerceSnapshot.value?.commerces ?? [];
 });
 const commerceTotal = computed(() => commercePoints.value.length);
 const commerceSummary = computed(() => {
   const snapshot = commerceSnapshot.value;
+  if (props.page.localCommerceFocus) return nearbyCommerce.value?.status === "ready"
+    ? t("nearbyStations.neighborhoodScore.pdfReport.commerceNearbyCount", {
+      count: n(commerceTotal.value),
+    })
+    : t("nearbyStations.neighborhoodScore.pdfReport.commerceUnavailable");
   if (!snapshot) return t("nearbyStations.neighborhoodScore.pdfReport.commerceUnavailable");
-  if (props.page.localCommerceFocus) return t("nearbyStations.neighborhoodScore.pdfReport.commerceNearbyCount", {
-    count: n(commerceTotal.value), radius: n(props.options.maps.commerceFocusRadiusMeters / 1_000), cityCount: n(snapshot.recordedTotal),
-  });
   return t("nearbyStations.neighborhoodScore.pdfReport.commerceTotal", { count: n(snapshot.recordedTotal) });
 });
 const allCommerceLegend = computed<CityCommerceLegendCategory[]>(() => {
+  if (props.page.localCommerceFocus) return [];
   const categories = new Map<string, CityCommerceLegendCategory>();
   for (const point of commercePoints.value) {
     const id = `${point.typeKey}:${point.iconId}`;
@@ -80,22 +135,47 @@ const allCommerceLegend = computed<CityCommerceLegendCategory[]>(() => {
     if (current) current.count += 1;
     else categories.set(id, { id, labelKey: point.typeKey, iconId: point.iconId, color: point.color, count: 1 });
   }
-  return [...categories.values()].sort((left, right) => right.count - left.count || left.labelKey.localeCompare(right.labelKey));
+  return mergeCommerceLegendCategories([...categories.values()], key => t(key));
 });
 const legendOnly = computed(() => props.page.kind === "legend");
+const commerceLegendPageNumber = computed(() => props.page.kind === "legend" ? props.page.commerceLegendPage ?? 1 : 1);
 const commerceLegend = computed(() => {
   if (!legendOnly.value || props.page.kind !== "legend") return allCommerceLegend.value;
-  const pageCount = Math.max(1, props.page.commerceLegendPageCount ?? 1);
-  const pageSize = Math.max(1, Math.ceil(allCommerceLegend.value.length / pageCount));
-  const start = props.page.commerceLegendOffset ?? ((Math.max(1, props.page.commerceLegendPage ?? 1) - 1) * pageSize);
-  return allCommerceLegend.value.slice(start, start + pageSize);
+  const start = props.page.commerceLegendOffset ?? 0;
+  const size = props.page.commerceLegendPageSize ?? allCommerceLegend.value.length;
+  return allCommerceLegend.value.slice(start, start + size);
 });
+const commerceBandSections = computed(() => {
+  const model = nearbyCommerce.value;
+  if (!model || props.page.kind !== "legend") return [];
+  const size = props.page.commerceLegendPageSize ?? model.points.length;
+  const start = props.page.commerceLegendOffset ?? 0;
+  const points = model.points.slice(start, start + size);
+  return model.bands.map(band => ({ ...band, points: points.filter(point => point.band === band.minutes) }))
+    .filter(band => band.points.length || (!band.total && commerceLegendPageNumber.value === 1));
+});
+function commerceBandLabel(minutes: NearbyCommerceBand): string {
+  return t(minutes === 5 ? "nearbyStations.neighborhoodScore.pdfReport.commerceBand5"
+    : minutes === 10 ? "nearbyStations.neighborhoodScore.pdfReport.commerceBand10"
+      : "nearbyStations.neighborhoodScore.pdfReport.commerceBand15");
+}
 const separateLegend = computed(() => props.page.kind === "map" && Boolean(props.page.separateLegend));
 const heavyTargets = computed(() => props.page.transitGroup === "rail" ? props.context.heavyAccess ?? [] : []);
 const markerPosition = ref({ x: 50, y: 50 });
 const originIcon = computed(() => resolveGlobalMapMarkerIcon(props.context.originIcon ?? "pin"));
 const isLocalBus = computed(() => props.page.transitGroup === "bus" || props.page.transitGroup === "night");
 const localMapRadius = computed(() => isLocalBus.value ? props.options.transit.busNearbyRadiusMeters : 1_000);
+const drawnRadiusMeters = computed(() => {
+  if (props.kind === "commerce" && props.page.localCommerceFocus) return nearbyCommerce.value?.radiusMeters ?? props.options.maps.commerceFocusRadiusMeters;
+  if (props.kind === "real-estate") return props.context.realEstate?.localRadiusMeters ?? 500;
+  return props.kind === "neighborhood-transit" || props.kind === "noise" ? localMapRadius.value : 0;
+});
+const radiusPathId = useId();
+const radiusArc = ref<{ viewBox: string; path: string }>();
+const canopyGauge = computed(() => {
+  const references = props.context.canopyReferences.filter(item => item.percentage !== undefined && Number.isFinite(item.percentage));
+  return references.find(item => item.reference.scope === "commune") ?? references[0];
+});
 function includedMode(mode: string): boolean {
   if (props.page.transitGroup === "bus") return mode === "BUS";
   if (props.page.transitGroup === "night") return mode === "NOCTILIEN";
@@ -210,6 +290,11 @@ const captionHeight = computed(() => {
   if (measuredCaptionHeight.value !== undefined) return measuredCaptionHeight.value;
   if (props.kind === "commerce" && separateLegend.value) return 56;
   if (props.page.transitGroup === "bus" && separateLegend.value) return 48;
+  if (props.kind === "canopy") return 70 + Math.max(1, props.context.canopyReferences.length) * 18;
+  if (props.kind === "health-access") return 48 + Math.max(1, props.context.healthAccesses.length) * 29;
+  if (props.kind === "employment-hubs") return 48 + Math.max(1, props.context.employmentHubs.length) * 25;
+  if (props.kind === "greenery") return 48 + Math.max(1, props.context.greenAccesses.length) * 29;
+  if (props.kind === "real-estate") return 112;
   if (props.kind === "commerce") return 62 + Math.ceil(commerceLegend.value.length / 3) * 25
     + (commerceSnapshot.value?.unmappedTotal ? 15 : 0);
   if (props.page.transitGroup === "rail") {
@@ -270,6 +355,12 @@ const ariaLabel = computed(() => {
       snapshot ? commerceSummary.value : undefined]
       .filter(Boolean).join(". ");
   }
+  if (props.kind === "canopy") return [title.value, props.context.city,
+    ...props.context.canopyReferences.map(reference => reference.sourceName),
+  ].filter(Boolean).join(". ");
+  if (props.kind === "health-access") return [title.value, `${props.context.healthAccesses.length}`, props.page.subtitle].filter(Boolean).join(". ");
+  if (props.kind === "employment-hubs") return [title.value, `${props.context.employmentHubs.length}`, props.page.subtitle].filter(Boolean).join(". ");
+  if (props.kind === "real-estate") return [title.value, props.context.realEstate?.cityName, props.context.realEstate?.referencePeriod].filter(Boolean).join(". ");
   const modes = transitLegend.value.map(entry => `${transportModeLabel(entry.mode)} ${entry.count}`).join(", ");
   return [title.value, props.page.subtitle, modes].filter(Boolean).join(". ");
 });
@@ -334,11 +425,64 @@ function geojson(geometry?: Geometry): FeatureCollection {
   return { type: "FeatureCollection", features: geometry ? [{ type: "Feature", properties: {}, geometry }] : [] };
 }
 
+function nearbyCommerceBounds(): GlobalMapBounds | undefined {
+  const origin = originPoint.value;
+  return origin ? boundsAroundPoint(origin, drawnRadiusMeters.value) : undefined;
+}
+
 function reportBounds(): GlobalMapBounds | undefined {
-  if (props.kind === "commerce") {
-    if (props.page.localCommerceFocus && originPoint.value) {
-      return boundsAroundPoint(originPoint.value, props.options.maps.commerceFocusRadiusMeters);
+  if (props.kind === "health-access" || props.kind === "employment-hubs" || props.kind === "real-estate") {
+    const radius = props.kind === "health-access" ? 350 : props.kind === "employment-hubs" ? 1_000
+      : Math.max(props.context.realEstate?.localRadiusMeters ?? 500, 600);
+    let bounds = originPoint.value ? boundsAroundPoint(originPoint.value, radius) : undefined;
+    const points: { lon: number; lat: number }[] = [];
+    if (props.kind === "health-access") for (const access of props.context.healthAccesses) {
+      if (Number.isFinite(access.lon) && Number.isFinite(access.lat)) points.push({ lon: access.lon!, lat: access.lat! });
+      for (const point of access.walkingRoute?.coordinates ?? []) points.push(point);
+      for (const section of access.journey?.sections ?? []) {
+        points.push(...(section.geometry ?? []));
+        if (section.fromPoint) points.push(section.fromPoint);
+        if (section.toPoint) points.push(section.toPoint);
+      }
     }
+    if (props.kind === "employment-hubs") for (const hub of props.context.employmentHubs) {
+      if (hub.destination) points.push(hub.destination);
+      for (const section of hub.journey?.sections ?? []) {
+        points.push(...(section.geometry ?? []));
+        if (section.fromPoint) points.push(section.fromPoint);
+        if (section.toPoint) points.push(section.toPoint);
+      }
+    }
+    if (props.kind === "employment-hubs") for (const feature of employmentRouteFeatures.value.features) {
+      points.push(...feature.geometry.coordinates.map(([lon, lat]) => ({ lon, lat })));
+    }
+    if (props.kind === "real-estate") {
+      points.push(...(props.context.realEstate?.cells ?? []));
+      const selectedBounds = props.context.realEstate?.selectedArea ? boundsForGeometries([props.context.realEstate.selectedArea]) : undefined;
+      if (selectedBounds) {
+        if (!bounds) bounds = selectedBounds;
+        else {
+        bounds.minX = Math.min(bounds.minX, selectedBounds.minX); bounds.minY = Math.min(bounds.minY, selectedBounds.minY);
+        bounds.maxX = Math.max(bounds.maxX, selectedBounds.maxX); bounds.maxY = Math.max(bounds.maxY, selectedBounds.maxY);
+        }
+      }
+    }
+    for (const point of points) {
+      if (!Number.isFinite(point.lon) || !Number.isFinite(point.lat)) continue;
+      const world = lonLatToWorld(point);
+      if (bounds) {
+        bounds.minX = Math.min(bounds.minX, world.x); bounds.minY = Math.min(bounds.minY, world.y);
+        bounds.maxX = Math.max(bounds.maxX, world.x); bounds.maxY = Math.max(bounds.maxY, world.y);
+      } else bounds = boundsAroundPoint(point, radius);
+    }
+    if (!bounds) return undefined;
+    const paddingX = Math.max(.00002, (bounds.maxX - bounds.minX) * .04);
+    const paddingY = Math.max(.00002, (bounds.maxY - bounds.minY) * .04);
+    return { minX: Math.max(0, bounds.minX - paddingX), minY: Math.max(0, bounds.minY - paddingY),
+      maxX: Math.min(1, bounds.maxX + paddingX), maxY: Math.min(1, bounds.maxY + paddingY) };
+  }
+  if (props.kind === "commerce") {
+    if (props.page.localCommerceFocus) return nearbyCommerceBounds();
     return boundsForGeometries(props.context.areas.map(area => area.geometry))
       ?? (originPoint.value ? boundsAroundPoint(originPoint.value, 4_000) : undefined);
   }
@@ -352,6 +496,24 @@ function reportBounds(): GlobalMapBounds | undefined {
     ?? (originPoint.value ? boundsAroundPoint(originPoint.value, 2_500) : props.context.network?.bounds);
 }
 
+function lineFeatureBounds(features: FeatureCollection<LineString>): GlobalMapBounds | undefined {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const feature of features.features) for (const [lon, lat] of feature.geometry.coordinates) {
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+    const point = lonLatToWorld({ lon, lat });
+    minX = Math.min(minX, point.x); minY = Math.min(minY, point.y);
+    maxX = Math.max(maxX, point.x); maxY = Math.max(maxY, point.y);
+  }
+  return Number.isFinite(minX) && maxX > minX && maxY > minY ? { minX, minY, maxX, maxY } : undefined;
+}
+
+function unionBounds(left: GlobalMapBounds | undefined, right: GlobalMapBounds | undefined): GlobalMapBounds | undefined {
+  if (!left) return right;
+  if (!right) return left;
+  return { minX: Math.min(left.minX, right.minX), minY: Math.min(left.minY, right.minY),
+    maxX: Math.max(left.maxX, right.maxX), maxY: Math.max(left.maxY, right.maxY) };
+}
+
 function toLngLatBounds(bounds: GlobalMapBounds): LngLatBounds {
   const northWest = worldToLonLat({ x: bounds.minX, y: bounds.minY });
   const southEast = worldToLonLat({ x: bounds.maxX, y: bounds.maxY });
@@ -363,10 +525,11 @@ function areaGeojson(): FeatureCollection {
 }
 
 async function loadGreenSpaces(): Promise<NamedGreenSpace[]> {
-  const references = props.context.greenReferences;
+  const references = props.kind === "canopy" ? props.context.canopyReferences : props.context.greenReferences;
   const results = await Promise.allSettled(references.map(async ({ reference, name }) => {
     const geometry = await getGreenSpaceMapData(reference, props.context.origin, localAbort.signal);
-    return geometry ? { ...geometry, name: name || geometry.name || "" } : undefined;
+    const canopyReference = props.kind === "canopy" ? props.context.canopyReferences.find(item => item.reference === reference) : undefined;
+    return geometry ? { ...geometry, name: name || geometry.name || "", canopyReference } : undefined;
   }));
   return results.flatMap(result => result.status === "fulfilled" && result.value ? [result.value] : []);
 }
@@ -400,6 +563,16 @@ function greenGeojson(spaces: readonly GreeneryMapData[]): FeatureCollection {
 
 function addSourceAndLayers(instance: MapLibreMap, greenSpaces: readonly GreeneryMapData[], noise?: { href: string; bounds: GlobalMapBounds }): void {
   if (props.kind === "commerce") {
+    if (props.page.localCommerceFocus) {
+      if (!originPoint.value) unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.mapLocationUnavailable");
+      const radius = originPoint.value ? createRadiusGeometry(originPoint.value, drawnRadiusMeters.value) : undefined;
+      instance.addSource("verdict-local-commerce-radius", { type: "geojson", data: geojson(radius) });
+      instance.addLayer({ id: "verdict-local-commerce-radius-fill", type: "fill", source: "verdict-local-commerce-radius",
+        paint: { "fill-color": "#5146ff", "fill-opacity": 0.045 } });
+      instance.addLayer({ id: "verdict-local-commerce-radius-outline", type: "line", source: "verdict-local-commerce-radius",
+        paint: { "line-color": "#5146ff", "line-width": 2, "line-dasharray": [2, 1.4], "line-opacity": 0.95 } });
+      return;
+    }
     if (!props.context.areas.length) {
       unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.cityScopeUnavailable");
       return;
@@ -426,9 +599,8 @@ function addSourceAndLayers(instance: MapLibreMap, greenSpaces: readonly Greener
   transitStations.features = transitStations.features.filter(feature => includedMode(feature.properties.mode)
     && (!isLocalBus.value || localStops.value.has(feature.properties.lineId)));
   const areaData = areaGeojson();
-  const radius = props.context.origin && (props.kind === "neighborhood-transit" || props.kind === "noise")
-    ? createRadiusGeometry(props.context.origin, localMapRadius.value)
-    : undefined;
+  const radius = props.context.origin && drawnRadiusMeters.value
+    ? createRadiusGeometry(props.context.origin, drawnRadiusMeters.value) : undefined;
   instance.addSource("verdict-areas", { type: "geojson", data: areaData });
   instance.addSource("verdict-green-spaces", { type: "geojson", data: greenGeojson(greenSpaces) });
   instance.addSource("verdict-transit-routes", { type: "geojson", data: transitRoutes });
@@ -437,6 +609,13 @@ function addSourceAndLayers(instance: MapLibreMap, greenSpaces: readonly Greener
     type: "Point", coordinates: [props.context.origin.lon, props.context.origin.lat],
   } : undefined) });
   instance.addSource("verdict-radius", { type: "geojson", data: geojson(radius) });
+  if (props.kind === "greenery") instance.addSource("verdict-green-access", { type: "geojson", data: greenAccessRouteFeatures.value });
+  if (props.kind === "health-access") instance.addSource("verdict-health-access", { type: "geojson", data: healthRouteFeatures.value });
+  if (props.kind === "employment-hubs") instance.addSource("verdict-employment-routes", { type: "geojson", data: employmentRouteFeatures.value });
+  if (props.kind === "real-estate") {
+    instance.addSource("verdict-real-estate-cells", { type: "geojson", data: realEstateCellFeatures.value });
+    instance.addSource("verdict-real-estate-selected", { type: "geojson", data: geojson(props.context.realEstate?.selectedArea) });
+  }
   if (noise) {
     const northWest = worldToLonLat({ x: noise.bounds.minX, y: noise.bounds.minY });
     const southEast = worldToLonLat({ x: noise.bounds.maxX, y: noise.bounds.maxY });
@@ -453,20 +632,64 @@ function addSourceAndLayers(instance: MapLibreMap, greenSpaces: readonly Greener
     "fill-opacity": props.kind === "city-transit" ? ["case", ["get", "selected"], 0.13, 0.035] : 0,
   } });
   instance.addLayer({ id: "verdict-green-fill", type: "fill", source: "verdict-green-spaces", filter: ["==", ["get", "layer"], "boundary"],
-    paint: { "fill-color": "#22a362", "fill-opacity": 0.48 } });
+    paint: { "fill-color": props.kind === "canopy" ? "#567a61" : "#22a362", "fill-opacity": props.kind === "canopy" ? 0.025 : 0.48 } });
   instance.addLayer({ id: "verdict-green-canopy", type: "fill", source: "verdict-green-spaces", filter: ["==", ["get", "layer"], "canopy"],
     paint: { "fill-color": "#137a46", "fill-opacity": 0.65 } });
   instance.addLayer({ id: "verdict-area-outline", type: "line", source: "verdict-areas", paint: {
     "line-color": props.kind === "city-transit" ? ["case", ["get", "selected"], "#6747ca", "#9199a6"] : "#9ba2ad",
-    "line-width": props.kind === "city-transit" ? ["case", ["get", "selected"], 2.4, 0.8] : 0.6,
-    "line-opacity": 0.8,
+    "line-width": props.kind === "canopy" ? 0 : props.kind === "city-transit" ? ["case", ["get", "selected"], 2.4, 0.8] : 0.6,
+    "line-opacity": props.kind === "canopy" ? 0 : 0.8,
   } });
   instance.addLayer({ id: "verdict-green-outline", type: "line", source: "verdict-green-spaces", filter: ["==", ["get", "layer"], "boundary"],
-    paint: { "line-color": "#17603e", "line-width": 1.8 } });
+    paint: { "line-color": props.kind === "canopy" ? "#2d5139" : "#17603e", "line-width": props.kind === "canopy" ? 2.2 : 1.8 } });
+  if (props.kind === "greenery") {
+    instance.addLayer({ id: "verdict-green-access-casing", type: "line", source: "verdict-green-access",
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 5.5, "line-opacity": 0.96 } });
+    instance.addLayer({ id: "verdict-green-access-transit", type: "line", source: "verdict-green-access", filter: ["==", ["get", "mode"], "transit"],
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 3.2, "line-opacity": 0.96 } });
+    instance.addLayer({ id: "verdict-green-access-walking", type: "line", source: "verdict-green-access", filter: ["==", ["get", "mode"], "walking"],
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 3.1,
+        "line-dasharray": [1.2, 1.1], "line-opacity": 0.96 } });
+  }
   instance.addLayer({ id: "verdict-radius-fill", type: "fill", source: "verdict-radius", paint: { "fill-color": "#6d5bcc", "fill-opacity": 0.035 } });
   instance.addLayer({ id: "verdict-radius-outline", type: "line", source: "verdict-radius", paint: {
     "line-color": "#5b45bd", "line-width": 1.6, "line-dasharray": [2, 1.5], "line-opacity": 0.9,
   } });
+  if (props.kind === "real-estate") {
+    instance.addLayer({ id: "verdict-real-estate-fill", type: "fill", source: "verdict-real-estate-cells",
+      paint: { "fill-color": ["get", "color"], "fill-opacity": 0.86 } });
+    instance.addLayer({ id: "verdict-real-estate-cell-edge", type: "line", source: "verdict-real-estate-cells",
+      paint: { "line-color": "#ffffff", "line-width": 0.7, "line-opacity": 0.92 } });
+    for (const scope of ["nearby", "neighborhood-rest", "other-commune"] as const) {
+      instance.addLayer({ id: `verdict-real-estate-${scope}`, type: "line", source: "verdict-real-estate-cells",
+        filter: ["==", ["get", "scope"], scope], paint: { "line-color": scope === "nearby" ? "#4631b0" : scope === "neighborhood-rest" ? "#135d87" : "#26364a",
+          "line-width": scope === "nearby" ? 1.5 : 1.05, "line-opacity": 0.9 } });
+    }
+    instance.addLayer({ id: "verdict-real-estate-selected-area", type: "line", source: "verdict-real-estate-selected",
+      paint: { "line-color": "#28224d", "line-width": 2.8, "line-dasharray": [2, 1.1] } });
+  }
+  if (props.kind === "health-access") {
+    instance.addLayer({ id: "verdict-health-access-casing", type: "line", source: "verdict-health-access",
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 6, "line-opacity": 0.94 } });
+    instance.addLayer({ id: "verdict-health-access-transit", type: "line", source: "verdict-health-access", filter: ["==", ["get", "mode"], "transit"],
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 3.5, "line-opacity": 0.96 } });
+    instance.addLayer({ id: "verdict-health-access-walking", type: "line", source: "verdict-health-access", filter: ["==", ["get", "mode"], "walking"],
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 3.4,
+        "line-dasharray": [1.2, 1.1], "line-opacity": 0.96 } });
+  }
+  if (props.kind === "employment-hubs") {
+    instance.addLayer({ id: "verdict-employment-casing", type: "line", source: "verdict-employment-routes",
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 5.8, "line-opacity": 0.92,
+        "line-offset": ["get", "offset"] } });
+    instance.addLayer({ id: "verdict-employment-transit", type: "line", source: "verdict-employment-routes",
+      filter: ["==", ["get", "mode"], "transit"],
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 3.3, "line-opacity": 0.96,
+        "line-offset": ["get", "offset"] } });
+    instance.addLayer({ id: "verdict-employment-walking", type: "line", source: "verdict-employment-routes",
+      filter: ["==", ["get", "mode"], "walking"],
+      layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 3.1,
+        "line-dasharray": [1.1, 1.2], "line-opacity": 0.96, "line-offset": ["get", "offset"] } });
+  }
   instance.addLayer({ id: "verdict-transit-casing", type: "line", source: "verdict-transit-routes",
     layout: { "line-cap": "round", "line-join": "round" },
     paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 3.3, 15, 5.2], "line-opacity": 0.94 } });
@@ -487,20 +710,32 @@ function addSourceAndLayers(instance: MapLibreMap, greenSpaces: readonly Greener
 }
 
 function fitMap(instance: MapLibreMap, greenSpaces: readonly GreeneryMapData[] = []): void {
-  if (props.kind === "city-transit" || props.kind === "commerce" || props.kind === "greenery") {
-    const localCommerceBounds = props.kind === "commerce" && props.page.localCommerceFocus && originPoint.value
-      ? boundsAroundPoint(originPoint.value, props.options.maps.commerceFocusRadiusMeters)
+  if (props.kind === "health-access" || props.kind === "employment-hubs" || props.kind === "real-estate") {
+    const bounds = reportBounds();
+    if (bounds) instance.fitBounds(toLngLatBounds(bounds), {
+      padding: props.kind === "employment-hubs" ? 42 : 30,
+      maxZoom: props.kind === "employment-hubs" ? 12.5 : props.kind === "real-estate" ? 15 : 15.5,
+      duration: 0,
+    });
+    else if (originPoint.value) instance.setCenter([originPoint.value.lon, originPoint.value.lat]);
+    return;
+  }
+  if (props.kind === "city-transit" || props.kind === "commerce" || props.kind === "greenery" || props.kind === "canopy") {
+    const localCommerceViewport = props.kind === "commerce" && props.page.localCommerceFocus
+      ? nearbyCommerceBounds()
       : undefined;
-    const geometries: (Polygon | MultiPolygon)[] = props.kind === "greenery"
+    const geometries: (Polygon | MultiPolygon)[] = props.kind === "greenery" || props.kind === "canopy"
       ? greenSpaces.map(space => space.mainBoundary ?? space.boundary)
       : props.context.areas.map(area => area.geometry);
-    if (props.kind === "greenery" && originPoint.value && geometries.length) {
+    if ((props.kind === "greenery" || props.kind === "canopy") && originPoint.value && geometries.length) {
       geometries.push(createRadiusGeometry(originPoint.value, 100));
     }
-    const bounds = localCommerceBounds ?? boundsForGeometries(geometries)
-      ?? (originPoint.value ? boundsAroundPoint(originPoint.value, props.kind === "greenery" ? 1_000 : 4_000) : props.context.network?.bounds);
+    const geometryBounds = boundsForGeometries(geometries);
+    const accessBounds = props.kind === "greenery" ? lineFeatureBounds(greenAccessRouteFeatures.value) : undefined;
+    const bounds = localCommerceViewport ?? unionBounds(geometryBounds, accessBounds)
+      ?? (originPoint.value ? boundsAroundPoint(originPoint.value, props.kind === "greenery" || props.kind === "canopy" ? 1_000 : 4_000) : props.context.network?.bounds);
     if (bounds) instance.fitBounds(toLngLatBounds(bounds), {
-      padding: props.kind === "commerce" ? 24 : props.kind === "greenery" ? 32 : 30,
+      padding: localCommerceViewport ? 16 : props.kind === "commerce" ? 24 : props.kind === "greenery" || props.kind === "canopy" ? 32 : 30,
       maxZoom: props.kind === "commerce" ? props.options.maps.commerceMaxZoom : props.kind === "city-transit" ? 13 : 15.5, duration: 0,
     });
     else if (originPoint.value) instance.setCenter([originPoint.value.lon, originPoint.value.lat]);
@@ -575,7 +810,7 @@ async function renderMap(): Promise<void> {
     });
     if (!instance.getCanvas().getContext("webgl2")) throw new Error("WebGL2 unavailable");
     map.value = instance;
-    const greenPromise = props.kind === "greenery" ? loadGreenSpaces() : Promise.resolve([] as NamedGreenSpace[]);
+    const greenPromise = props.kind === "greenery" || props.kind === "canopy" ? loadGreenSpaces() : Promise.resolve([] as NamedGreenSpace[]);
     const directionsPromise = loadBusDirections();
     await new Promise<void>((resolve, reject) => {
       const onStyleLoad = () => resolve();
@@ -589,12 +824,25 @@ async function renderMap(): Promise<void> {
     if (props.kind === "greenery" && !greenSpaces.length) {
       unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.greeneryUnavailable");
     }
+    if (props.kind === "canopy") canopyDataReady.value = greenSpaces.some(space => Boolean(space.canopy));
+    if (props.kind === "canopy" && !greenSpaces.some(space => Boolean(space.canopy))) {
+      unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.canopyUnavailable");
+    }
+    if (props.kind === "real-estate" && !realEstateCellFeatures.value.features.length) {
+      unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.realEstateNoMap");
+    }
+    if (props.kind === "employment-hubs" && !props.context.employmentHubs.some(hub => hub.status === "ready")) {
+      unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.employmentHubUnavailable");
+    }
     if (props.kind === "noise" && !noise) {
       unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.noiseUnavailable");
     }
     if (props.kind === "commerce") {
       const commerce = props.context.commerce;
-      if (!commerce || commerce.status === "unavailable") {
+      if (props.page.localCommerceFocus) {
+        if (commerce?.nearby?.status !== "ready") unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.commerceUnavailable");
+        else if (commerce.nearby.points.length === 0) unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.commerceNearbyEmpty");
+      } else if (!commerce || commerce.status === "unavailable") {
         unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.commerceUnavailable");
       } else if (commerce.snapshot?.recordedTotal === 0) {
         unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.commerceEmpty");
@@ -602,7 +850,8 @@ async function renderMap(): Promise<void> {
         unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.commercePartial", { count: commerce.snapshot.unmappedTotal });
       }
     }
-    if (props.page.transitGroup) {
+    if (props.page.localCommerceFocus || props.page.transitGroup || props.kind === "canopy" || props.kind === "health-access" || props.kind === "greenery"
+      || props.kind === "employment-hubs" || props.kind === "real-estate") {
       await nextTick();
       if (captionContent.value?.offsetHeight) measuredCaptionHeight.value = captionContent.value.offsetHeight + 17;
       await nextTick();
@@ -630,7 +879,9 @@ async function renderMap(): Promise<void> {
     await waitForPaint(instance);
     if (localAbort.signal.aborted) return;
     imageUrl.value = instance.getCanvas().toDataURL("image/png");
-    positionMapLabels(instance, greenSpaces);
+    positionRadiusArc(instance);
+    if (props.kind === "health-access" || props.kind === "employment-hubs" || props.kind === "greenery") positionAccessMarkers(instance);
+    positionMapLabels(instance, props.kind === "greenery" ? greenSpaces : []);
     if (props.kind === "commerce") positionCommerceMarkers(instance);
   } catch {
     if (!localAbort.signal.aborted) unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.mapUnavailable");
@@ -641,14 +892,39 @@ async function renderMap(): Promise<void> {
   }
 }
 
+function positionRadiusArc(instance: MapLibreMap): void {
+  const origin = originPoint.value;
+  if (!origin || !drawnRadiusMeters.value) return;
+  const { clientWidth: width, clientHeight: height } = instance.getCanvas();
+  const center = instance.project([origin.lon, origin.lat]);
+  const path = createRadiusGeometry(origin, drawnRadiusMeters.value).coordinates[0]
+    ?.map(([lon, lat]) => instance.project([lon!, lat!]))
+    .filter(point => point.y < center.y)
+    .sort((a, b) => a.x - b.x)
+    .map((point, index) => [index ? "L" : "M", point.x.toFixed(1), (point.y - 4).toFixed(1)].join(" "))
+    .join(" ");
+  if (path) radiusArc.value = { viewBox: [0, 0, width, height].join(" "), path };
+}
+
 function positionMapLabels(instance: MapLibreMap, greenSpaces: readonly NamedGreenSpace[]): void {
   const { clientWidth: width, clientHeight: height } = instance.getCanvas();
   if (!width || !height) return;
   const origin = originPoint.value ? instance.project([originPoint.value.lon, originPoint.value.lat]) : { x: width / 2, y: height / 2 };
   const percent = (point: VerdictPdfMapPoint) => ({ x: 100 * point.x / width, y: 100 * point.y / height });
   markerPosition.value = percent(origin);
-  const occupied = [{ ...origin, halfWidth: 23, halfHeight: 23 }];
-  const placeLabel = (anchor: VerdictPdfMapPoint, preferred: VerdictPdfMapPoint, halfWidth: number, halfHeight: number): MapLabelPosition | undefined => {
+  const occupied = [{ ...origin, halfWidth: 23, halfHeight: 23 },
+    ...accessPositions.value.map(pin => ({ x: pin.x, y: pin.y, halfWidth: 12, halfHeight: 12 }))];
+  const stationObstacles: VerdictPdfLabelRect[] = (props.context.network?.stations ?? []).flatMap(station => {
+    const point = instance.project([station.lon, station.lat]);
+    if (point.x < 0 || point.y < 0 || point.x > width || point.y > height) return [];
+    const hasIncludedLine = station.lineIds.some(lineId => {
+      const line = props.context.network?.linesById.get(lineId);
+      return line && includedMode(line.mode);
+    });
+    return hasIncludedLine ? [{ x: point.x - 8, y: point.y - 8, width: 16, height: 16 }] : [];
+  });
+  const placedCallouts: VerdictPdfLabelRect[] = [];
+  const placeLabel = (anchor: VerdictPdfMapPoint, preferred: VerdictPdfMapPoint, halfWidth: number, halfHeight: number, maxDistance = Infinity): MapLabelPosition | undefined => {
     const clamp = (point: VerdictPdfMapPoint) => ({
       x: Math.max(halfWidth + 3, Math.min(width - halfWidth - 3, point.x)),
       y: Math.max(halfHeight + 3, Math.min(height - halfHeight - 3, point.y)),
@@ -664,7 +940,7 @@ function positionMapLabels(instance: MapLibreMap, greenSpaces: readonly NamedGre
       seen.add(key);
       return true;
     }).sort((a, b) => Math.hypot(a.x - preferred.x, a.y - preferred.y) - Math.hypot(b.x - preferred.x, b.y - preferred.y));
-    const label = options.find(point => occupied.every(other => Math.abs(point.x - other.x) >= halfWidth + other.halfWidth + 5
+    const label = options.find(point => Math.hypot(point.x - anchor.x, point.y - anchor.y) <= maxDistance && occupied.every(other => Math.abs(point.x - other.x) >= halfWidth + other.halfWidth + 5
       || Math.abs(point.y - other.y) >= halfHeight + other.halfHeight + 5));
     if (!label) return undefined;
     occupied.push({ ...label, halfWidth, halfHeight });
@@ -674,13 +950,22 @@ function positionMapLabels(instance: MapLibreMap, greenSpaces: readonly NamedGre
       leaderAngle: Math.atan2(label.y - anchor.y, label.x - anchor.x) * 180 / Math.PI,
     };
   };
-  targetPositions.value = mapCallouts.value.flatMap(access => {
+  const projectedCallouts = mapCallouts.value.map(access => {
     const station = instance.project([access.station.lon, access.station.lat]);
-    const projected = projectVerdictPdfStation(station, origin, width, height);
+    return { access, projected: projectVerdictPdfStation(station, origin, width, height) };
+  });
+  // Give stations outside the map first use of the narrow strip beside their edge anchors.
+  projectedCallouts.sort((left, right) => Number(right.projected.outside) - Number(left.projected.outside));
+  targetPositions.value = projectedCallouts.flatMap(({ access, projected }) => {
     const { anchor } = projected;
-    const preferred = { x: anchor.x, y: anchor.y + (anchor.y > height * 0.8 ? -38 : 38) };
-    const position = placeLabel(anchor, preferred, 81, 31);
-    return position ? [{ ...position, outside: projected.outside, angle: projected.angle, access }] : [];
+    const placement = placeVerdictPdfCallout(anchor, width, height, 160, 58,
+      [...stationObstacles, ...placedCallouts, { x: origin.x - 23, y: origin.y - 23, width: 46, height: 46 }]);
+    if (!placement) return [];
+    placedCallouts.push(placement.rect);
+    occupied.push({ x: placement.label.x, y: placement.label.y, halfWidth: 81, halfHeight: 30 });
+    return [{ label: percent(placement.label), anchor: percent(anchor), leaderLength: placement.leaderLength,
+      leaderAngle: Math.atan2(placement.label.y - anchor.y, placement.label.x - anchor.x) * 180 / Math.PI,
+      outside: projected.outside, angle: projected.angle, access }];
   });
   const badgesByStop = new Map<string, { station: GlobalMapStation; entries: VerdictPdfTransitLegendEntry[] }>();
   for (const entry of isLocalBus.value ? transitLegend.value : []) {
@@ -705,45 +990,87 @@ function positionMapLabels(instance: MapLibreMap, greenSpaces: readonly NamedGre
     const position = placeLabel(anchor, anchor, 77, 22);
     return position ? [{ ...position, name: space.name }] : [];
   });
+  if (props.kind === "health-access") {
+    const names = new Map(props.context.healthAccesses.map(access => [access.marker, access.name]));
+    parkPositions.value = accessPositions.value.flatMap(pin => {
+      const name = names.get(pin.marker);
+      if (!name) return [];
+      const position = placeLabel(pin, { x: pin.x, y: pin.y - 46 }, Math.min(76, 24 + name.length * 2), 24, 150);
+      return position ? [{ ...position, name }] : [];
+    });
+  }
 }
 
 function positionCommerceMarkers(instance: MapLibreMap): void {
   const { clientWidth: width, clientHeight: height } = instance.getCanvas();
   const points = commercePoints.value;
-  if (!commerceSnapshot.value || !width || !height) {
+  const available = props.page.localCommerceFocus ? nearbyCommerce.value?.status === "ready" : Boolean(commerceSnapshot.value);
+  if (!available || !width || !height) {
     commercePositions.value = [];
     return;
   }
-  type ScreenPlace = { x: number; y: number; point: typeof points[number] };
-  const cells = new Map<string, ScreenPlace[]>();
+  type ScreenPlace = { place: { id: string }; worldX: number; worldY: number; order: number; point: typeof points[number] };
   const cellSize = points.length >= props.options.maps.commerceClusterVeryDensePointThreshold
     ? props.options.maps.commerceClusterVeryDenseCellPx
     : points.length >= props.options.maps.commerceClusterDensePointThreshold
       ? props.options.maps.commerceClusterDenseCellPx : props.options.maps.commerceClusterCellPx;
-  for (const point of points) {
+  const entries: ScreenPlace[] = [];
+  for (const [order, point] of points.entries()) {
     const projected = instance.project([point.lon, point.lat]);
     if (projected.x < 0 || projected.y < 0 || projected.x > width || projected.y > height) continue;
-    const cellKey = `${Math.floor(projected.x / cellSize)}:${Math.floor(projected.y / cellSize)}`;
-    const cell = cells.get(cellKey) ?? [];
-    cell.push({ x: projected.x, y: projected.y, point });
-    cells.set(cellKey, cell);
+    entries.push({ place: { id: point.id }, worldX: projected.x, worldY: projected.y, order, point });
   }
-  commercePositions.value = [...cells].map(([key, cell]) => {
+  const groups = clusterNearbyPlaceMarkers(entries, 1, cellSize, 5);
+  commercePositions.value = groups.map(group => {
+    const members = group.kind === "cluster" ? group.items : [group.item];
     const icons = new Map<string, { id: CityCommercePoint["iconId"]; color: string; count: number }>();
-    for (const { point } of cell) {
+    for (const { point } of members) {
       const iconKey = `${point.iconId}:${point.color}`;
       const current = icons.get(iconKey);
       if (current) current.count += 1;
       else icons.set(iconKey, { id: point.iconId, color: point.color, count: 1 });
     }
     const allIcons = [...icons.values()].sort((a, b) => b.count - a.count || a.id.localeCompare(b.id));
+    const rawX = group.kind === "place" ? group.item.worldX + group.offsetX : group.centerWorldX;
+    const rawY = group.kind === "place" ? group.item.worldY + group.offsetY : group.centerWorldY;
+    const x = Math.max(12, Math.min(width - 12, rawX));
+    const y = Math.max(12, Math.min(height - 12, rawY));
     return {
-      key,
-      x: 100 * cell.reduce((sum, entry) => sum + entry.x, 0) / cell.length / width,
-      y: 100 * cell.reduce((sum, entry) => sum + entry.y, 0) / cell.length / height,
-      count: cell.length,
-      icons: allIcons.slice(0, 1),
+      key: group.key,
+      x: 100 * x / width,
+      y: 100 * y / height,
+      count: members.length,
+      icons: allIcons.slice(0, 1).map(({ id, color }) => ({ id, color })),
     };
+  });
+}
+
+function positionAccessMarkers(instance: MapLibreMap): void {
+  const { clientWidth: width, clientHeight: height } = instance.getCanvas();
+  if (!width || !height) { accessPositions.value = []; return; }
+  const entries = props.kind === "health-access"
+    ? props.context.healthAccesses.flatMap((access, index) => Number.isFinite(access.lon) && Number.isFinite(access.lat)
+      ? [{ key: `${access.id}:${access.mode}`, marker: access.marker, point: { lon: access.lon!, lat: access.lat! },
+        color: healthAccessRouteColors[index % healthAccessRouteColors.length]! }]
+      : [])
+    : props.kind === "greenery"
+      ? props.context.greenAccesses.flatMap((access, index) => access.point
+        ? [{ key: access.id, marker: access.marker, point: access.point, color: healthAccessRouteColors[index % healthAccessRouteColors.length]! }]
+        : [])
+      : props.context.employmentHubs.flatMap((hub, index) => hub.destination
+      ? [{ key: hub.id, marker: hub.marker, point: hub.destination, color: employmentRouteColors[index % employmentRouteColors.length]! }]
+      : []);
+  const repeated = new Map<string, number>();
+  accessPositions.value = entries.flatMap(entry => {
+    const point = instance.project([entry.point.lon, entry.point.lat]);
+    if (point.x < -12 || point.y < -12 || point.x > width + 12 || point.y > height + 12) return [];
+    const coordinate = `${entry.point.lon.toFixed(6)}:${entry.point.lat.toFixed(6)}`;
+    const index = repeated.get(coordinate) ?? 0;
+    repeated.set(coordinate, index + 1);
+    const angle = (index * 137.5 - 90) * Math.PI / 180;
+    const radius = index ? Math.min(20, 10 + index * 3) : 0;
+    return [{ ...entry, x: Math.max(10, Math.min(width - 10, point.x + Math.cos(angle) * radius)),
+      y: Math.max(10, Math.min(height - 10, point.y + Math.sin(angle) * radius)) }];
   });
 }
 
@@ -766,12 +1093,23 @@ defineExpose({ waitUntilReady });
 </script>
 
 <template>
-  <figure class="vr-map-figure" :class="{ 'vr-map-figure--legend': legendOnly, 'vr-map-figure--full-map': separateLegend }"
+  <figure class="vr-map-figure" :class="{ 'vr-map-figure--legend': legendOnly, 'vr-map-figure--full-map': separateLegend,
+    'vr-map-figure--local-commerce': !legendOnly && kind === 'commerce' && page.localCommerceFocus }"
     role="img" :aria-label="ariaLabel" :data-verdict-map="kind"
     :style="{ '--caption-height': `${captionHeight}px`, '--legend-columns': legendColumns }">
     <div v-if="!legendOnly" ref="host" class="vr-map-canvas" aria-hidden="true" />
     <img v-if="imageUrl && !legendOnly" class="vr-map-image" :src="imageUrl" alt="" />
     <div v-if="imageUrl && !legendOnly" class="vr-map-marker-area" aria-hidden="true">
+      <svg v-if="radiusArc" class="vr-map-radius-arc" :viewBox="radiusArc.viewBox" width="100%" height="100%">
+        <defs><path :id="radiusPathId" :d="radiusArc.path" /></defs>
+        <text fill="#35269b" stroke="#fff" stroke-width="3" paint-order="stroke" font-size="12" font-weight="800">
+          <textPath :href="'#' + radiusPathId" startOffset="50%" text-anchor="middle">{{ t("nearbyStations.neighborhoodScore.pdfReport.radiusDistance", { distance: n(drawnRadiusMeters) }) }}</textPath>
+        </text>
+      </svg>
+      <div v-if="kind === 'canopy' && canopyGauge?.percentage !== undefined" class="vr-map-canopy-gauge">
+        <strong>{{ t(canopyGauge.reference.scope === "commune" ? "nearbyStations.neighborhoodScore.pdfReport.canopyGaugeCity" : "nearbyStations.neighborhoodScore.pdfReport.canopyGaugeLocal", { percentage: n(canopyGauge.percentage) }) }}</strong>
+        <span><i :style="{ width: canopyGauge.percentage + '%' }" /></span>
+      </div>
       <template v-if="kind === 'commerce'">
         <span v-for="marker in commercePositions" :key="marker.key" class="vr-map-commerce-marker"
           :class="{ 'vr-map-commerce-marker--group': marker.count > 1 }"
@@ -811,6 +1149,8 @@ defineExpose({ waitUntilReady });
           width: `${park.leaderLength}px`, transform: `rotate(${park.leaderAngle}deg)` }" />
         <span class="vr-map-park-name" :style="{ left: `${park.label.x}%`, top: `${park.label.y}%` }">{{ park.name }}</span>
       </template>
+      <span v-for="pin in accessPositions" :key="pin.key" class="vr-map-access-pin"
+        :style="{ left: `${pin.x}px`, top: `${pin.y}px`, background: pin.color }">{{ pin.marker }}</span>
       <span v-if="context.origin" class="vr-map-origin" :style="{ left: `${markerPosition.x}%`, top: `${markerPosition.y}%` }"><component :is="originIcon" :size="22" /></span>
     </div>
     <div v-else-if="!legendOnly && !ready" class="vr-map-loading">{{ t("nearbyStations.neighborhoodScore.pdfReport.mapPreparing") }}</div>
@@ -821,7 +1161,31 @@ defineExpose({ waitUntilReady });
       <div v-if="kind === 'commerce'" class="vr-map-commerce-legend">
         <strong>{{ commerceSummary }}</strong>
         <p v-if="separateLegend && !legendOnly" class="vr-map-legend-hint">{{ t("nearbyStations.neighborhoodScore.pdfReport.commerceLegendOnNextPage") }}</p>
-        <div v-if="commerceSnapshot && options.sections.commerceLegend && !separateLegend" class="vr-map-commerce-legend__items">
+        <template v-if="page.localCommerceFocus">
+          <small v-if="nearbyCommerce?.status === 'ready'">
+            {{ t("nearbyStations.neighborhoodScore.pdfReport.commerceNearbyEstimatedCount", {
+              count: n(nearbyCommerce.routedCount), estimated: n(nearbyCommerce.estimatedCount),
+            }) }}
+          </small>
+          <small>{{ t("nearbyStations.neighborhoodScore.pdfReport.commerceNearbyMethod") }}</small>
+          <small>{{ t("nearbyStations.neighborhoodScore.pdfReport.commerceNearbyCoverage") }}</small>
+        </template>
+        <div v-if="legendOnly && page.localCommerceFocus" class="vr-map-commerce-bands" :aria-label="t('nearbyStations.neighborhoodScore.pdfReport.commerceLegend')">
+          <section v-for="band in commerceBandSections" :key="band.minutes" class="vr-map-commerce-band">
+            <h3>{{ commerceBandLabel(band.minutes) }} <span>· {{ n(band.total) }}</span></h3>
+            <p v-if="!band.points.length" class="vr-map-commerce-empty">
+              {{ t("nearbyStations.neighborhoodScore.pdfReport.commerceBandEmpty") }}
+            </p>
+            <div v-else class="vr-map-commerce-legend__items">
+              <span v-for="point in band.points" :key="point.id" class="vr-map-commerce-legend__item">
+                <component :is="PLACE_ICON_COMPONENTS[point.iconId]" :size="17" :color="point.color" :stroke-width="2.2" />
+                <span><strong>{{ point.name || t("nearbyStations.neighborhoodScore.pdfReport.commerceUnnamed") }}</strong><small>{{ t(point.typeKey) }}</small></span>
+                <b>{{ point.estimated ? "≈ " : "" }}{{ t("nearbyStations.travel.minutes", { minutes: Math.ceil(point.walkingSeconds / 60) }) }}</b>
+              </span>
+            </div>
+          </section>
+        </div>
+        <div v-else-if="commerceSnapshot && options.sections.commerceLegend && !separateLegend" class="vr-map-commerce-legend__items">
           <span v-for="category in commerceLegend" :key="category.id" class="vr-map-commerce-legend__item">
             <component :is="PLACE_ICON_COMPONENTS[category.iconId]" :size="14" :color="category.color" :stroke-width="2.2" />
             <span>{{ t(category.labelKey) }}</span><b>{{ n(category.count) }}</b>
@@ -830,7 +1194,61 @@ defineExpose({ waitUntilReady });
         <small v-if="commerceSnapshot?.unmappedTotal && !props.page.localCommerceFocus">{{ t("nearbyStations.neighborhoodScore.pdfReport.commercePartial", { count: commerceSnapshot.unmappedTotal }) }}</small>
         <small v-if="commerceSnapshot">{{ commerceSnapshot.dataset.attribution }} · {{ commerceSnapshot.dataset.license }}</small>
       </div>
-      <span v-if="kind === 'greenery'" class="vr-map-legend"><i class="vr-map-legend__green" />{{ t("nearbyStations.neighborhoodScore.pdfReport.greeneryLegend") }}</span>
+      <div v-if="kind === 'canopy'" class="vr-map-canopy-caption">
+        <strong>{{ t("nearbyStations.neighborhoodScore.pdfReport.canopyLegend") }}</strong>
+        <small v-if="canopyDataReady === true">{{ t("nearbyStations.neighborhoodScore.pdfReport.canopyGeometryReady") }}</small>
+        <small v-else-if="canopyDataReady === false">{{ t("nearbyStations.neighborhoodScore.pdfReport.canopyUnavailable") }}</small>
+        <small v-if="!context.canopyReferences.length">{{ t("nearbyStations.neighborhoodScore.pdfReport.canopyUnavailable") }}</small>
+        <small v-for="(reference, index) in context.canopyReferences" :key="`${reference.reference.scope}:${index}`">
+          <a v-if="reference.sourceUrl" :href="reference.sourceUrl" target="_blank" rel="noreferrer">{{ reference.sourceName }}</a>
+          <template v-else>{{ reference.sourceName }}</template>
+          · {{ reference.period ?? t("nearbyStations.neighborhoodScore.pdfReport.canopyPeriodUnavailable") }}
+          <template v-if="reference.name"> · {{ reference.name }}</template>
+          <template v-if="reference.percentage !== undefined"> · {{ n(reference.percentage) }} %</template>
+        </small>
+      </div>
+      <div v-if="kind === 'greenery' || kind === 'health-access'" class="vr-map-access-caption">
+        <strong v-if="kind === 'greenery'" class="vr-map-legend"><i class="vr-map-legend__green" />{{ t("nearbyStations.neighborhoodScore.pdfReport.greeneryLegend") }} · {{ n(context.greenAccesses.length) }}</strong>
+        <strong v-else>{{ t("nearbyStations.neighborhoodScore.pdfReport.healthAccessMap") }} · {{ n(context.healthAccesses.length) }}</strong>
+        <div v-for="access in localTransitAccessLegend" :key="access.marker" class="vr-map-hub-key">
+          <i :style="{ background: healthAccessRouteColors[(access.marker - 1) % healthAccessRouteColors.length] }">{{ access.marker }}</i>
+          <div>{{ access.name }}
+            <MiniTravelDisplay v-if="access.journey" :journey="access.journey" compact-pdf hide-transit-duration />
+          </div>
+        </div>
+        <small>{{ t("nearbyStations.neighborhoodScore.pdfReport.mapNumbersMatchDetails") }}</small>
+        <template v-if="kind === 'health-access'">
+          <small v-if="context.healthAccesses.some(access => !Number.isFinite(access.lon) || !Number.isFinite(access.lat))">{{ t("nearbyStations.neighborhoodScore.pdfReport.healthAccessCoordinatesUnavailable") }}</small>
+          <small v-if="context.healthAccesses.some(access => access.journey || access.walkingRoute) && !healthRouteFeatures.features.length">{{ t("nearbyStations.neighborhoodScore.pdfReport.healthAccessTraceUnavailable") }}</small>
+        </template>
+      </div>
+      <div v-else-if="kind === 'employment-hubs'" class="vr-map-access-caption">
+        <strong>{{ t("nearbyStations.neighborhoodScore.pdfReport.employmentHubMap") }} · {{ n(context.employmentHubs.length) }}</strong>
+        <div v-for="(hub, index) in context.employmentHubs" :key="hub.id" class="vr-map-hub-key">
+          <i :style="{ background: employmentRouteColors[index % employmentRouteColors.length] }">{{ hub.marker }}</i>
+          <div>{{ hub.name }}
+            <MiniTravelDisplay v-if="hub.journey" :journey="hub.journey" compact-pdf hide-transit-duration />
+            <small v-if="hub.status === 'unavailable'"> · {{ hub.reason || t("nearbyStations.neighborhoodScore.pdfReport.employmentHubUnavailable") }}</small>
+            <small v-else-if="!employmentRouteFeatures.features.some(feature => feature.properties?.id === hub.id)"> · {{ t("nearbyStations.neighborhoodScore.pdfReport.employmentHubRouteUnavailable") }}</small>
+            <small v-if="employmentGeometryNotes.get(hub.id)?.missing"> · {{ t("nearbyStations.neighborhoodScore.pdfReport.employmentHubMissingSegments", { count: n(employmentGeometryNotes.get(hub.id)!.missing) }) }}</small>
+          </div>
+        </div>
+        <small>{{ t("nearbyStations.neighborhoodScore.pdfReport.employmentHubGeometryLegend") }}</small>
+      </div>
+      <div v-else-if="kind === 'real-estate'" class="vr-map-access-caption vr-map-estate-caption">
+        <strong>{{ t("nearbyStations.neighborhoodScore.pdfReport.realEstateGlobalMedian") }}</strong>
+        <small>{{ context.realEstate?.cityName ?? context.city }} · {{ context.realEstate?.referencePeriod ?? t("nearbyStations.neighborhoodScore.pdfReport.realEstateNoMap") }}</small>
+        <div v-if="realEstatePriceBands.length" class="vr-map-estate-bands">
+          <span v-for="(band, index) in realEstatePriceBands" :key="index"><i :style="{ background: band.color }" />{{ t("nearbyStations.neighborhoodScore.pdfReport.realEstatePriceBand", { min: n(Math.round(band.min)), max: n(Math.round(band.max)) }) }}</span>
+        </div>
+        <div class="vr-map-estate-scopes">
+          <span>{{ t("nearbyStations.neighborhoodScore.pdfReport.realEstateScopeLocal", { radius: n(context.realEstate?.localRadiusMeters ?? 500) }) }}</span>
+          <span>{{ t("nearbyStations.neighborhoodScore.pdfReport.realEstateScopeIris") }}</span>
+          <span>{{ t("nearbyStations.neighborhoodScore.pdfReport.realEstateScopeCity") }}</span>
+        </div>
+        <small>{{ t("nearbyStations.neighborhoodScore.pdfReport.realEstateNoPublishedCell") }}</small>
+        <small>{{ context.realEstate?.source?.attribution ?? t("nearbyStations.neighborhoodScore.pdfReport.realEstateSource") }} · {{ context.realEstate?.source?.license }}</small>
+      </div>
       <span v-else-if="kind === 'noise'" class="vr-map-legend">
         <i class="vr-map-legend__low" />{{ t("nearbyStations.noiseZonesLevel1") }}
         <i class="vr-map-legend__medium" />{{ t("nearbyStations.noiseZonesLevel2") }}
@@ -883,6 +1301,9 @@ defineExpose({ waitUntilReady });
 <style scoped>
 .vr-map-figure { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; min-height: 280px; margin: 0; overflow: hidden; border: 1px solid #d6dbe3; border-radius: 10px; background: #edf0f3; }
 .vr-map-figure--full-map .vr-map-caption { justify-content: space-between; height: var(--caption-height); }
+.vr-map-figure.vr-map-figure--local-commerce { flex: 0 1 auto; }
+.vr-map-figure--local-commerce .vr-map-canvas { position: relative; inset: auto; height: auto; aspect-ratio: 1; }
+.vr-map-figure--local-commerce .vr-map-caption { position: relative; }
 .vr-map-figure--legend { background: #fff; }
 .vr-map-figure--legend .vr-map-caption { position: static; flex: 1 1 auto; height: auto; min-height: 0; align-content: flex-start; align-items: flex-start; overflow: hidden; padding: 14px 18px; }
 .vr-map-figure--legend .vr-map-caption-content { display: grid; flex: 1 1 auto; grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: 10px; min-height: 0; }
@@ -894,12 +1315,24 @@ defineExpose({ waitUntilReady });
 .vr-map-caption-content { display: flex; flex-wrap: wrap; align-items: center; width: 100%; gap: 4px 8px; }
 .vr-map-attribution { white-space: nowrap; color: #586378; }
 .vr-map-commerce-legend { display: grid; width: 100%; gap: 4px; color: #30364a; }
+.vr-map-canopy-caption { display: grid; width: 100%; gap: 3px; color: #30364a; }
+.vr-map-canopy-caption strong { color: #24583a; font-size: 10px; }
+.vr-map-canopy-caption small { color: #586378; }
 .vr-map-commerce-legend > strong { font-size: 10px; }
 .vr-map-commerce-legend__items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 8px; }
 .vr-map-commerce-legend__item { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 4px; min-width: 0; }
 .vr-map-commerce-legend__item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vr-map-commerce-legend__item b { font-variant-numeric: tabular-nums; }
 .vr-map-commerce-legend small { color: #6a5262; }
+.vr-map-commerce-bands { display: grid; align-content: start; gap: 8px; min-height: 0; }
+.vr-map-commerce-band .vr-map-commerce-legend__item > span { white-space: normal; overflow-wrap: anywhere; }
+.vr-map-commerce-band .vr-map-commerce-legend__item small { display: block; color: #46566b; }
+.vr-map-commerce-band .vr-map-commerce-legend__item b { white-space: nowrap; }
+.vr-map-commerce-band { min-width: 0; padding: 7px 9px; border: 1px solid #e0e5ec; border-radius: 7px; background: #fafbfc; }
+.vr-map-commerce-band h3 { margin: 0 0 5px; color: #15213a; font-size: 12px; line-height: 1.2; }
+.vr-map-commerce-band h3 span { color: #4b5567; font-weight: 650; font-variant-numeric: tabular-nums; }
+.vr-map-commerce-band .vr-map-commerce-legend__items { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 10px; }
+.vr-map-commerce-empty { margin: 3px 0; color: #5d6677; font-size: 10px; }
 .vr-map-legend-hint { color: #372991; font-size: 11px; font-weight: 700; }
 .vr-map-legend-hint__summary { color: #30364a; }
 .vr-map-figure:not(.vr-map-figure--legend) .vr-map-legend-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -953,6 +1386,11 @@ defineExpose({ waitUntilReady });
 .vr-map-bus-marker :deep(.line-icon-badge__label) { font-size: 10px; padding: 0 2px; }
 .vr-map-leader--bus { background-color: #3f526a; }
 .vr-map-marker-area { position: absolute; inset: 0 0 var(--caption-height); pointer-events: none; }
+.vr-map-radius-arc { position: absolute; inset: 0; z-index: 4; }
+.vr-map-canopy-gauge { position: absolute; right: 12px; bottom: 12px; z-index: 4; padding: 8px 11px; background: #fff; color: #14532d; border: 1px solid #82a994; border-radius: 6px; font-size: 11px; }
+.vr-map-canopy-gauge span, .vr-map-canopy-gauge i { display: block; height: 6px; border-radius: 4px; }
+.vr-map-canopy-gauge span { margin-top: 5px; background: #e8f4ec; overflow: hidden; }
+.vr-map-canopy-gauge i { background: linear-gradient(90deg, #8ac7a1, #13733c); }
 .vr-map-origin { position: absolute; z-index: 3; transform: translate(-50%, -50%); display: grid; place-items: center; width: 34px; height: 34px; color: #fff; background: #bd3c2f; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 2px 5px #0004; }
 .vr-map-commerce-marker { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; min-width: 23px; min-height: 23px; padding: 2px; border: 1px solid #fff; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px #15223555; }
 .vr-map-commerce-marker--group { gap: 2px; min-width: 30px; min-height: 24px; padding: 2px 4px; border-color: #334155; border-radius: 10px; }
@@ -978,5 +1416,22 @@ defineExpose({ waitUntilReady });
 .vr-map-leader { position: absolute; height: 1px; background-color: #5146ff; transform-origin: 0 50%; }
 .vr-map-leader--park { background-color: #17603e; }
 .vr-map-park-name { position: absolute; z-index: 1; transform: translate(-50%, -50%); box-sizing: border-box; max-width: 150px; padding: 4px 6px; border: 1px solid #87ae99; border-radius: 4px; color: #104a31; background: #f4fff8; font-size: 11px; line-height: 1.2; font-weight: 800; text-align: center; }
+.vr-map-access-pin { position: absolute; z-index: 3; transform: translate(-50%, -50%); display: grid; place-items: center; width: 23px; height: 23px; border: 2px solid #fff; border-radius: 50%; color: #fff; box-shadow: 0 1px 5px #14203399; font-size: 10px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.vr-map-access-caption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; width: 100%; color: #374151; }
+.vr-map-access-caption > strong, .vr-map-access-caption > small { grid-column: 1 / -1; }
+.vr-map-access-caption > strong { color: #25264a; font-size: 10px; }
+.vr-map-access-caption > small { color: #586378; }
+.vr-map-hub-key { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 9px; }
+.vr-map-hub-key > i { display: grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; color: #fff; font-size: 8px; font-style: normal; font-weight: 800; }
+.vr-map-hub-key > div { overflow-wrap: anywhere; }
+.vr-map-hub-key small { display: block; color: #596277; }
+.vr-map-estate-caption { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vr-map-estate-bands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 6px; }
+.vr-map-estate-bands span { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 8px; }
+.vr-map-estate-bands i { flex: none; width: 9px; height: 9px; border: 1px solid #5558; border-radius: 2px; }
+.vr-map-estate-scopes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; grid-column: 1 / -1; font-size: 8px; }
+.vr-map-estate-scopes span { border-top: 2px solid #4631b0; padding-top: 2px; }
+.vr-map-estate-scopes span:nth-child(2) { border-color: #135d87; }
+.vr-map-estate-scopes span:nth-child(3) { border-color: #26364a; }
 
 </style>

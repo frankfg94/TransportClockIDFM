@@ -71,6 +71,7 @@ describe("useLineFrequencyTimetable", () => {
 
     expect(branch.average.peakMinutes).toBe(4);
     expect(branch.sections.map((section) => section.id)).toEqual(["branch-a"]);
+    expect(branch.selectedStationId).toBe("topology:station-a");
     expect(lastService).toEqual({ seconds: 23 * 3_600 + 30 * 60, stopName: "Station A" });
   });
 

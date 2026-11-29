@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { messages } from "../src/i18n";
 import { buildComparisonGeography, buildComparisonGreen, ComparisonLocationError, polygonAreaM2 } from "../server/services/neighborhoodVerdict/comparison";
 import type { CompiledNeighborhoodVerdictData, CompiledIrisNeighborhood, VerdictPolygonGeometry } from "../server/services/neighborhoodVerdict/contracts";
 import { aggregateComparisonPlaces, aggregateComparisonPlacesAsync, aggregateComparisonTransport, perSquareKilometer, placesCityCode } from "../src/features/nearby-stations/neighborhood-comparison/aggregate";
@@ -8,6 +9,7 @@ import type { TransportMapNetwork } from "../src/features/transport-map/contract
 import type { NeighborhoodScoreResult } from "../src/features/nearby-stations/neighborhood/contracts";
 import { buildVerdictPdfReport, compareVerdictMetric, DEFAULT_VERDICT_PDF_OPTIONS, withVerdictPdfCommerceMaps, withVerdictPdfComparison } from "../src/features/nearby-stations/verdictPdfReport";
 import type { CityCommerceSnapshot } from "../src/features/nearby-stations/cityCommerceSnapshot";
+import type { NearbyCommerceModel } from "../src/features/nearby-stations/nearbyCommerceModel";
 
 function box(x: number, y: number, width = 1, height = 1): VerdictPolygonGeometry {
   return { type: "Polygon", coordinates: [[[x, y], [x + width, y], [x + width, y + height], [x, y + height], [x, y]]] };
@@ -104,6 +106,7 @@ describe("Verdict PDF comparison", () => {
     },
   });
   const data = fixture();
+  const commerceTypeKeys = Object.keys(messages.fr.nearbyStations.placeTypes);
 
   it("keeps export sections enabled by default and separates dense bus legends after the map", () => {
     expect(Object.values(DEFAULT_VERDICT_PDF_OPTIONS.sections).every(Boolean)).toBe(true);
@@ -131,18 +134,26 @@ describe("Verdict PDF comparison", () => {
     expect(minimal.options.sections.commerceCitywideMap).toBe(true);
   });
 
-  it("keeps a nearby commerce map and adds a separate full-commune map and legends in dense cities", () => {
+  it("keeps the address-centred view separate and paginates its own legend and the city inventory", () => {
     const commerces = Array.from({ length: 120 }, (_, index) => ({
       id: `shop-${index}`, lon: index < 80 ? 2.3 + (index % 10) * .0002 : 2.36 + (index % 10) * .0002,
       lat: 48.8 + (index % 8) * .0001, name: `Commerce ${index}`, category: "shop", groupId: "groceries",
-      iconId: `icon-${index}`, color: "#225533", typeKey: `type-${index}`, place: {},
+      iconId: `icon-${index}`, color: "#225533", typeKey: `nearbyStations.placeTypes.${commerceTypeKeys[index]}`, place: {},
     }));
     const snapshot = {
       commune: { code: "75056", name: "Paris", bbox: [2, 48, 3, 49] },
       dataset: {}, places: [], commerces, recordedTotal: commerces.length, mappedTotal: commerces.length, unmappedTotal: 0,
-      categories: Array.from({ length: 120 }, (_, index) => ({ id: `type-${index}`, labelKey: `type-${index}`, iconId: `icon-${index}`, color: "#225533", count: 1 })),
+      categories: Array.from({ length: 120 }, (_, index) => ({ id: `type-${index}`,
+        labelKey: `nearbyStations.placeTypes.${commerceTypeKeys[index]}`, iconId: `icon-${index}`, color: "#225533", count: 1 })),
     } as unknown as CityCommerceSnapshot;
-    const dense = withVerdictPdfCommerceMaps(report, { status: "ready", snapshot }, { lat: 48.8, lon: 2.3 });
+    const nearby = {
+      status: "ready", radiusMeters: 1_200, points: commerces.slice(0, 80), routedCount: 0, estimatedCount: 80, unknownCount: 0,
+      sourceCoverage: "nearby-communes",
+      bands: [5, 10, 15].map((minutes, bandIndex) => ({ minutes, total: bandIndex < 2 ? 40 : 0,
+        categories: bandIndex < 2 ? Array.from({ length: 40 }, (_, index) => ({ id: `near-${minutes}-${index}`,
+          labelKey: `nearbyStations.placeTypes.${commerceTypeKeys[index]}`, iconId: "shop", color: "#225533", count: 1 })) : [] })),
+    } as unknown as NearbyCommerceModel;
+    const dense = withVerdictPdfCommerceMaps(report, { status: "ready", snapshot, nearby });
     const mapPages = dense.pages.filter(page => page.kind === "map" && page.mapType === "commerce");
     const legendPages = dense.pages.filter(page => page.kind === "legend" && page.legendFor === "commerce");
     expect(mapPages.map(page => page.id)).toEqual(["commune-commerce-map", "commune-commerce-map-overview"]);
@@ -151,24 +162,44 @@ describe("Verdict PDF comparison", () => {
     expect(legendPages.map(page => [page.id, page.kind === "legend" ? page.localCommerceFocus : undefined,
       page.kind === "legend" ? page.commerceLegendOffset : undefined, page.kind === "legend" ? page.commerceLegendPageCount : undefined]))
       .toEqual([
-        ["nearby-commerce-legend-1", true, 0, 2], ["nearby-commerce-legend-2", true, 40, 2],
-        ["commune-commerce-legend-overview-1", false, 0, 3], ["commune-commerce-legend-overview-2", false, 40, 3],
-        ["commune-commerce-legend-overview-3", false, 80, 3],
+        ["nearby-commerce-legend-1", true, 0, 3], ["nearby-commerce-legend-2", true, 27, 3],
+        ["nearby-commerce-legend-3", true, 54, 3],
+        ["commune-commerce-legend-overview-1", false, 0, 4], ["commune-commerce-legend-overview-2", false, 30, 4],
+        ["commune-commerce-legend-overview-3", false, 60, 4], ["commune-commerce-legend-overview-4", false, 90, 4],
       ]);
+  });
+
+  it("paginates every named local commerce even when some shops share the same type", () => {
+    const categories = commerceTypeKeys.slice(0, 35).map((label, index) => ({ id: `category-${index}`,
+      labelKey: `nearbyStations.placeTypes.${label}`,
+      iconId: "shop", color: "#225533", count: 1 }));
+    categories.push(
+      { id: "locksmith-key", labelKey: "nearbyStations.placeTypes.locksmith", iconId: "key", color: "#225533", count: 2 },
+      { id: "locksmith-store", labelKey: "nearbyStations.placeTypes.locksmith", iconId: "shop", color: "#225533", count: 3 },
+    );
+    const nearby = { status: "ready", radiusMeters: 1_200, points: categories.map((category, index) => ({ ...category, id: String(index) })), routedCount: 0, estimatedCount: 37, unknownCount: 0,
+      sourceCoverage: "nearby-communes", bands: [5, 10, 15].map(minutes => ({ minutes,
+        total: minutes === 5 ? 37 : 0, categories: minutes === 5 ? categories : [] })) } as unknown as NearbyCommerceModel;
+    const snapshot = ({ categories: [], commerces: [], recordedTotal: 0, mappedTotal: 0, unmappedTotal: 0, places: [] }) as unknown as CityCommerceSnapshot;
+    const result = withVerdictPdfCommerceMaps(report, { status: "ready", snapshot, nearby });
+    const legendPages = result.pages.filter(page => page.kind === "legend" && page.localCommerceFocus);
+    expect(legendPages).toHaveLength(2);
+    expect(legendPages[1]).toMatchObject({ id: "nearby-commerce-legend-2", commerceLegendOffset: 19, commerceLegendPageCount: 2 });
   });
 
   it("splits long contents after map pages are added and assigns the final page numbers", () => {
     const commerces = Array.from({ length: 120 }, (_, index) => ({
       id: `shop-${index}`, lon: index < 80 ? 2.3 + (index % 10) * .0002 : 2.36 + (index % 10) * .0002,
       lat: 48.8 + (index % 8) * .0001, name: `Commerce ${index}`, category: "shop", groupId: "groceries",
-      iconId: `icon-${index}`, color: "#225533", typeKey: `type-${index}`, place: {},
+      iconId: `icon-${index}`, color: "#225533", typeKey: `nearbyStations.placeTypes.${commerceTypeKeys[index]}`, place: {},
     }));
     const snapshot = {
       commune: { code: "75056", name: "Paris", bbox: [2, 48, 3, 49] }, dataset: {}, places: [], commerces,
       recordedTotal: commerces.length, mappedTotal: commerces.length, unmappedTotal: 0,
-      categories: Array.from({ length: 120 }, (_, index) => ({ id: `type-${index}`, labelKey: `type-${index}`, iconId: `icon-${index}`, color: "#225533", count: 1 })),
+      categories: Array.from({ length: 120 }, (_, index) => ({ id: `type-${index}`,
+        labelKey: `nearbyStations.placeTypes.${commerceTypeKeys[index]}`, iconId: `icon-${index}`, color: "#225533", count: 1 })),
     } as unknown as CityCommerceSnapshot;
-    const dense = withVerdictPdfCommerceMaps(report, { status: "ready", snapshot }, { lat: 48.8, lon: 2.3 });
+    const dense = withVerdictPdfCommerceMaps(report, { status: "ready", snapshot });
     const contents = dense.pages.filter(page => page.kind === "contents");
     const contentPages = dense.pages.filter(page => page.kind !== "contents");
     const entries = contents.flatMap(page => page.kind === "contents" ? page.entries : []);
@@ -180,7 +211,7 @@ describe("Verdict PDF comparison", () => {
     expect(entries.at(-1)).toEqual({ title: contentPages.at(-1)!.title, page: dense.pages.length });
   });
 
-  it("keeps the single municipal view when the local area is not dense", () => {
+  it("keeps separate local and municipal views even when the inventory is empty", () => {
     const snapshot = {
       commune: { code: "92020", name: "Montrouge", bbox: [2, 48, 3, 49] },
       dataset: {}, commerces: [], categories: [], recordedTotal: 0, mappedTotal: 0, unmappedTotal: 0, places: [],
@@ -189,9 +220,10 @@ describe("Verdict PDF comparison", () => {
       locale: "fr", annexes: [], options: { maps: { commerceFocusPointThreshold: 1 } },
       result: { categories: [], positiveFacts: [], negativeFacts: [], neutralFacts: [], sources: [], warnings: [], totalCategoryCount: 0, availableCategoryCount: 0, coverageRatio: 0, generatedAt: 0 },
     });
-    const sparse = withVerdictPdfCommerceMaps(sparseReport, { status: "ready", snapshot }, { lat: 48.8, lon: 2.3 });
-    expect(sparse.pages.filter(page => page.kind === "map" && page.mapType === "commerce")).toHaveLength(1);
-    expect(sparse.pages.some(page => page.id === "commune-commerce-map-overview")).toBe(false);
+    const sparse = withVerdictPdfCommerceMaps(sparseReport, { status: "ready", snapshot });
+    expect(sparse.pages.filter(page => page.kind === "map" && page.mapType === "commerce").map(page => page.id))
+      .toEqual(["commune-commerce-map", "commune-commerce-map-overview"]);
+    expect(sparse.pages.some(page => page.id === "nearby-commerce-legend")).toBe(true);
   });
 
   it("orders school facts by institution type in the education section", () => {

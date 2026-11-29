@@ -214,6 +214,8 @@ export function optimizeTurbo(route: TravelRoute, courses: TurboCourse[][], star
       if (course.departure > cursor) append({ type: "waiting", durationSeconds: 0 }, (course.departure - cursor) / 1000);
       const original = route.sections[transitIndexes[i]!]!;
       append({ ...original, vehicleJourneyId: course.vehicleJourneyId ?? course.id, stopNames: course.stopNames ?? original.stopNames, serviceType: course.serviceType,
+        stopCount: course.stopNames && course.stopNames.length >= 2 ? course.stopNames.length - 1
+          : course.vehicleJourneyId === original.vehicleJourneyId && course.vehicleJourneyId ? original.stopCount : undefined,
         direction: course.direction ?? original.direction, mission: course.mission,
         fromStopPointId: course.fromStopPointId ?? original.fromStopPointId, toStopPointId: course.toStopPointId ?? original.toStopPointId,
         baseDepartureDateTime: new Date(course.baseDeparture).toISOString(), baseArrivalDateTime: new Date(course.baseArrival).toISOString(),

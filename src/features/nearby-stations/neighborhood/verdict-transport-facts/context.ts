@@ -9,6 +9,15 @@ import { summarizeNearbyServiceQuality } from "./lineRegularity";
 import { normalizeScoreText } from "../primitives";
 import { assessPassengerSatisfaction } from "./passengerSatisfaction";
 
+export function selectScoredTransportAccessSignals(accessSignals: ReturnType<typeof listTransportAccessSignals>) {
+  const eligible = selectBestTransportAccessSignals(accessSignals)
+    .filter(signal => signal.travelSeconds <= NEIGHBORHOOD_ROUTED_TRANSPORT_LIMIT_SECONDS && (signal.contributionWeight ?? 1) > 0);
+  const classifiedLines = new Set(eligible.filter(signal => signal.section && signal.section.kind !== "unclassified")
+    .map(signal => lineKey(signal.line)));
+  // An unidentified station cannot create a second branch of a classified line.
+  return eligible.filter(signal => signal.section?.kind !== "unclassified" || !classifiedLines.has(lineKey(signal.line)));
+}
+
 export function buildTransportFactsContext(input: NeighborhoodScoreInput) {
   const passengerSurvey = input.passengerSatisfaction;
   const surveyLines = new Map<string, GlobalMapLine>();
@@ -19,13 +28,7 @@ export function buildTransportFactsContext(input: NeighborhoodScoreInput) {
   const accessSignals = listTransportAccessSignals(input, passengerSurvey ? signal => {
     if (!signal.futureProject && isScorableAccess(signal)) surveyLines.set(signal.line.id, signal.line);
   } : undefined);
-  const eligibleSignals = selectBestTransportAccessSignals(accessSignals)
-    .filter(isScorableAccess);
-  const classifiedLines = new Set(eligibleSignals.filter(signal => signal.section && signal.section.kind !== "unclassified")
-    .map(signal => lineKey(signal.line)));
-  // An unidentified station may retain the historical line bonus, but cannot
-  // invent an additional branch alongside a classified access to that line.
-  const scoredAccessSignals = eligibleSignals.filter(signal => signal.section?.kind !== "unclassified" || !classifiedLines.has(lineKey(signal.line)));
+  const scoredAccessSignals = selectScoredTransportAccessSignals(accessSignals);
   const linesByKey = new Map<string, GlobalMapLine>();
   for (const entry of input.stations) {
     if (!entry.insideRadius) continue;

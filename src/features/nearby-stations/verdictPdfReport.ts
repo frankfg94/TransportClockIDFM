@@ -1,15 +1,23 @@
+import { generateVerdictPdfEnding } from "./pdfTextEndingGenerator";
+import { comparisonParkInventory } from "./neighborhood-comparison/neighborhoodComparisonRules";
+import { formatEducationPlaceLabel } from "./neighborhood/places";
 import { translate, type AppLocale, type TranslationKey } from "../../i18n";
 import type { TransportMapNetwork } from "../transport-map/contracts/network";
 import type { NeighborhoodFact, NeighborhoodScoreResult } from "./neighborhood/contracts";
+import type { NeighborhoodGreenSpaceJourney } from "./neighborhood/contracts";
 import { transportSectionValues } from "./neighborhood/factPresentation";
 import { aggregateComparisonScopeTransport, aggregateComparisonTransport, perSquareKilometer } from "./neighborhood-comparison/aggregate";
 import type { ComparisonNeighborhood, VerdictScopeData } from "./neighborhood-comparison/types";
 import type { NeighborhoodScorePdfSection } from "./neighborhoodScorePdf";
 import type { GreenPoint } from "../../../shared/natureInCity";
-import { collectVerdictGreenReferences, createVerdictPdfMapContext, type VerdictPdfMapContext, type VerdictPdfMapKind } from "./verdictPdfMaps";
+import { collectVerdictCanopyReferences, createVerdictPdfMapContext, mergeCommerceLegendCategories,
+  type VerdictPdfMapContext, type VerdictPdfMapKind } from "./verdictPdfMaps";
 import { getCoordinatesDistanceMeters } from "../../services/distance";
 import { GLOBAL_MAP_SEARCH_SAME_NAME_MERGE_MAX_DISTANCE_M } from "../transport-map/search/globalMapSearch";
-import { cityCommercePointsWithinRadius, type CityCommerceSnapshot } from "./cityCommerceSnapshot";
+import type { CityCommerceSnapshot } from "./cityCommerceSnapshot";
+import type { NearbyRealEstatePdfReport } from "./realEstatePdfModel";
+import { collectHealthCareAccesses } from "./healthCareModel";
+import { collectVerdictPdfEmploymentHubs, collectVerdictPdfGreenAccesses } from "./verdictPdfAccessModels";
 
 type PdfLabels = Extract<TranslationKey, `nearbyStations.neighborhoodScore.pdfReport.${string}`>;
 export type PdfLabel = PdfLabels extends `nearbyStations.neighborhoodScore.pdfReport.${infer Key}` ? Key : never;
@@ -37,12 +45,15 @@ type VerdictPdfContent =
   | { kind: "overview"; score: string; band?: string; coverage: string; groups: VerdictPdfGroup[] }
   | { kind: "city"; city?: string; metrics: VerdictPdfMetric[] }
   | { kind: "category"; score: string; groups: VerdictPdfGroup[]; warning?: string; empty?: string }
+  | { kind: "education-list"; groups: VerdictPdfGroup[] }
   | { kind: "annex"; subtitle?: string; groups: VerdictPdfGroup[] }
   | { kind: "map"; mapType: VerdictPdfMapKind; transitGroup?: "bus" | "night" | "rail"; subtitle: string; separateLegend?: boolean; localCommerceFocus?: boolean }
-  | { kind: "legend"; mapType: VerdictPdfMapKind; transitGroup?: "bus"; legendFor: "commerce" | "bus"; subtitle: string; localCommerceFocus?: boolean; commerceLegendOffset?: number; commerceLegendPage?: number; commerceLegendPageCount?: number }
+  | { kind: "legend"; mapType: VerdictPdfMapKind; transitGroup?: "bus"; legendFor: "commerce" | "bus"; subtitle: string; localCommerceFocus?: boolean; commerceLegendOffset?: number; commerceLegendPageSize?: number; commerceLegendPage?: number; commerceLegendPageCount?: number }
+  | { kind: "access-list"; accessFor: "green" | "health" | "employment"; accessPage: number; accessPageCount: number; subtitle?: string }
+  | { kind: "real-estate-charts"; subtitle: string }
   | { kind: "comparison"; neighborhood?: string; city?: string; notice?: TranslationKey; metrics: VerdictPdfComparisonMetric[] }
   | { kind: "sources"; groups: VerdictPdfGroup[] }
-  | { kind: "closing"; groups: VerdictPdfGroup[] };
+  | { kind: "closing"; paragraphs: string[] };
 
 export type VerdictPdfPage = VerdictPdfContent & { id: string; title: string };
 
@@ -51,6 +62,7 @@ export interface VerdictPdfReport {
   title: string;
   location?: string;
   updated: string;
+  sourceLinks?: Record<string, string>;
   pages: VerdictPdfPage[];
   mapContext: VerdictPdfMapContext;
   options: VerdictPdfOptions;
@@ -62,7 +74,7 @@ export interface VerdictPdfOptions {
     overview: boolean;
     city: boolean;
     commerceMap: boolean;
-    /** Add the full commune map after a nearby map when density triggers local focus. */
+    /** Keep the full commune inventory separate from the address-centred local map. */
     commerceCitywideMap: boolean;
     cityTransitMap: boolean;
     localRailMap: boolean;
@@ -77,6 +89,10 @@ export interface VerdictPdfOptions {
     closing: boolean;
     commerceLegend: boolean;
     transitLegend: boolean;
+    greenAccessDetails: boolean;
+    employmentHubs: boolean;
+    healthAccess: boolean;
+    realEstate: boolean;
   };
   maps: {
     commerceFocusMode: "auto" | "commune";
@@ -112,11 +128,12 @@ export const DEFAULT_VERDICT_PDF_OPTIONS: VerdictPdfOptions = {
     localRailMap: true, localBusMap: true, localNightMap: true, greeneryMap: true, noiseMap: true,
     categories: true, annexes: true, comparison: true, sources: true, closing: true,
     commerceLegend: true, transitLegend: true,
+    greenAccessDetails: true, employmentHubs: true, healthAccess: true, realEstate: true,
   },
   maps: {
     commerceFocusMode: "auto", commerceFocusRadiusMeters: 1_200, commerceFocusPointThreshold: 80,
     commerceLegendSeparatePageAtTypeCount: 12, commerceMaxZoom: 15.5,
-    commerceLegendCategoriesPerPage: 48,
+    commerceLegendCategoriesPerPage: 36,
     commerceClusterCellPx: 48, commerceClusterDenseCellPx: 62, commerceClusterVeryDenseCellPx: 80,
     commerceClusterDensePointThreshold: 120, commerceClusterVeryDensePointThreshold: 500,
   },
@@ -143,40 +160,24 @@ export function resolveVerdictPdfOptions(overrides: VerdictPdfOptionsOverrides =
 export function withVerdictPdfCommerceMaps(
   report: VerdictPdfReport,
   commerce: VerdictPdfMapContext["commerce"],
-  origin?: GreenPoint,
 ): VerdictPdfReport {
   const snapshot = commerce?.snapshot as CityCommerceSnapshot | undefined;
   const options = report.options;
-  const nearby = snapshot && origin
-    ? cityCommercePointsWithinRadius(snapshot, origin, options.maps.commerceFocusRadiusMeters)
-    : [];
-  const localCommerceFocus = options.maps.commerceFocusMode === "auto"
-    && nearby.length >= options.maps.commerceFocusPointThreshold;
-  const localTypeCount = new Set(nearby.map(point => `${point.typeKey}:${point.iconId}`)).size;
-  const cityTypeCount = snapshot?.categories.length ?? 0;
-  const separateLocalLegend = options.sections.commerceLegend
-    && localTypeCount >= options.maps.commerceLegendSeparatePageAtTypeCount;
+  const localPlaceCount = commerce?.nearby?.points.length ?? 0;
+  const cityTypeCount = snapshot ? mergeCommerceLegendCategories(
+    snapshot.categories, key => translate(report.locale, key),
+  ).length : 0;
   const separateCityLegend = options.sections.commerceLegend
     && cityTypeCount >= options.maps.commerceLegendSeparatePageAtTypeCount;
   const pages = report.pages.map((page): VerdictPdfPage => {
     if (page.kind !== "map" || page.id !== "commune-commerce-map") return page;
-    return {
-      ...page,
-      title: localCommerceFocus ? pdfLabel(report.locale, "commerceNearbyMap") : page.title,
-      subtitle: localCommerceFocus ? pdfLabel(report.locale, "commerceNearbyMapDescription") : page.subtitle,
-      localCommerceFocus,
-      separateLegend: localCommerceFocus ? separateLocalLegend : separateCityLegend,
-    };
+    return { ...page, localCommerceFocus: true, separateLegend: options.sections.commerceLegend };
   });
-  const mapIndex = pages.findIndex(page => page.kind === "map" && page.id === "commune-commerce-map");
-  if (mapIndex < 0) return withVerdictPdfContents(commerce
-    ? { ...report, mapContext: { ...report.mapContext, commerce } }
-    : report);
 
-  const legendPages = (idPrefix: string, localFocus: boolean, typeCount: number): VerdictPdfPage[] => {
+  const legendPages = (idPrefix: string, localFocus: boolean, entryCount: number): VerdictPdfPage[] => {
     const pageSize = Math.max(1, options.maps.commerceLegendCategoriesPerPage);
-    const count = Math.max(1, Math.ceil(typeCount / pageSize));
-    const entriesPerPage = Math.max(1, Math.ceil(typeCount / count));
+    const count = Math.max(1, Math.ceil(entryCount / pageSize));
+    const entriesPerPage = Math.max(1, Math.ceil(entryCount / count));
     return Array.from({ length: count }, (_, index) => ({
       id: count === 1 ? idPrefix : `${idPrefix}-${index + 1}`,
       kind: "legend" as const,
@@ -184,24 +185,25 @@ export function withVerdictPdfCommerceMaps(
       legendFor: "commerce" as const,
       title: count === 1 ? pdfLabel(report.locale, "commerceLegend")
         : pdfLabel(report.locale, "commerceLegendPageTitle", { page: index + 1, total: count }),
-      subtitle: pdfLabel(report.locale, "commerceLegendDescription"),
+      subtitle: pdfLabel(report.locale, localFocus ? "commerceNamedLegend" : "commerceLegendDescription"),
       localCommerceFocus: localFocus,
       commerceLegendOffset: index * entriesPerPage,
+      commerceLegendPageSize: entriesPerPage,
       commerceLegendPage: index + 1,
       commerceLegendPageCount: count,
     }));
   };
-  const additions: VerdictPdfPage[] = [];
-  if (localCommerceFocus && separateLocalLegend) additions.push(...legendPages("nearby-commerce-legend", true, localTypeCount));
-  if (localCommerceFocus && options.sections.commerceCitywideMap) {
-    additions.push({
-      id: "commune-commerce-map-overview", kind: "map", mapType: "commerce",
-      title: pdfLabel(report.locale, "commerceMap"), subtitle: pdfLabel(report.locale, "commerceMapDescription"),
-      localCommerceFocus: false, separateLegend: separateCityLegend,
-    });
-    if (separateCityLegend) additions.push(...legendPages("commune-commerce-legend-overview", false, cityTypeCount));
-  } else if (!localCommerceFocus && separateCityLegend) additions.push(...legendPages("commune-commerce-legend", false, cityTypeCount));
-  pages.splice(mapIndex + 1, 0, ...additions);
+  const localLegends = options.sections.commerceMap && options.sections.commerceLegend
+    ? legendPages("nearby-commerce-legend", true, localPlaceCount) : [];
+  const localIndex = pages.findIndex(page => page.kind === "map" && page.id === "commune-commerce-map");
+  if (localIndex >= 0) pages.splice(localIndex + 1, 0, ...localLegends);
+  else pages.push(...localLegends);
+  const cityIndex = pages.findIndex(page => page.kind === "map" && page.id === "commune-commerce-map-overview");
+  if (cityIndex >= 0) {
+    const cityPage = pages[cityIndex]!;
+    if (cityPage.kind === "map") pages[cityIndex] = { ...cityPage, localCommerceFocus: false, separateLegend: separateCityLegend };
+    if (separateCityLegend) pages.splice(cityIndex + 1, 0, ...legendPages("commune-commerce-legend-overview", false, cityTypeCount));
+  }
   return withVerdictPdfContents({
     ...report,
     mapContext: commerce ? { ...report.mapContext, commerce } : report.mapContext,
@@ -268,22 +270,31 @@ export function buildVerdictPdfReport(input: {
   result: NeighborhoodScoreResult;
   location?: string;
   city?: string;
+  origin?: GreenPoint;
+  greenSpaceJourneys?: readonly NeighborhoodGreenSpaceJourney[];
+  healthWalkingRoutes?: Readonly<Record<string, import("./nearbyWalkingRoutes").NearbyWalkingRoute | undefined>>;
+  realEstate?: NearbyRealEstatePdfReport;
   gtfsWarning?: string;
+  gtfsReference?: string;
   partialError?: string;
   annexes: (NeighborhoodScorePdfSection | undefined)[];
   options?: VerdictPdfOptionsOverrides;
 }): VerdictPdfReport {
   const { locale, result } = input;
   const options = resolveVerdictPdfOptions(input.options);
+  const greenAccesses = collectVerdictPdfGreenAccesses(result, input.greenSpaceJourneys);
+  const healthAccesses = collectHealthCareAccesses(result.categories.find(category => category.id === "health")?.positiveFacts ?? [], input.healthWalkingRoutes);
+  const employmentHubs = collectVerdictPdfEmploymentHubs(result);
   const t = (key: TranslationKey, params?: Parameters<typeof translate>[2]) => translate(locale, key, params);
   const p = (key: PdfLabel) => pdfLabel(locale, key);
   const busRadius = pdfNumber(locale, options.transit.busNearbyRadiusMeters / 1_000);
   const score = (value?: number) => typeof value === "number" && Number.isFinite(value)
     ? `${pdfNumber(locale, value)} / 10`
     : t("nearbyStations.neighborhoodScore.pdfScoreUnavailable");
-  const factItems = (facts: readonly NeighborhoodFact[]) => facts.map(fact => cleanText(
+  const factLabel = (fact: NeighborhoodFact) => cleanText(
     fact.label ?? (fact.labelKey ? t(fact.labelKey, transportSectionValues(fact, fact.labelValues, t)) : ""),
-  )).filter(Boolean);
+  );
+  const factItems = (facts: readonly NeighborhoodFact[]) => facts.map(factLabel).filter(Boolean);
   const factGroups = (facts: Pick<NeighborhoodScoreResult, "positiveFacts" | "negativeFacts" | "neutralFacts">): VerdictPdfGroup[] => [
     { tone: "positive", title: t("nearbyStations.neighborhoodScore.positives"), items: factItems(facts.positiveFacts) },
     { tone: "negative", title: t("nearbyStations.neighborhoodScore.negatives"), items: factItems(facts.negativeFacts) },
@@ -310,7 +321,11 @@ export function buildVerdictPdfReport(input: {
         continue;
       }
       const current = buckets.get(type) ?? { tone, items: [] };
-      current.items.push(...factItems([fact]));
+      const establishments = fact.labelValues?.establishments;
+      const entries = fact.educationPlaces
+        ? fact.educationPlaces.map(place => cleanText(formatEducationPlaceLabel(place)))
+        : typeof establishments === "string" ? establishments.split(/\s+·\s+/u).map(cleanText).filter(Boolean) : factItems([fact]);
+      current.items.push(...entries);
       buckets.set(type, current);
     }
     const order = ["elementary", "maternelle", "nursery", "college", "high-school", "other"];
@@ -324,27 +339,59 @@ export function buildVerdictPdfReport(input: {
     ];
   };
   const groups = factGroups(result).slice(0, 2);
-  const categories = result.categories.map((category): VerdictPdfPage => ({
-    id: category.id,
-    kind: "category",
-    title: t(category.labelKey),
-    score: score(category.available ? category.displayScore : undefined),
-    groups: (category.id === "education" ? educationGroups(category) : factGroups(category)).filter(group => group.items.length),
-    warning: category.id === "transport" ? input.gtfsWarning : undefined,
-    empty: !category.available
-      ? t(category.unavailableReasonKey ?? "nearbyStations.neighborhoodScore.noData")
-      : undefined,
-  }));
+  const educationDetailsPages = (education: readonly VerdictPdfGroup[]): VerdictPdfPage[] => {
+    const entries = education.flatMap(group => group.items.map(item => ({ title: group.title, tone: group.tone, item })));
+    const pageSize = 18;
+    const pageCount = Math.ceil(entries.length / pageSize);
+    return Array.from({ length: pageCount }, (_, index) => {
+      const pageGroups = new Map<string, VerdictPdfGroup>();
+      for (const entry of entries.slice(index * pageSize, (index + 1) * pageSize)) {
+        const group = pageGroups.get(entry.title) ?? { title: entry.title, tone: entry.tone, items: [] };
+        group.items.push(entry.item);
+        pageGroups.set(entry.title, group);
+      }
+      return {
+        id: `education-details-${index + 1}`,
+        kind: "education-list" as const,
+        title: pdfLabel(locale, "educationDetailsPageTitle", { page: index + 1, total: pageCount }),
+        groups: [...pageGroups.values()],
+      };
+    });
+  };
+  const categories = result.categories.flatMap((category): VerdictPdfPage[] => {
+    const education = category.id === "education"
+      ? educationGroups(category).filter(group => group.items.length)
+      : undefined;
+    const page: VerdictPdfPage = {
+      id: category.id,
+      kind: "category",
+      title: t(category.labelKey),
+      score: score(category.available ? category.displayScore : undefined),
+      groups: education
+        ? education.map(group => ({
+          ...group,
+          items: [pdfLabel(locale, "educationEstablishmentCount", { count: group.items.length })],
+        }))
+        : factGroups(category).filter(group => group.items.length),
+      warning: category.id === "transport" ? input.gtfsWarning : undefined,
+      empty: !category.available
+        ? t(category.unavailableReasonKey ?? "nearbyStations.neighborhoodScore.noData")
+        : undefined,
+    };
+    return [page, ...(education ? educationDetailsPages(education) : [])];
+  });
   const annexes = input.annexes.flatMap((section, index): VerdictPdfPage[] => section ? [{
     id: `annex-${index}`, kind: "annex", title: section.title,
     subtitle: section.subtitle ? cleanText(section.subtitle) : undefined,
     groups: [{ title: p("findings"), tone: "neutral", items: section.items.map(cleanText).filter(Boolean) }],
   }] : []);
   const date = dateLabel(locale, result.generatedAt, true);
-  const unavailable = categories.filter((_, index) => !result.categories[index]?.available).map(page => page.title);
+  const unavailable = result.categories.filter(category => !category.available).map(category => t(category.labelKey));
   const limitations = [p("addressScope"), p("inventoryScope"),
     ...(unavailable.length ? [pdfLabel(locale, "missingCategories", { categories: unavailable.join(", ") })] : []),
+    ...(input.gtfsReference ? [input.gtfsReference] : []),
     ...(input.gtfsWarning ? [input.gtfsWarning] : []),
+    ...result.warnings,
     ...(input.partialError ? [input.partialError] : []),
   ];
   const sources = result.sources.map(source => sourceLine(source));
@@ -354,6 +401,7 @@ export function buildVerdictPdfReport(input: {
     locale,
     title: t("nearbyStations.neighborhoodScore.pageTitle"),
     location: input.location ? cleanText(input.location) : undefined,
+    sourceLinks: Object.fromEntries(result.sources.flatMap(source => source.pageUrl ? [[sourceLine(source), source.pageUrl]] : [])),
     updated: date ? t("nearbyStations.neighborhoodScore.updatedAt", { time: date }) : "",
     pages: [
       ...(options.sections.contents ? [{ id: "contents", kind: "contents" as const, title: p("contents"),
@@ -362,25 +410,76 @@ export function buildVerdictPdfReport(input: {
         band: result.band ? t(bandKeys[result.band]) : undefined, groups,
         coverage: t("nearbyStations.neighborhoodScore.coverage", { available: result.availableCategoryCount, total: result.totalCategoryCount }) }] : []),
       ...(options.sections.city ? [{ id: "city", kind: "city" as const, title: p("city"), city: input.city, metrics: [] }] : []),
-      ...(options.sections.commerceMap ? [{ id: "commune-commerce-map", kind: "map" as const, mapType: "commerce" as const, title: p("commerceMap"), subtitle: p("commerceMapDescription") }] : []),
+      ...(options.sections.commerceMap ? [{ id: "commune-commerce-map", kind: "map" as const, mapType: "commerce" as const,
+        title: p("commerceNearbyMap"), subtitle: p("commerceNearbyMapDescription"), localCommerceFocus: true }] : []),
+      ...(options.sections.commerceCitywideMap ? [{ id: "commune-commerce-map-overview", kind: "map" as const, mapType: "commerce" as const,
+        title: p("commerceMap"), subtitle: p("commerceMapDescription"), localCommerceFocus: false }] : []),
       ...(options.sections.cityTransitMap ? [{ id: "city-transit-rail-map", kind: "map" as const, mapType: "city-transit" as const, transitGroup: "rail" as const, title: `${p("cityTransportMap")} · ${translate(input.locale, "nearbyStations.neighborhoodScore.pdfReport.railMapSuffix")}`, subtitle: p("cityTransportMapDescription") }] : []),
       ...(options.sections.localRailMap ? [{ id: "neighborhood-transit-rail-map", kind: "map" as const, mapType: "neighborhood-transit" as const, transitGroup: "rail" as const, title: `${p("neighborhoodTransportMap")} · ${translate(input.locale, "nearbyStations.neighborhoodScore.pdfReport.railMapSuffix")}`, subtitle: p("neighborhoodTransportMapDescription") }] : []),
       ...(options.sections.localBusMap ? [{ id: "neighborhood-transit-bus-map", kind: "map" as const, mapType: "neighborhood-transit" as const, transitGroup: "bus" as const, title: p("localBusMap"), subtitle: pdfLabel(locale, "localBusMapDescription", { radius: busRadius }) }] : []),
       ...(options.sections.localNightMap ? [{ id: "neighborhood-transit-night-map", kind: "map" as const, mapType: "neighborhood-transit" as const, transitGroup: "night" as const, title: p("localNightMap"), subtitle: pdfLabel(locale, "localNightMapDescription", { radius: busRadius }) }] : []),
-      ...(options.sections.greeneryMap ? [{ id: "greenery-map", kind: "map" as const, mapType: "greenery" as const, title: p("greeneryMap"), subtitle: p("greeneryMapDescription") }] : []),
+      ...(options.sections.employmentHubs ? [
+        { id: "employment-hubs-map", kind: "map" as const, mapType: "employment-hubs" as const,
+          title: p("employmentHubMap"), subtitle: p("employmentHubMapDescription") },
+        ...createAccessListPages("employment", "employmentHubDetails", employmentHubs.length, locale),
+      ] : []),
+      ...(options.sections.greeneryMap ? [
+        { id: "greenery-canopy-map", kind: "map" as const, mapType: "canopy" as const,
+          title: p("canopyMap"), subtitle: p("canopyMapDescription") },
+        { id: "greenery-map", kind: "map" as const, mapType: "greenery" as const,
+          title: p("greeneryMap"), subtitle: p("greeneryMapDescription") },
+        ...(options.sections.greenAccessDetails ? createAccessListPages("green", "greenAccessDetails", greenAccesses.length, locale) : []),
+      ] : []),
       ...(options.sections.noiseMap ? [{ id: "noise-map", kind: "map" as const, mapType: "noise" as const, title: p("noiseMap"), subtitle: p("noiseMapDescription") }] : []),
-      ...(options.sections.categories ? categories : []),
+      ...(options.sections.categories ? categories.flatMap(category => [
+        category,
+        ...(options.sections.healthAccess && category.id === "health" ? [
+          { id: "health-access-map", kind: "map" as const, mapType: "health-access" as const,
+            title: p("healthAccessMap"), subtitle: p("healthAccessMapDescription") },
+          ...createAccessListPages("health", "healthAccessDetails", healthAccesses.length, locale),
+        ] : []),
+      ]) : []),
       ...(options.sections.annexes ? annexes : []),
+      ...(options.sections.realEstate ? [
+        { id: "real-estate-map", kind: "map" as const, mapType: "real-estate" as const,
+          title: p("realEstateMap"), subtitle: p("realEstateMapDescription") },
+        { id: "real-estate-charts", kind: "real-estate-charts" as const, title: p("realEstateCharts"), subtitle: p("realEstateChartsDescription") },
+        ...(input.realEstate?.marketNotes?.length ? [{ id: "real-estate-market-notes", kind: "annex" as const,
+          title: p("realEstateMarketNotes"), groups: [{ title: p("findings"), tone: "neutral" as const, items: [...input.realEstate.marketNotes] }] }] : []),
+      ] : []),
       ...(options.sections.comparison ? [{ id: "comparison", kind: "comparison" as const, title: p("comparison"), metrics: [] }] : []),
       ...(options.sections.sources ? [{ id: "sources", kind: "sources" as const, title: p("sources"), groups: [
         { title: p("limits"), tone: "negative" as const, items: limitations },
         { title: p("dataSources"), tone: "neutral" as const, items: sources },
       ] }] : []),
-      ...(options.sections.closing ? [{ id: "closing", kind: "closing" as const, title: p("closing"), groups: groups.map(group => ({ ...group, items: group.items.slice(0, 2) })) }] : []),
+      ...(options.sections.closing ? [{ id: "closing", kind: "closing" as const, title: p("closing"), paragraphs: generateVerdictPdfEnding({ locale, city: input.city, result, label: factLabel }) }] : []),
     ],
-    mapContext: createVerdictPdfMapContext({ city: input.city, greenReferences: collectVerdictGreenReferences(result) }),
+    mapContext: createVerdictPdfMapContext({ city: input.city, origin: input.origin,
+      greenReferences: greenAccesses.map(({ reference, name }) => ({ reference, name })), canopyReferences: collectVerdictCanopyReferences(result),
+      greenAccesses, healthAccesses, employmentHubs,
+      realEstate: input.realEstate }),
     options,
   };
+}
+
+export function verdictPdfAccessPageSize(accessFor: "green" | "health" | "employment"): number {
+  // Employment routes carry full journey, stop, and geometry notes, so keep
+  // each physical page short enough for the longest itineraries.
+  return accessFor === "employment" ? 2 : 8;
+}
+
+function createAccessListPages(accessFor: "green" | "health" | "employment", titleKey: PdfLabel, itemCount: number, locale: AppLocale): VerdictPdfPage[] {
+  const pageSize = verdictPdfAccessPageSize(accessFor);
+  const pageCount = Math.max(1, Math.ceil(itemCount / pageSize));
+  return Array.from({ length: pageCount }, (_, index) => ({
+    id: `${accessFor}-access-details-${index + 1}`,
+    kind: "access-list" as const,
+    accessFor,
+    accessPage: index + 1,
+    accessPageCount: pageCount,
+    title: pageCount === 1 ? pdfLabel(locale, titleKey)
+      : pdfLabel(locale, "accessListContinuation", { title: pdfLabel(locale, titleKey), page: index + 1, total: pageCount }),
+  }));
 }
 
 export function compareVerdictMetric(value: number | undefined, peers: readonly (number | undefined)[]) {
@@ -427,14 +526,8 @@ export function withVerdictPdfComparison(
   const peers = neighborhoods.filter(item => item !== selected);
   const inventory = data?.places?.counts;
   const greenRows = neighborhoods.map(item => data?.green?.[item.codeIris]);
-  const hasRegionalParks = (row: typeof greenRows[number]) => row?.publicParkAreaM2 !== undefined;
-  const hasLocalParks = (row: typeof greenRows[number]) => row?.areaM2 !== undefined && !row.error;
-  const useRegionalParks = greenRows.some(hasRegionalParks)
-    && (greenRows.every(hasRegionalParks) || !greenRows.every(hasLocalParks));
-  const parkArea = (item: ComparisonNeighborhood) => {
-    const row = data?.green?.[item.codeIris];
-    return useRegionalParks ? row?.publicParkAreaM2 : (hasLocalParks(row) ? row?.areaM2 : undefined);
-  };
+  const parkInventory = comparisonParkInventory(greenRows);
+  const parkArea = (item: ComparisonNeighborhood) => parkInventory.area(data?.green?.[item.codeIris]);
   const parkAreas = neighborhoods.map(parkArea);
   const parks = parkAreas.length && parkAreas.every(area => area !== undefined)
     ? parkAreas.reduce((total, area) => total + area, 0) : undefined;
@@ -470,20 +563,20 @@ export function withVerdictPdfComparison(
   const comparisonSources = [
     ...(geography ? [sourceLine(geography.irisSource)] : []),
     ...(inventory ? [[p("placesSource"), data?.placesDate ? dateLabel(report.locale, data.placesDate) : ""].filter(Boolean).join(" · ")] : []),
-    ...(useRegionalParks ? [p("parksSource")]
-      : greenRows.some(hasLocalParks) && geography?.greenSource ? [sourceLine(geography.greenSource)] : []),
+    ...(parkInventory.regional ? [p("parksSource")]
+      : greenRows.some(row => parkInventory.area(row) !== undefined) && geography?.greenSource ? [sourceLine(geography.greenSource)] : []),
     ...(cityStations !== undefined ? [p("transportSource")] : []),
   ];
   const missing = cityMetrics.filter(metric => metric.value === undefined).map(metric => p(metric.label));
-  const mapContext = createVerdictPdfMapContext({
+  const mapContext: VerdictPdfMapContext = {
+    ...report.mapContext,
     city: geography?.commune.name ?? report.mapContext.city,
     origin,
-    areas: neighborhoods,
+    areas: neighborhoods.map(area => ({ code: area.codeIris, name: area.name, geometry: area.geometry })),
     selectedCodes: selected ? [selected.codeIris] : (geography?.matchingCodes ?? []),
-    greenReferences: report.mapContext.greenReferences,
     network,
     transit,
-  });
+  };
   let pages = report.pages.map((page): VerdictPdfPage => {
     if (page.kind === "city") return { ...page, city: geography?.commune.name ?? page.city, metrics: cityMetrics };
     if (page.kind === "comparison") return { ...page, city: geography?.commune.name, neighborhood: selected?.name, notice: comparisonNotice, metrics: comparisonMetrics };

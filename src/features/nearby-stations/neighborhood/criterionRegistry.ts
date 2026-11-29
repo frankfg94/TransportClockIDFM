@@ -1,4 +1,5 @@
 import type { NeighborhoodCategoryId, NeighborhoodFact } from "./contracts";
+import type { TranslationKey } from "../../../i18n";
 
 export type NeighborhoodDatasetStatus = "ready" | "loading" | "missing" | "stale" | "error";
 export type NeighborhoodCriterionStatus = "idle" | "loading" | "ready" | "degraded" | "unavailable" | "error";
@@ -22,6 +23,12 @@ export interface NeighborhoodCriterionState {
   reasons: readonly NeighborhoodFact[];
   datasets: readonly (NeighborhoodDatasetRequirement & { status: NeighborhoodDatasetStatus; durationMs?: number; source?: string; error?: string;
     satisfactionCoverage?: Pick<import("./verdict-transport-facts/passengerSatisfaction").PassengerSatisfaction, "coverage" | "total" | "covered"> })[];
+}
+
+export interface NeighborhoodInformationalCriterion extends Pick<NeighborhoodCriterionState, "status" | "datasets"> {
+  id: string;
+  labelKey: TranslationKey;
+  durationMs?: number;
 }
 
 /**

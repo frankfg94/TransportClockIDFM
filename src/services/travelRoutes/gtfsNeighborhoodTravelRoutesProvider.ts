@@ -7,7 +7,7 @@ import { canUseBrowserNeighborhoodGtfs, routeBrowserNeighborhoodGtfs } from "./b
 
 interface Subscriber { request: NearbyJourneyRequest; resolve: (journeys: NearbyJourney[]) => void; reject: (cause: unknown) => void; signal?: AbortSignal; abort: () => void; done: boolean }
 /** Page-scoped provider: no live fallback, including on coverage or HTTP failure. */
-export function createGtfsNeighborhoodTravelRoutesProvider(): TravelRoutesProvider {
+export function createGtfsNeighborhoodTravelRoutesProvider(options: { runtime?: "server" } = {}): TravelRoutesProvider {
   const groups = new Map<string, Subscriber[]>();
   const pending = new Map<string, Promise<NearbyJourney[]>>();
   const cache = new Map<string, { expires: number; journeys: NearbyJourney[] }>();
@@ -39,7 +39,7 @@ export function createGtfsNeighborhoodTravelRoutesProvider(): TravelRoutesProvid
         ...(first.maxTransfers === 0 ? { directOnly: true } : {}),
         destinations: unique.map((s, i) => ({ ...s.request.destination, id: String(i), destinationRef: s.request.destinationRef, arrivalAtPlatform: s.request.arrivalAtPlatform,
           destinationLineId: s.request.destinationLineId, nearbyAccessFeeders: s.request.nearbyAccessFeeders })) };
-      const payload = canUseBrowserNeighborhoodGtfs()
+      const payload = options.runtime !== "server" && canUseBrowserNeighborhoodGtfs()
         ? await routeBrowserNeighborhoodGtfs(request, controller.signal)
         : await (async () => {
           const response = await fetch(toServerApiUrl("/api/neighborhood-journeys"), {
@@ -80,7 +80,7 @@ export function createGtfsNeighborhoodTravelRoutesProvider(): TravelRoutesProvid
     if (!signal && pending.has(key)) return pending.get(key)!;
     // The browser shares a single origin scan across these probes. Deliver each
     // reference destination as soon as its own platform/egress work finishes.
-    const independentDestination = request.purpose === "transport-benchmark" && canUseBrowserNeighborhoodGtfs();
+    const independentDestination = request.independentDestination || (request.purpose === "transport-benchmark" && canUseBrowserNeighborhoodGtfs());
     // Heavy access waits for physical routes to each platform. A slow station
     // must not hold back an entire group of 64 otherwise usable destinations.
     const platformAccess = request.purpose === "transport" && request.arrivalAtPlatform === true;

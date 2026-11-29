@@ -806,6 +806,7 @@ function normalizeNavitiaJourney(journey: NavitiaJourney, observedAt?: string): 
     toPoint,
     geometry: normalizeNavitiaJourneyGeometry(section),
     stopNames: normalizeNavitiaJourneyStopNames(section),
+    stopCount: section.stop_date_times && section.stop_date_times.length >= 2 ? section.stop_date_times.length - 1 : undefined,
     });
   });
 

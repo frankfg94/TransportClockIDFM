@@ -4,9 +4,17 @@ import { resolveTransitLonLat } from "../network-ghost/geoProjection";
 import { getCoordinatesDistanceMeters } from "../../services/distance";
 import { normalizeStationName } from "./neighborhoodStationReferences";
 import type { Feature, FeatureCollection, LineString, MultiPolygon, Point, Polygon } from "geojson";
+import type { TranslationKey } from "../../i18n";
 import type { GreenMapReference, GreenPoint } from "../../../shared/natureInCity";
 import type { CityCommerceSnapshot } from "./cityCommerceSnapshot";
+import type { NearbyCommerceModel } from "./nearbyCommerceModel";
 import type { NeighborhoodFact, NeighborhoodScoreResult } from "./neighborhood/contracts";
+import type { NeighborhoodGreenSpaceJourney } from "./neighborhood/contracts";
+import type { HealthCareAccess } from "./healthCareModel";
+import { collectHealthCareAccesses } from "./healthCareModel";
+import type { NearbyRealEstatePdfReport } from "./realEstatePdfModel";
+import type { VerdictPdfEmploymentHub, VerdictPdfGreenAccess } from "./verdictPdfAccessModels";
+import { collectVerdictPdfEmploymentHubs, collectVerdictPdfGreenAccesses } from "./verdictPdfAccessModels";
 import type { IrisPolygonGeometry, IrisNeighborhood } from "../transport-map/iris/irisApi";
 import type { TransportMapNetwork, TransportMapViewportResult } from "../transport-map/contracts/network";
 import type { GlobalMapBounds, GlobalMapLine, GlobalMapMode, GlobalMapPath, GlobalMapStation } from "../transport-map/contracts/manifest";
@@ -15,15 +23,50 @@ import { lonLatToWorld, worldToLonLat } from "../transport-map/geo/coordinateKer
 import { createCamera, fitCameraToBounds, type CameraState } from "../transport-map/geo/camera";
 
 import { locateAtGreenBoundary } from "../../../shared/greenSpaceBoundary";
+import { getDvfGridCellPolygon } from "../transport-map/real-estate/realEstateGridGeometry";
+import { getRealEstateMetricColor } from "../transport-map/real-estate/realEstateMetricColors";
+import type { DvfMapGridCell } from "../../services/real-estate/realEstateMapLayer";
+
+/** Merge legend rows that render the same localized category label. */
+export function mergeCommerceLegendCategories<T extends {
+  id: string;
+  labelKey: TranslationKey;
+  count: number;
+  band?: number;
+}>(
+  categories: readonly T[],
+  labelFor: (key: TranslationKey) => string,
+): T[] {
+  const grouped = new Map<string, { category: T; count: number; label: string }>();
+  for (const category of categories) {
+    const label = labelFor(category.labelKey).normalize("NFKC").replace(/\s+/gu, " ").trim();
+    const id = `${category.band ?? "all"}:${label.toLocaleLowerCase()}`;
+    const current = grouped.get(id);
+    if (current) current.count += category.count;
+    else grouped.set(id, { category, count: category.count, label });
+  }
+  return [...grouped.entries()]
+    .map(([id, entry]) => ({ ...entry.category, id, count: entry.count }))
+    .sort((left, right) => right.count - left.count
+      || labelFor(left.labelKey).localeCompare(labelFor(right.labelKey)));
+}
 
 export interface VerdictPdfGreenReference {
   reference: GreenMapReference;
   name: string;
 }
 
+export interface VerdictPdfCanopyReference extends VerdictPdfGreenReference {
+  sourceName: string;
+  sourceUrl?: string;
+  period?: string;
+  percentage?: number;
+}
+
 export type VerdictPdfHeavyAccess = NonNullable<NeighborhoodFact["transportMapAccess"]>;
 
-export type VerdictPdfMapKind = "commerce" | "greenery" | "noise" | "city-transit" | "neighborhood-transit";
+export type VerdictPdfMapKind = "commerce" | "canopy" | "greenery" | "noise" | "city-transit" | "neighborhood-transit"
+  | "health-access" | "employment-hubs" | "real-estate";
 
 export interface VerdictPdfMapArea {
   code: string;
@@ -40,8 +83,13 @@ export interface VerdictPdfMapContext {
   areas: readonly VerdictPdfMapArea[];
   selectedCodes: readonly string[];
   greenReferences: readonly VerdictPdfGreenReference[];
+  canopyReferences: readonly VerdictPdfCanopyReference[];
+  greenAccesses: readonly VerdictPdfGreenAccess[];
+  healthAccesses: readonly HealthCareAccess[];
+  employmentHubs: readonly VerdictPdfEmploymentHub[];
+  realEstate?: NearbyRealEstatePdfReport;
   network?: TransportMapNetwork;
-  commerce?: { status: "ready" | "unavailable"; snapshot?: CityCommerceSnapshot };
+  commerce?: { status: "ready" | "unavailable"; snapshot?: CityCommerceSnapshot; nearby?: NearbyCommerceModel };
   transit?: Partial<Record<"city-transit" | "neighborhood-transit", Pick<TransportMapViewportResult, "paths" | "stations">>> & { detailedRailPaths?: readonly GlobalMapPath[] };
 }
 
@@ -160,6 +208,70 @@ export function projectVerdictPdfStation(
   };
 }
 
+export interface VerdictPdfLabelRect { x: number; y: number; width: number; height: number }
+
+/** Place an edge callout inside the map, trying tangent neighbours before moving farther inward. */
+export function placeVerdictPdfCallout(
+  anchor: VerdictPdfMapPoint,
+  width: number,
+  height: number,
+  labelWidth: number,
+  labelHeight: number,
+  obstacles: readonly VerdictPdfLabelRect[] = [],
+): { label: VerdictPdfMapPoint; rect: VerdictPdfLabelRect; leaderLength: number } | undefined {
+  if (![anchor.x, anchor.y, width, height, labelWidth, labelHeight].every(Number.isFinite)
+    || width <= 0 || height <= 0 || labelWidth <= 0 || labelHeight <= 0) return;
+  const edgeDistances = [
+    { side: "left", distance: anchor.x },
+    { side: "right", distance: width - anchor.x },
+    { side: "top", distance: anchor.y },
+    { side: "bottom", distance: height - anchor.y },
+  ].sort((left, right) => left.distance - right.distance);
+  const nearest = edgeDistances[0]!;
+  const nearEdge = nearest.distance <= 20;
+  let inward: VerdictPdfMapPoint;
+  if (nearEdge) {
+    inward = nearest.side === "left" ? { x: 1, y: 0 }
+      : nearest.side === "right" ? { x: -1, y: 0 }
+        : nearest.side === "top" ? { x: 0, y: 1 } : { x: 0, y: -1 };
+  } else {
+    const dx = width / 2 - anchor.x, dy = height / 2 - anchor.y;
+    const magnitude = Math.max(1, Math.hypot(dx, dy));
+    inward = { x: dx / magnitude, y: dy / magnitude };
+  }
+  const tangent = { x: -inward.y, y: inward.x };
+  const normalSize = Math.abs(inward.x) > Math.abs(inward.y) ? labelWidth : labelHeight;
+  const tangentSize = Math.abs(inward.x) > Math.abs(inward.y) ? labelHeight : labelWidth;
+  const tangentSteps = nearEdge ? [0, -1, 1, -2, 2, -3, 3] : [0, -.5, .5, -1, 1, -2, 2];
+  const minX = labelWidth / 2 + 6, maxX = width - labelWidth / 2 - 6;
+  const minY = labelHeight / 2 + 6, maxY = height - labelHeight / 2 - 6;
+  let best: { label: VerdictPdfMapPoint; rect: VerdictPdfLabelRect; leaderLength: number } | undefined;
+  let bestCost = Infinity;
+  for (let depth = 0; depth < 5; depth += 1) {
+    for (const step of tangentSteps) {
+      const normalOffset = normalSize / 2 + 9 + depth * (normalSize + 5);
+      const tangentOffset = step * (tangentSize + 7);
+      const label = {
+        x: Math.max(minX, Math.min(maxX, anchor.x + inward.x * normalOffset + tangent.x * tangentOffset)),
+        y: Math.max(minY, Math.min(maxY, anchor.y + inward.y * normalOffset + tangent.y * tangentOffset)),
+      };
+      const rect = { x: label.x - labelWidth / 2, y: label.y - labelHeight / 2, width: labelWidth, height: labelHeight };
+      const collides = obstacles.some(other => rect.x < other.x + other.width + 4 && rect.x + rect.width + 4 > other.x
+        && rect.y < other.y + other.height + 4 && rect.y + rect.height + 4 > other.y);
+      if (collides) continue;
+      const leaderLength = Math.hypot(label.x - anchor.x, label.y - anchor.y);
+      if (nearEdge) return { label, rect, leaderLength };
+      const outward = Math.max(0, (anchor.x - label.x) * inward.x + (anchor.y - label.y) * inward.y);
+      const cost = leaderLength + 2 * outward;
+      if (cost < bestCost) {
+        best = { label, rect, leaderLength };
+        bestCost = cost;
+      }
+    }
+  }
+  return best;
+}
+
 // A platform suffix and spacing around a hyphen do not change the station name.
 function verdictStationName(name: string): string {
   return name.normalize("NFC")
@@ -225,6 +337,14 @@ export function createVerdictPdfMapContext(input: {
   areas?: readonly IrisNeighborhood[];
   selectedCodes?: readonly string[];
   greenReferences?: readonly VerdictPdfGreenReference[];
+  canopyReferences?: readonly VerdictPdfCanopyReference[];
+  result?: NeighborhoodScoreResult;
+  greenSpaceJourneys?: readonly NeighborhoodGreenSpaceJourney[];
+  healthWalkingRoutes?: Readonly<Record<string, import("./nearbyWalkingRoutes").NearbyWalkingRoute | undefined>>;
+  greenAccesses?: readonly VerdictPdfGreenAccess[];
+  healthAccesses?: readonly HealthCareAccess[];
+  employmentHubs?: readonly VerdictPdfEmploymentHub[];
+  realEstate?: NearbyRealEstatePdfReport;
   network?: TransportMapNetwork;
   transit?: VerdictPdfMapContext["transit"];
 }): VerdictPdfMapContext {
@@ -234,9 +354,37 @@ export function createVerdictPdfMapContext(input: {
     areas: (input.areas ?? []).map(area => ({ code: area.codeIris, name: area.name, geometry: area.geometry })),
     selectedCodes: input.selectedCodes ?? [],
     greenReferences: input.greenReferences ?? [],
+    canopyReferences: input.canopyReferences ?? [],
+    greenAccesses: input.greenAccesses ?? (input.result ? collectVerdictPdfGreenAccesses(input.result, input.greenSpaceJourneys) : []),
+    healthAccesses: input.healthAccesses ?? (input.result
+      ? collectHealthCareAccesses(input.result.categories.find(category => category.id === "health")?.positiveFacts ?? [], input.healthWalkingRoutes) : []),
+    employmentHubs: input.employmentHubs ?? (input.result ? collectVerdictPdfEmploymentHubs(input.result) : []),
+    realEstate: input.realEstate,
     network: input.network,
     transit: input.transit,
   };
+}
+
+export function collectVerdictCanopyReferences(result: NeighborhoodScoreResult): VerdictPdfCanopyReference[] {
+  const references = new Map<string, VerdictPdfCanopyReference>();
+  const facts = [...result.categories.flatMap(category => [...category.positiveFacts, ...category.neutralFacts]),
+    ...(result.positiveFacts ?? []), ...(result.neutralFacts ?? [])];
+  for (const fact of facts) {
+    if (fact.kind !== "addressCanopy" && fact.kind !== "cityGreenDensity") continue;
+    const reference = fact.greenMap;
+    if (!reference || (reference.scope !== "address" && reference.scope !== "commune")) continue;
+    const key = reference.scope === "commune" ? `commune:${reference.code}` : `address:${reference.lat}:${reference.lon}`;
+    if (references.has(key)) continue;
+    references.set(key, {
+      reference,
+      name: reference.scope === "commune" ? fact.evidence.geography?.name ?? fact.evidence.geography?.code ?? "" : "",
+      sourceName: fact.evidence.sourceName?.trim() || "Nature en Ville · IGN",
+      sourceUrl: fact.evidence.sourceUrl,
+      period: fact.evidence.referencePeriod ?? (typeof fact.labelValues?.period === "string" ? fact.labelValues.period : undefined),
+      percentage: typeof fact.labelValues?.percent === "number" ? fact.labelValues.percent : undefined,
+    });
+  }
+  return [...references.values()];
 }
 
 export function boundsForGeometries(geometries: readonly (Polygon | MultiPolygon)[]): GlobalMapBounds | undefined {
@@ -256,6 +404,37 @@ export function boundsForGeometries(geometries: readonly (Polygon | MultiPolygon
   return Number.isFinite(minX) && maxX > minX && maxY > minY
     ? { minX, minY, maxX, maxY }
     : undefined;
+}
+
+export function verdictPdfRealEstatePriceRange(cells: NearbyRealEstatePdfReport["cells"]): { low: number; high: number } | undefined {
+  const prices = cells.map(cell => cell.medianPriceM2).filter(Number.isFinite).sort((a, b) => a - b);
+  if (!prices.length) return;
+  return { low: quantileValue(prices, 0.04), high: quantileValue(prices, 0.96) };
+}
+
+export function createVerdictPdfRealEstateCellFeatures(
+  report: NearbyRealEstatePdfReport | undefined,
+): FeatureCollection<Polygon> {
+  const cells = report?.cells ?? [];
+  const range = verdictPdfRealEstatePriceRange(cells);
+  if (!report || !range) return { type: "FeatureCollection", features: [] };
+  const span = Math.max(1, range.high - range.low);
+  return { type: "FeatureCollection", features: cells.map(cell => {
+    const normalized = Math.max(0, Math.min(1, (cell.medianPriceM2 - range.low) / span));
+    const [red, green, blue, alpha] = getRealEstateMetricColor(normalized, 225);
+    const gridCell = { ...cell, cityCode: report.communeCode ?? "", cityName: report.cityName ?? "" } as DvfMapGridCell;
+    const corners = getDvfGridCellPolygon(gridCell);
+    return { type: "Feature", properties: { scope: cell.scope, price: cell.medianPriceM2,
+      transactions: cell.transactionCount, color: `rgba(${red},${green},${blue},${alpha / 255})` },
+    geometry: { type: "Polygon", coordinates: [[...corners, corners[0]!]] } };
+  }) };
+}
+
+function quantileValue(values: readonly number[], percentile: number): number {
+  const position = (values.length - 1) * percentile;
+  const lower = Math.floor(position);
+  const weight = position - lower;
+  return (values[lower] ?? 0) * (1 - weight) + (values[Math.min(lower + 1, values.length - 1)] ?? values[lower] ?? 0) * weight;
 }
 
 export function boundsAroundPoint(point: GreenPoint, radiusMeters: number): GlobalMapBounds {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { AutoDashboardStabilizer, isAutoDashboardEligible } from "../src/features/auto-dashboard/eligibility";
-import { collectAutoDashboardCandidates } from "../src/features/auto-dashboard/candidates";
+import { isAutoDashboardEligible } from "../src/features/auto-dashboard/eligibility";
+import { DEFAULT_AUTO_DASHBOARD_DETECTION } from "../src/features/auto-dashboard/detectionSettings";
+import { collectAutoDashboardCandidates, selectAutoDashboardRouteStations } from "../src/features/auto-dashboard/candidates";
 import type { NearbyStationEntry } from "../src/features/nearby-stations/nearbyStations";
 
 describe("automatic dashboard walking eligibility", () => {
@@ -36,17 +37,31 @@ describe("automatic dashboard walking eligibility", () => {
     expect(collectAutoDashboardCandidates([entry], { lat: 48, lon: 2 }, 50)).toHaveLength(1);
   });
 
-  it("confirms crossings twice and does not mistake missing routes for exits", () => {
-    const stabilizer = new AutoDashboardStabilizer();
-    const scan = (value: boolean | undefined) => stabilizer.update(new Map([["stop-line", value]]));
-    expect(scan(true).has("stop-line")).toBe(true);
-    expect(scan(false).has("stop-line")).toBe(true);
-    expect(scan(true).has("stop-line")).toBe(true);
-    expect(scan(false).has("stop-line")).toBe(true);
-    expect(scan(undefined).has("stop-line")).toBe(true);
-    expect(scan(false).has("stop-line")).toBe(true);
-    expect(scan(false).has("stop-line")).toBe(false);
-    expect(scan(true).has("stop-line")).toBe(false);
-    expect(scan(true).has("stop-line")).toBe(true);
+  it("accepts a longer walk only for the mode whose setting was increased", () => {
+    const detection = {
+      ...DEFAULT_AUTO_DASHBOARD_DETECTION,
+      walkingMinutes: { ...DEFAULT_AUTO_DASHBOARD_DETECTION.walkingMinutes, BUS: 8 },
+    };
+    expect(isAutoDashboardEligible("BUS", 480, detection)).toBe(true);
+    expect(isAutoDashboardEligible("NOCTILIEN", 480, detection)).toBe(false);
+  });
+
+  it("includes nearby tram stops even when more than 64 bus stops are closer", () => {
+    const bus = { id: "bus", mode: "BUS" };
+    const tram = { id: "tram", mode: "TRAM" };
+    const entry = {
+      lines: [bus, tram],
+      memberStations: [
+        ...Array.from({ length: 70 }, (_, index) => ({
+          id: `bus-${index}`, lat: 48 + index / 100_000, lon: 2, lineIds: ["bus"],
+        })),
+        { id: "tram-1", lat: 48.002, lon: 2, lineIds: ["tram"] },
+      ],
+    } as unknown as NearbyStationEntry;
+    const selected = selectAutoDashboardRouteStations(
+      collectAutoDashboardCandidates([entry], { lat: 48, lon: 2 }, 1500), new Set(),
+    );
+    expect(selected).toHaveLength(64);
+    expect(selected).toContainEqual({ id: "tram-1", lat: 48.002, lon: 2 });
   });
 });

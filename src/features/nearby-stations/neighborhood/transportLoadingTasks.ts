@@ -27,6 +27,7 @@ export function neighborhoodTransportLoadingTasks(input: NeighborhoodTransportLo
     ["frequencies", has("frequency:")],
     ["branches", has("branches:")],
     ["lastServices", has("last-service:")],
+    ["eveningService", has("evening-service:")],
     ["futureProjects", input.futureProjects || has("backend-verdict") || has("backend-walking")],
     ["serviceQuality", input.serviceQuality],
     ["passengerSatisfaction", has("passenger-satisfaction")],

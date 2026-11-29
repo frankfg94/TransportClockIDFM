@@ -14,7 +14,7 @@ import {
   type ComparisonTheme,
   type EconomyGroup,
 } from "./aggregate";
-import { summarizeComparisonGreen } from "./neighborhoodComparisonRules";
+import { comparisonParkInventory, summarizeComparisonGreen } from "./neighborhoodComparisonRules";
 import { buildNatureCommuneFocusUrl } from "./greenFocus";
 import type { ComparisonGreen, ComparisonNeighborhood, NeighborhoodComparisonGeography } from "./types";
 import ComparisonMap from "./ComparisonMap.vue";
@@ -127,11 +127,12 @@ function filteredCount(theme: "commerce" | "economic", counts: ComparisonPlaceCo
 
 type RankingRow = { item: ComparisonNeighborhood; value?: number; counts?: ComparisonPlaceCounts; transport?: { stationCount: number; lineCount: number } };
 const rankings = computed<Record<ComparisonTheme, RankingRow[]>>(() => {
+  const parks = comparisonParkInventory(neighborhoods.value.map(item => item.green));
   const rows: Record<ComparisonTheme, RankingRow[]> = { commerce: [], economic: [], green: [], transport: [] };
   for (const item of neighborhoods.value) {
     const counts = props.places?.counts[item.codeIris];
     const transit = transport.value?.get(item.id);
-    const greenArea = item.green.publicParkAreaM2 ?? (!item.green.error ? item.green.areaM2 : undefined);
+    const greenArea = parks.area(item.green);
     const green = item.green;
     const commerceValue = props.placesStatus === "ready" && counts
       ? measures.commerce === "density" ? perSquareKilometer(filteredCount("commerce", counts), item.areaM2)

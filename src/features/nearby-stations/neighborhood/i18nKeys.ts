@@ -40,6 +40,22 @@ export const FACT_KEYS: Record<NeighborhoodFactKind, { label: TranslationKey; to
     label: "nearbyStations.neighborhoodScore.facts.cinemaAccessUnknown.label",
     tooltip: "nearbyStations.neighborhoodScore.facts.cinemaAccessUnknown.tooltip",
   },
+  eveningLate: {
+    label: "nearbyStations.neighborhoodScore.facts.eveningLate.label",
+    tooltip: "nearbyStations.neighborhoodScore.facts.eveningLate.tooltip",
+  },
+  eveningEarly: {
+    label: "nearbyStations.neighborhoodScore.facts.eveningEarly.label",
+    tooltip: "nearbyStations.neighborhoodScore.facts.eveningEarly.tooltip",
+  },
+  eveningInfo: {
+    label: "nearbyStations.neighborhoodScore.facts.eveningInfo.label",
+    tooltip: "nearbyStations.neighborhoodScore.facts.eveningInfo.tooltip",
+  },
+  eveningFrequency: {
+    label: "nearbyStations.neighborhoodScore.facts.eveningFrequency.label",
+    tooltip: "nearbyStations.neighborhoodScore.facts.eveningFrequency.tooltip",
+  },
   lastServices: {
     label: "nearbyStations.neighborhoodScore.facts.lastServices.label",
     tooltip: "nearbyStations.neighborhoodScore.facts.lastServices.tooltip",
@@ -99,6 +115,10 @@ export const FACT_KEYS: Record<NeighborhoodFactKind, { label: TranslationKey; to
   majorStationUnavailable: {
     label: "nearbyStations.neighborhoodScore.facts.majorStationUnavailable.label",
     tooltip: "nearbyStations.neighborhoodScore.facts.majorStationUnavailable.tooltip",
+  },
+  airportAccess: {
+    label: "nearbyStations.neighborhoodScore.facts.airportAccess.label",
+    tooltip: "nearbyStations.neighborhoodScore.facts.airportAccess.tooltip",
   },
   employmentHubContext: {
     label: "nearbyStations.neighborhoodScore.facts.employmentHubContext.label",
@@ -388,6 +408,7 @@ export const RULE_KEYS = {
   majorStationContext: "nearbyStations.neighborhoodScore.rules.majorStationContext",
   employmentHubContext: "nearbyStations.neighborhoodScore.rules.employmentHubContext",
   majorStationUnavailable: "nearbyStations.neighborhoodScore.rules.majorStationUnavailable",
+  airportAccess: "nearbyStations.neighborhoodScore.rules.airportAccess",
   noctilienAtNight: "nearbyStations.neighborhoodScore.rules.noctilienAtNight",
   frequencyHigh: "nearbyStations.neighborhoodScore.rules.frequencyHigh",
   frequencyLow: "nearbyStations.neighborhoodScore.rules.frequencyLow",

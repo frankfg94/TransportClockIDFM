@@ -4,6 +4,21 @@ import MiniTravelDisplay from "../src/features/nearby-stations/MiniTravelDisplay
 import type { NearbyJourney } from "../src/features/nearby-stations/nearbyHeavyTransports";
 
 describe("MiniTravelDisplay", () => {
+  it("shows the boarding stop, stop count and destination on hover or tap", async () => {
+    const journey: NearbyJourney = { durationSeconds: 240, sections: [
+      { type: "public_transport", lineCode: "8", durationSeconds: 240, fromName: "Opéra", toName: "Madeleine", stopCount: 1 },
+    ] };
+    const wrapper = mount(MiniTravelDisplay, { props: { journey }, global: { stubs: { LineIconBadge: true } } });
+    const button = wrapper.get("button");
+    await button.trigger("pointerenter", { pointerType: "mouse" });
+    expect(wrapper.get(".mini-travel-display__route").text()).toMatch(/Opéra.*1 arrêt.*Madeleine/u);
+    await button.trigger("pointerleave", { pointerType: "mouse" });
+    expect(wrapper.find(".mini-travel-display__route").exists()).toBe(false);
+    await button.trigger("click", { pointerType: "touch" });
+    expect(button.attributes("aria-expanded")).toBe("true");
+    await button.trigger("click", { pointerType: "touch" });
+    expect(button.attributes("aria-expanded")).toBe("false");
+  });
   it.each(["documented", "estimated", "incomplete"] as const)("explains %s final walking with its entrance and provenance", status => {
     const wrapper = mount(MiniTravelDisplay, { props: { journey: { source: "gtfs", durationSeconds: 134, sections: [
       { type: "walking", durationSeconds: 3, fromStopPointId: "bus", toStopPointId: "E", toName: "Entrée test", timingSource: status === "estimated" ? "estimated" : "schedule",

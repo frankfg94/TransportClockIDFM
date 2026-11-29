@@ -103,6 +103,7 @@ export function selectFrequencySection(
       .map((direction) => ({ ...direction })),
     sections: section ? [section] : [],
     branched: false,
+    selectedStationId: station?.id ?? normalizedStationId,
     stationCount: station ? 1 : section?.stationIds.length ?? profile.stationCount,
     sampledStationCount: station ? 1 : section?.stationIds.length ?? profile.sampledStationCount,
   };

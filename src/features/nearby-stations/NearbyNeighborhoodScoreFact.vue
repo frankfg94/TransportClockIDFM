@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import { CalendarDays, CircleHelp, Clapperboard, Footprints, Maximize2 } from "lucide-vue-next";
+import { CalendarDays, ChevronDown, CircleHelp, Clapperboard, Footprints, Maximize2 } from "lucide-vue-next";
 import { useRouter } from "#imports";
-import { computed, defineAsyncComponent, onBeforeUnmount, ref } from "vue";
+import { computed, defineAsyncComponent, inject, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { chateletDepartureLegs, factLastDepartureConnection, factLastDepartureTarget, factTimetableCalendarKey } from "./factLastDeparture";
+import { fetchNeighborhoodGtfsLastDeparture } from "../../services/travelRoutes/browserNeighborhoodTimetable";
+import { loadDocumentedAlternateTransfers } from "../../services/travelRoutes/neighborhoodAlternateTransfers";
+import { getGtfsServiceDate } from "../../services/lineFrequency";
 import { useI18n, type TranslationKey } from "../../i18n";
 import { foodMarketSchedule, transportSectionValues } from "./neighborhood/factPresentation";
 import { getNeighborhoodFactMarker, hasExceptionalFactMarker } from "./neighborhood/facts";
@@ -10,6 +14,7 @@ import MiniTravelDisplay from "./MiniTravelDisplay.vue";
 import { summarizeNearbyStationAccess } from "./nearbyJourneyTiming";
 import type { ServiceQualityMode } from "./serviceQualityApi";
 import LineIconBadge from "../../components/LineIconBadge.vue";
+import EveningServicePanel from "./EveningServicePanel.vue";
 import { createLinePresentation } from "../../services/linePresentation";
 import type { TransitFamily } from "../../types/transit";
 import { formatServiceTime } from "./neighborhood/journeys";
@@ -29,12 +34,102 @@ const emit = defineEmits<{
 }>();
 
 const { d, n, t } = useI18n();
+const factRoot = ref<HTMLDivElement>();
+const triggerElement = ref<HTMLButtonElement>();
+const eveningPanelStyle = ref<Record<string, string>>();
+const escapeDismissed = ref(false);
+const eveningDay = (date: string) => d(new Date(Date.UTC(+date.slice(0, 4), +date.slice(4, 6) - 1, +date.slice(6))),
+  { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+const eveningWeekday = (day: number) => d(new Date(Date.UTC(2026, 0, 4 + day)),
+  { weekday: "long", timeZone: "UTC" });
+const LineFrequencyTimetableModal = defineAsyncComponent(() => import("../line-map/LineFrequencyTimetableModal.vue"));
+const frequencyTimetableOpen = ref(false);
+function openFrequencyTimetable() {
+  if (!props.open) emit("toggle");
+  frequencyTimetableOpen.value = true;
+}
 const NeighborhoodGreeneryMap = defineAsyncComponent(() => import("./NeighborhoodGreeneryMap.vue"));
 const hovering = ref(false);
 const focused = ref(false);
+const isEveningPanel = computed(() => Boolean(props.fact.eveningService && props.fact.kind !== "eveningFrequency"));
+const showEveningPanel = computed(() => isEveningPanel.value && (props.open || hovering.value || focused.value));
+const departureTarget = computed(() => factLastDepartureTarget(props.fact));
+const chateletLegs = computed(() => chateletDepartureLegs(props.fact));
+const chateletDepartures = ref<{ lineLabel: string; stationName: string; destinationName: string; seconds: number }[]>([]);
+const connectionTarget = computed(() => factLastDepartureConnection(props.fact));
+const connectionDeparture = ref<Awaited<ReturnType<typeof fetchNeighborhoodGtfsLastDeparture>>>();
+const factCalendar = inject(factTimetableCalendarKey, undefined);
+const departureDate = computed(() => factCalendar?.date.value ?? getGtfsServiceDate());
+const departureKey = computed(() => {
+  const target = departureTarget.value;
+  return target && factCalendar?.ready.value !== false
+    ? JSON.stringify([target.lineId, target.stationId, target.destinationId, connectionTarget.value, chateletLegs.value, departureDate.value, factCalendar?.version.value]) : "";
+});
+const departure = ref<Awaited<ReturnType<typeof fetchNeighborhoodGtfsLastDeparture>>>();
+const departureStatus = ref<"idle" | "loading" | "ready" | "missing">("idle");
+let departureRequest: AbortController | undefined;
+watch([departureKey, () => Boolean(props.open || hovering.value || focused.value)], ([key, active], previous) => {
+  if (key !== previous?.[0]) {
+    departureRequest?.abort();
+    departureStatus.value = "idle";
+    departure.value = undefined;
+    connectionDeparture.value = undefined;
+    chateletDepartures.value = [];
+  }
+  const target = departureTarget.value;
+  if (!key || !active || !target || departureStatus.value !== "idle") return;
+  const controller = new AbortController();
+  departureRequest = controller;
+  departureStatus.value = "loading";
+  const date = departureDate.value;
+  const connection = connectionTarget.value;
+  const legs = chateletLegs.value;
+  void (async () => {
+    const options = { serviceDate: date, signal: controller.signal };
+    if (legs) {
+      const departures: typeof chateletDepartures.value = [];
+      let nextDeparture: Awaited<ReturnType<typeof fetchNeighborhoodGtfsLastDeparture>>;
+      for (let index = legs.length - 1; index >= 0; index--) {
+        controller.signal.throwIfAborted();
+        const leg = legs[index]!;
+        const onward = legs[index + 1];
+        if (!nextDeparture || !onward) {
+          nextDeparture = await fetchNeighborhoodGtfsLastDeparture(leg.lineId, leg.stationId, leg.destinationId, options);
+        } else {
+          const deadline = nextDeparture.seconds;
+          const alternates = await loadDocumentedAlternateTransfers(leg.destinationId, onward.stationId, controller.signal)
+            .catch(() => []);
+          controller.signal.throwIfAborted();
+          const transfers = [{ stationId: leg.destinationId, seconds: leg.transferSeconds }, ...alternates];
+          const candidates = await Promise.all(transfers.map(transfer =>
+            fetchNeighborhoodGtfsLastDeparture(leg.lineId, leg.stationId, transfer.stationId,
+              { ...options, arriveBy: deadline - transfer.seconds })));
+          nextDeparture = candidates.reduce<typeof departure.value>((best, candidate) =>
+            candidate && (!best || candidate.seconds > best.seconds) ? candidate : best, undefined);
+        }
+        if (!nextDeparture) return;
+        departures.unshift({ ...leg, seconds: nextDeparture.seconds });
+      }
+      controller.signal.throwIfAborted();
+      chateletDepartures.value = departures;
+      return nextDeparture;
+    }
+    const onward = connection && await fetchNeighborhoodGtfsLastDeparture(connection.lineId, connection.stationId, undefined, options);
+    controller.signal.throwIfAborted();
+    connectionDeparture.value = onward;
+    if (connection && !onward) return undefined;
+    return fetchNeighborhoodGtfsLastDeparture(target.lineId, target.stationId, target.destinationId,
+      onward && connection ? { ...options, arriveBy: onward.seconds - connection.walkingSeconds } : options);
+  })().then(result => {
+    if (controller.signal.aborted) return;
+    departure.value = result;
+    departureStatus.value = result ? "ready" : "missing";
+  }, () => { if (!controller.signal.aborted) departureStatus.value = "missing"; });
+}, { immediate: true });
 let hoverTimer: ReturnType<typeof setTimeout> | undefined;
 function enterGreenery(event: PointerEvent) {
-  if (!props.fact.greenMap || event.pointerType === "touch") return;
+  escapeDismissed.value = false;
+  if ((!props.fact.greenMap && !departureTarget.value && !isEveningPanel.value) || event.pointerType === "touch") return;
   if (hoverTimer) clearTimeout(hoverTimer);
   hovering.value = true;
 }
@@ -48,7 +143,15 @@ function focusGreenery(event: FocusEvent) {
 function blurGreenery(event: FocusEvent) {
   if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) focused.value = false;
 }
-onBeforeUnmount(() => { if (hoverTimer) clearTimeout(hoverTimer); });
+onBeforeUnmount(() => {
+  if (hoverTimer) clearTimeout(hoverTimer);
+  departureRequest?.abort();
+  if (typeof window !== "undefined") {
+    window.removeEventListener("resize", updateEveningPanelPosition);
+    window.removeEventListener("scroll", updateEveningPanelPosition, true);
+    window.removeEventListener("pointerdown", closeEveningPanelOnOutsidePointer, true);
+  }
+});
 const cinemaSize = computed(() => {
   const values = props.fact.tooltipValues;
   if (props.fact.family !== "cinema" || typeof values?.area !== "number") return undefined;
@@ -83,6 +186,8 @@ const hasEstimatedWalking = computed(() => (props.fact.travel?.routes?.map(route
   .some(journey => summarizeNearbyStationAccess(journey).walkingEstimated));
 const hasGtfsJourney = computed(() => props.fact.travel?.journey.source === "gtfs"
   || props.fact.travel?.routes?.some(route => route.journey.source === "gtfs"));
+const sourceLabel = computed(() => props.fact.evidence.sourceName?.trim()
+  || (props.fact.evidence.sourceKey ? t(props.fact.evidence.sourceKey) : ""));
 
 type StructuralLine = NonNullable<NeighborhoodFact["transportLines"]>[number];
 const structuralModeKeys = {
@@ -109,8 +214,10 @@ function lineIcon(line: StructuralLine) {
       color: line.color || undefined, textColor: line.textColor || undefined }) };
 }
 
-function lastServiceTime(seconds: number): string {
-  return `${formatServiceTime(seconds)}${seconds >= 86400 ? ` ${t("nearbyStations.neighborhoodScore.nextServiceDay")}` : ""}`;
+function lastServiceTime(seconds: number, precise = false): string {
+  const remainder = Math.floor(seconds % 60);
+  const time = `${formatServiceTime(seconds)}${precise && remainder ? `:${String(remainder).padStart(2, "0")}` : ""}`;
+  return `${time}${seconds >= 86400 ? ` ${t("nearbyStations.neighborhoodScore.nextServiceDay")}` : ""}`;
 }
 
 const transportModes: readonly ServiceQualityMode[] = ["METRO", "RER", "TRAIN", "TRAM"];
@@ -140,8 +247,70 @@ function proofKey(proof: NeighborhoodFact["evidence"]["proof"]): TranslationKey 
 }
 
 function toggle(): void {
+  escapeDismissed.value = false;
   emit("toggle");
 }
+
+function updateEveningPanelPosition(): void {
+  if (!showEveningPanel.value || !triggerElement.value || typeof window === "undefined") {
+    eveningPanelStyle.value = undefined;
+    return;
+  }
+  const bounds = triggerElement.value.getBoundingClientRect();
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  const bottomInset = Math.min(96, Math.max(72, viewportHeight * 0.12));
+  const width = Math.max(180, Math.min(440, viewportWidth - 24));
+  const maxHeight = Math.max(120, Math.min(560, viewportHeight - bottomInset - 24));
+  const below = viewportHeight - bounds.bottom - bottomInset;
+  const above = bounds.top - 20;
+  const placeAbove = below < Math.min(360, maxHeight) && above > below;
+  const availableHeight = Math.max(120, Math.min(maxHeight, placeAbove ? above : below));
+  const left = Math.min(Math.max(12, bounds.left), Math.max(12, viewportWidth - width - 12));
+  const unclampedTop = placeAbove ? bounds.top - availableHeight - 8 : bounds.bottom + 8;
+  const top = Math.min(Math.max(12, unclampedTop), Math.max(12, viewportHeight - availableHeight - 12));
+  eveningPanelStyle.value = {
+    position: "fixed",
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${width}px`,
+    maxWidth: "none",
+    maxHeight: `${availableHeight}px`,
+    boxSizing: "border-box",
+    overflowY: "auto",
+  };
+}
+
+function closeEveningPanelWithEscape(event: KeyboardEvent): void {
+  if (event.key !== "Escape" || !isEveningPanel.value) return;
+  event.preventDefault();
+  event.stopPropagation();
+  escapeDismissed.value = true;
+  if (props.open) emit("toggle");
+  void nextTick(() => triggerElement.value?.focus());
+}
+
+function closeEveningPanelOnOutsidePointer(event: PointerEvent): void {
+  if (!props.open || !isEveningPanel.value || !factRoot.value
+    || factRoot.value.contains(event.target as Node | null)) return;
+  emit("toggle");
+}
+
+watch(showEveningPanel, async visible => {
+  if (typeof window === "undefined") return;
+  if (visible) {
+    await nextTick();
+    updateEveningPanelPosition();
+    window.addEventListener("resize", updateEveningPanelPosition);
+    window.addEventListener("scroll", updateEveningPanelPosition, true);
+    window.addEventListener("pointerdown", closeEveningPanelOnOutsidePointer, true);
+  } else {
+    eveningPanelStyle.value = undefined;
+    window.removeEventListener("resize", updateEveningPanelPosition);
+    window.removeEventListener("scroll", updateEveningPanelPosition, true);
+    window.removeEventListener("pointerdown", closeEveningPanelOnOutsidePointer, true);
+  }
+}, { flush: "post", immediate: true });
 
 function factLabel(): string {
   return props.fact.label ?? (props.fact.labelKey ? t(props.fact.labelKey, transportSectionValues(props.fact, props.fact.labelValues, t)) : "");
@@ -223,21 +392,31 @@ function geographyLabel(): string {
 
 <template>
   <div
+    ref="factRoot"
     class="nearby-neighborhood-score-fact"
     @pointerenter="enterGreenery"
     @pointerleave="leaveGreenery"
     @focusin="focusGreenery"
     @focusout="blurGreenery"
+    @keydown="closeEveningPanelWithEscape"
     :class="[
       `nearby-neighborhood-score-fact--${fact.polarity}`,
-      { 'nearby-neighborhood-score-fact--open': open, 'nearby-neighborhood-score-fact--map-preview': fact.greenMap && (hovering || focused) },
+      {
+        'nearby-neighborhood-score-fact--open': open,
+        'nearby-neighborhood-score-fact--map-preview': fact.greenMap && (hovering || focused),
+        'nearby-neighborhood-score-fact--service': isEveningPanel,
+        'nearby-neighborhood-score-fact--service-dismissed': isEveningPanel && escapeDismissed,
+      },
     ]"
   >
     <button
+      ref="triggerElement"
       class="nearby-neighborhood-score-fact__trigger"
       type="button"
-      :aria-describedby="`neighborhood-score-fact-${fact.id}`"
-      :aria-expanded="open"
+      :aria-describedby="isEveningPanel ? undefined : `neighborhood-score-fact-${fact.id}`"
+      :aria-controls="isEveningPanel ? `neighborhood-score-fact-${fact.id}` : undefined"
+      :aria-haspopup="isEveningPanel ? 'dialog' : undefined"
+      :aria-expanded="isEveningPanel ? (open || hovering || focused) : open"
       @click="toggle"
     >
       <span
@@ -262,8 +441,13 @@ function geographyLabel(): string {
     <div
       :id="`neighborhood-score-fact-${fact.id}`"
       class="nearby-neighborhood-score-fact__tooltip"
-      :class="{ 'nearby-neighborhood-score-fact__tooltip--market': marketTooltip }"
-      role="tooltip"
+      :class="{
+        'nearby-neighborhood-score-fact__tooltip--market': marketTooltip,
+        'nearby-neighborhood-score-fact__tooltip--service': isEveningPanel,
+      }"
+      :style="isEveningPanel ? eveningPanelStyle : undefined"
+      :role="isEveningPanel ? 'dialog' : 'tooltip'"
+      :aria-label="isEveningPanel ? factLabel() : undefined"
     >
       <div v-if="marketTooltip" class="nearby-neighborhood-score-fact__market" data-testid="food-market-tooltip">
         <p v-if="marketTooltip.minutes !== '—'" class="nearby-neighborhood-score-fact__market-walk">
@@ -298,7 +482,43 @@ function geographyLabel(): string {
           <div v-if="marketTooltip.traders !== '—'"><dt>{{ t("nearbyStations.neighborhoodScore.venueAnalysis.traders") }}</dt><dd>{{ marketTooltip.traders }}</dd></div>
         </dl>
       </div>
-      <strong v-else>{{ factTooltip() }}</strong>
+      <strong v-else-if="!isEveningPanel">{{ factTooltip() }}</strong>
+      <button v-if="fact.frequencyTimetable" type="button" class="nearby-fact-frequency-action"
+        aria-haspopup="dialog" @click.stop="openFrequencyTimetable">
+        {{ t("nearbyStations.neighborhoodScore.allFrequencies") }}
+      </button>
+      <section v-if="departureTarget" class="nearby-fact-departure" data-testid="fact-last-departure">
+        <h4>{{ t(connectionTarget || (chateletLegs?.length ?? 0) > 1 ? "nearbyStations.neighborhoodScore.factLastDeparture.connection" : "nearbyStations.neighborhoodScore.factLastDeparture.title") }}</h4>
+        <div v-for="(leg, index) in chateletDepartures" :key="index" class="nearby-fact-departure__row">
+          <div>
+            <strong>{{ leg.lineLabel }} · {{ leg.stationName }}</strong>
+            <span>{{ t("nearbyStations.neighborhoodScore.factLastDeparture.direction", { station: leg.destinationName }) }}</span>
+          </div>
+          <span class="nearby-fact-departure__time">{{ lastServiceTime(leg.seconds, true) }}</span>
+        </div>
+        <div v-if="!chateletLegs" class="nearby-fact-departure__row">
+          <div>
+            <strong>{{ departureTarget.lineLabel }} · {{ departureTarget.stationName }}</strong>
+            <span v-if="departureTarget.destinationName || departure?.destinationName">
+              {{ t("nearbyStations.neighborhoodScore.factLastDeparture.direction", {
+                station: departureTarget.destinationName ?? departure?.destinationName ?? "",
+              }) }}
+            </span>
+          </div>
+          <span v-if="departure" class="nearby-fact-departure__time">{{ lastServiceTime(departure.seconds, true) }}</span>
+        </div>
+        <div v-if="connectionTarget && connectionDeparture" class="nearby-fact-departure__row">
+          <div>
+            <strong>{{ connectionTarget.lineLabel }} · {{ connectionTarget.stationName }}</strong>
+            <span v-if="connectionDeparture.destinationName">{{ t("nearbyStations.neighborhoodScore.factLastDeparture.direction", { station: connectionDeparture.destinationName }) }}</span>
+          </div>
+          <span class="nearby-fact-departure__time">{{ lastServiceTime(connectionDeparture.seconds, true) }}</span>
+        </div>
+        <small v-if="departure || connectionDeparture">{{ t("nearbyStations.neighborhoodScore.factLastDeparture.serviceDate", { date: eveningDay(departureDate) }) }}</small>
+        <small v-if="connectionDeparture && departureStatus === 'missing'" role="status">{{ t("nearbyStations.neighborhoodScore.factLastDeparture.missed") }}</small>
+        <small v-else-if="departureStatus === 'missing'" role="status">{{ t("nearbyStations.neighborhoodScore.lastServiceUnavailable") }}</small>
+        <small v-else-if="departureStatus !== 'ready'" role="status">{{ t("nearbyStations.neighborhoodScore.factLastDeparture.loading") }}</small>
+      </section>
       <p v-if="fact.kind === 'remarkableGarden' && fact.tooltipValues?.km !== undefined">
         {{ t("nearbyStations.neighborhoodScore.natureRules.gardenNetwork", fact.tooltipValues) }}
       </p>
@@ -344,6 +564,22 @@ function geographyLabel(): string {
           </li>
         </ul>
       </section>
+      <section v-if="fact.eveningService && fact.kind === 'eveningFrequency'" class="nearby-neighborhood-score-fact__transport-lines" data-testid="evening-service-detail">
+        <div class="nearby-neighborhood-score-fact__line-detail">
+          <LineIconBadge :line="lineIcon(fact.eveningService.line)" compact eager />
+          <span>{{ fact.eveningService.station.name }}<small v-if="fact.eveningService.branch"> · {{ fact.eveningService.branch }}</small></span>
+        </div>
+        <ul>
+          <li v-for="entry in fact.eveningService.service?.lowCadence" :key="`${entry.weekday}:${entry.direction}:${entry.from}`">
+            {{ t("nearbyStations.neighborhoodScore.eveningService.return", {
+              day: eveningWeekday(entry.weekday), from: entry.from, station: fact.eveningService.station.name,
+              minutes: n(entry.medianSeconds! / 60, { maximumFractionDigits: 1 }),
+            }) }}
+          </li>
+        </ul>
+      </section>
+      <EveningServicePanel v-else-if="fact.eveningService" :observation="fact.eveningService"
+        :line-icon="lineIcon(fact.eveningService.line)" :kind="fact.kind" :polarity="fact.polarity" />
       <section
         v-if="transportReliabilityGroups.length"
         class="nearby-neighborhood-score-fact__transport-lines"
@@ -404,8 +640,13 @@ function geographyLabel(): string {
             :journey="route.journey"
             :hide-transit-duration="fact.kind === 'noctilienAtNight'"
           />
-          <span v-if="route.direction" class="nearby-neighborhood-score-fact__travel-direction">
-            {{ route.direction }}
+          <span v-if="route.direction || route.passengerAccess" class="nearby-neighborhood-score-fact__travel-direction">
+            <template v-if="fact.kind === 'airportAccess'">
+              <template v-if="route.direction">{{ t('nearbyStations.neighborhoodScore.airports.arrival', { stop: route.direction }) }}</template>
+              <template v-if="route.direction && route.passengerAccess"> · </template>
+              <template v-if="route.passengerAccess">{{ t('nearbyStations.neighborhoodScore.airports.access', { access: route.passengerAccess }) }}</template>
+            </template>
+            <template v-else>{{ route.direction }}</template>
           </span>
         </div>
       </div>
@@ -419,14 +660,23 @@ function geographyLabel(): string {
           </li>
         </ul>
       </div>
-      <dl>
+      <component :is="isEveningPanel ? 'details' : 'div'" class="nearby-neighborhood-score-fact__methodology">
+        <summary v-if="isEveningPanel" class="nearby-neighborhood-score-fact__methodology-summary">
+          {{ t("nearbyStations.neighborhoodScore.eveningService.methodology") }}
+          <ChevronDown :size="15" aria-hidden="true" />
+        </summary>
+        <dl>
+        <div v-if="fact.eveningService?.service?.datasetVersion">
+          <dt>{{ t("nearbyStations.neighborhoodScore.eveningService.datasetVersion") }}</dt>
+          <dd>{{ fact.eveningService.service.datasetVersion }}</dd>
+        </div>
         <div>
           <dt>{{ t("nearbyStations.neighborhoodScore.evidence.sourceLabel") }}</dt>
           <dd>
             <template v-if="hasGtfsJourney">{{ t("nearbyStations.neighborhoodScore.sources.gtfsJourneys") }}</template>
-            <a v-if="fact.evidence.sourceUrl && (marketTooltip || !hasGtfsJourney)" :href="fact.evidence.sourceUrl" target="_blank" rel="noopener noreferrer"><template v-if="hasGtfsJourney"> · </template>{{ fact.evidence.sourceName }}</a>
-            <template v-else-if="!hasGtfsJourney">{{ fact.evidence.sourceName ?? (fact.evidence.sourceKey ? t(fact.evidence.sourceKey) : "—") }}</template>
-            <small v-if="fact.evidence.licence"> · {{ fact.evidence.licence }}</small>
+            <a v-if="fact.evidence.sourceUrl && sourceLabel && (marketTooltip || !hasGtfsJourney)" :href="fact.evidence.sourceUrl" target="_blank" rel="noopener noreferrer"><template v-if="hasGtfsJourney"> · </template>{{ sourceLabel }}</a>
+            <template v-else-if="!hasGtfsJourney">{{ sourceLabel || "—" }}</template>
+            <small v-if="fact.evidence.licence"><template v-if="sourceLabel"> · </template>{{ fact.evidence.licence }}</small>
           </dd>
         </div>
         <div>
@@ -452,7 +702,8 @@ function geographyLabel(): string {
           <dt>{{ t("nearbyStations.neighborhoodScore.evidence.freshnessLabel") }}</dt>
           <dd>{{ t("nearbyStations.neighborhoodScore.evidence.loadedAt", { time: d(fact.evidence.observedAt, { dateStyle: "short", timeStyle: "short" }) }) }}</dd>
         </div>
-      </dl>
+        </dl>
+      </component>
       <button
         v-if="fact.action"
         type="button"
@@ -462,6 +713,15 @@ function geographyLabel(): string {
         {{ t(fact.action.labelKey) }}
       </button>
     </div>
+    <LineFrequencyTimetableModal
+      v-if="frequencyTimetableOpen && fact.frequencyTimetable"
+      :open="frequencyTimetableOpen"
+      :profile="fact.frequencyTimetable.profile"
+      :line-color="fact.frequencyTimetable.lineColor"
+      :station-id="fact.frequencyTimetable.profile.selectedStationId"
+      :context-label="String(fact.labelValues?.transport ?? '')"
+      @close="frequencyTimetableOpen = false"
+    />
   </div>
 </template>
 
@@ -485,6 +745,13 @@ function geographyLabel(): string {
 .nearby-neighborhood-score-fact:hover .nearby-neighborhood-score-fact__tooltip, .nearby-neighborhood-score-fact:focus-within .nearby-neighborhood-score-fact__tooltip, .nearby-neighborhood-score-fact--open .nearby-neighborhood-score-fact__tooltip { opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; }
 .nearby-neighborhood-score-fact--map-preview > .nearby-neighborhood-score-fact__tooltip { opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; }
 .nearby-neighborhood-score-fact__tooltip strong { color: var(--ink); display: block; font-size: .78rem; line-height: 1.35; max-width: 355px; }
+.nearby-fact-frequency-action { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.nearby-fact-departure { background: var(--surface-soft); border-radius: 8px; display: grid; gap: 5px; margin: 8px 0; padding: 8px 10px; }
+.nearby-fact-departure h4 { color: var(--ink); font-size: .73rem; margin: 0; }
+.nearby-fact-departure__row { align-items: start; display: grid; font-size: .73rem; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; }
+.nearby-fact-departure__row > div { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.nearby-fact-departure__time { color: var(--ink); font-size: .88rem; font-variant-numeric: tabular-nums; font-weight: 800; text-align: right; }
+.nearby-fact-departure small { color: var(--muted); font-size: .67rem; }
 .nearby-neighborhood-score-fact__market { font-size: .74rem; }
 .nearby-neighborhood-score-fact__cinema-size { display: flex; align-items: center; gap: 10px; margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: var(--surface-soft); }
 .nearby-neighborhood-score-fact__cinema-icon { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 8px; background: #ebe8fc; color: #5146b8; }
@@ -535,8 +802,18 @@ function geographyLabel(): string {
 .nearby-neighborhood-score-fact__market-stats small { display: block; font-weight: 500; }
 .nearby-neighborhood-score-fact__tooltip--market > dl { border-top: 1px solid #e2e6ef; padding-top: 8px; }
 .nearby-neighborhood-score-fact__tooltip--market > dl > div { column-gap: 8px; }
+.nearby-neighborhood-score-fact--service > .nearby-neighborhood-score-fact__tooltip--service { background: var(--surface, #fff); border-color: var(--border, rgba(16,35,63,.16)); box-sizing: border-box; color: var(--ink, #344054); }
+.nearby-neighborhood-score-fact--service > .nearby-neighborhood-score-fact__tooltip--service dl { gap: 7px; margin: 9px 0 2px; }
+.nearby-neighborhood-score-fact--service > .nearby-neighborhood-score-fact__tooltip--service dl > div { column-gap: 10px; grid-template-columns: minmax(90px, auto) minmax(0, 1fr); }
+.nearby-neighborhood-score-fact--service > .nearby-neighborhood-score-fact__tooltip--service dt { color: var(--muted, #667085); font-size: .69rem; }
+.nearby-neighborhood-score-fact--service > .nearby-neighborhood-score-fact__tooltip--service dd { color: var(--ink, #344054); font-size: .73rem; overflow-wrap: anywhere; }
+.nearby-neighborhood-score-fact__methodology-summary { align-items: center; color: var(--ink, #344054); cursor: pointer; display: flex; font-size: .76rem; font-weight: 700; justify-content: space-between; list-style: none; min-height: 42px; }
+.nearby-neighborhood-score-fact__methodology-summary::-webkit-details-marker { display: none; }
+.nearby-neighborhood-score-fact__methodology-summary:focus-visible { border-radius: 5px; outline: 2px solid var(--accent, #5146ff); outline-offset: 2px; }
+.nearby-neighborhood-score-fact--service-dismissed > .nearby-neighborhood-score-fact__tooltip { opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; }
 .nearby-neighborhood-score-fact__action { background: #5146ff; border: 0; border-radius: 8px; color: #fff; cursor: pointer; font: inherit; font-size: .7rem; font-weight: 850; margin-top: 10px; padding: 7px 9px; }
 .nearby-neighborhood-score-fact__action:hover, .nearby-neighborhood-score-fact__action:focus-visible { background: #4034df; outline: 2px solid rgba(81,70,255,.24); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .nearby-neighborhood-score-fact__tooltip { transition: none; } }
 @media (max-width: 680px) {
   .nearby-neighborhood-score-fact__tooltip { left: 0; max-width: calc(100vw - 42px); position: absolute; top: calc(100% + 4px); transform: none; width: calc(100vw - 42px); }
   .nearby-neighborhood-score-fact:hover .nearby-neighborhood-score-fact__tooltip, .nearby-neighborhood-score-fact:focus-within .nearby-neighborhood-score-fact__tooltip { opacity: 0; pointer-events: none; visibility: hidden; }

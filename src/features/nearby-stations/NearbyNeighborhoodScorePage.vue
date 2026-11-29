@@ -1,13 +1,17 @@
 <script setup lang="ts">
+import { isNearbyJourneyTransitSection } from "./nearbyJourneyTiming";
+import { collectVerdictPdfEmploymentHubs } from "./verdictPdfAccessModels";
+import { resolveGlobalTransportItineraryLine } from "../line-map/globalTransportItineraryGeometry";
 import { culturalPlacesWithinGreenSpace } from "./greenSpaceMapData";
-import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
+import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, provide, ref, shallowRef, watch } from "vue";
+import { factTimetableCalendarKey } from "./factLastDeparture";
 import { useRoute, useRouter } from "#imports";
 import { ArrowLeft, Download, Gauge } from "lucide-vue-next";
 import { useI18n } from "../../i18n";
 import { createNearbyDataProviders } from "../../services/nearbyDataProviders";
 import { toServerApiUrl } from "../../services/serverApi";
 import { createGtfsNeighborhoodTravelRoutesProvider } from "../../services/travelRoutes/gtfsNeighborhoodTravelRoutesProvider";
-import { fetchNeighborhoodGtfsFrequency, fetchNeighborhoodGtfsLastService } from "../../services/travelRoutes/browserNeighborhoodTimetable";
+import { fetchNeighborhoodGtfsEveningService, fetchNeighborhoodGtfsFrequency, fetchNeighborhoodGtfsLastService } from "../../services/travelRoutes/browserNeighborhoodTimetable";
 import { refreshBrowserNeighborhoodGtfsManifest } from "../../services/travelRoutes/browserNeighborhoodGtfs";
 import { useVerdictGtfsCalendar } from "../../services/travelRoutes/verdictGtfsCalendar";
 import { createNeighborhoodWalkingRoutesProvider } from "../../services/neighborhoodWalkingRoutesProvider";
@@ -15,11 +19,16 @@ import { isNeighborhoodGtfsColdStart } from "../../services/travelRoutes/neighbo
 import { beginVerdictDebugTask, isVerdictDebugEnabled, verdictDebugTimeline } from "../../services/verdictDebugTimeline";
 import type { GeocoderPoint } from "../transport-map/contracts/geocoder";
 import { fetchGpeStations } from "../transport-map/gpeStationsApi";
-import type { GlobalMapBounds } from "../transport-map/contracts/manifest";
+import type { GlobalMapBounds, GlobalMapPath } from "../transport-map/contracts/manifest";
 import { createFutureGpeProjectFilter } from "./futureGpeProjects";
 import AdressBook from "../address-book/AdressBook.vue";
 import VerdictPersonalJourneys from "./VerdictPersonalJourneys.vue";
 import { useVerdictPersonalJourneys } from "./useVerdictPersonalJourneys";
+import { useVerdictAirports } from "./useVerdictAirports";
+import { withAirportAccessFacts } from "./neighborhood/criteria/transport/airports";
+import { useVerdictLeisureHubs } from "./useVerdictLeisureHubs";
+import { canUseBrowserNeighborhoodGtfs } from "../../services/travelRoutes/browserNeighborhoodGtfs";
+import VerdictLeisureHubs from "./VerdictLeisureHubs.vue";
 import type { NeighborhoodCriterionState } from "./neighborhood/criterionRegistry";
 import { toAddressBookPoint, useAddressBook, type AddressBookEntry } from "../address-book/addressBook";
 import {
@@ -38,12 +47,16 @@ import { useNearbyWalkingRoutes } from "./useNearbyWalkingRoutes";
 import { useTravelRoutes } from "./useTravelRoutes";
 import NearbyNeighborhoodScoreCard from "./NearbyNeighborhoodScoreCard.vue";
 import VerdictPdfPreview from "./VerdictPdfPreview.vue";
+import VerdictPdfDownload from "./VerdictPdfDownload.vue";
+import { exportPdf } from "../../services/pdfExport";
 import { buildVerdictPdfReport, resolveVerdictPdfOptions, withVerdictPdfCommerceMaps, withVerdictPdfComparison, type VerdictPdfPage, type VerdictPdfReport } from "./verdictPdfReport";
 import { boundsAroundPoint, boundsForGeometries, collectVerdictHeavyAccess, createVerdictPdfTransitViewport, type VerdictPdfMapContext } from "./verdictPdfMaps";
 import { loadCityCommerceSnapshot } from "./cityCommerceSnapshot";
+import { buildNearbyCommerceModel } from "./nearbyCommerceModel";
 import { comparisonOriginKey, type VerdictScopeData } from "./neighborhood-comparison/types";
 import {
-  downloadNeighborhoodScorePdf,
+  prepareNeighborhoodScorePdf,
+  type PreparedNeighborhoodPdf,
   type NearbyRealEstatePdfState,
   type NearbyTrafficPdfState,
   type NeighborhoodScorePdfSection,
@@ -101,9 +114,25 @@ const natureFocus = computed(() => {
   const focus = queryString(route.query.focus);
   return focus?.startsWith("nature:") ? focus : undefined;
 });
+const healthFocus = computed(() => {
+  const focus = queryString(route.query.focus);
+  return focus?.startsWith("health:") ? focus : undefined;
+});
+const leisureFocus = computed(() => {
+  const focus = queryString(route.query.focus);
+  return focus?.startsWith("leisure:") ? focus : undefined;
+});
 
 function updateNatureFocus(focus?: string) {
   if (focus === natureFocus.value) return;
+  void router.replace({ query: { ...route.query, focus } });
+}
+function updateHealthFocus(focus?: string) {
+  if (focus === healthFocus.value) return;
+  void router.replace({ query: { ...route.query, focus } });
+}
+function updateLeisureFocus(focus?: string) {
+  if (focus === leisureFocus.value) return;
   void router.replace({ query: { ...route.query, focus } });
 }
 // On an opted-in page, load the view before routing saturates the local
@@ -111,8 +140,8 @@ function updateNatureFocus(focus?: string) {
 watch(showJourneyPreview, (on) => {
   if (on && initialOrigin) void loadJourneyPreview().catch(() => {});
 }, { immediate: true });
-const verdictScope = ref<"neighborhood" | "rest">(!natureFocus.value && queryString(route.query.compare) === "1" ? "rest" : "neighborhood");
-watch(natureFocus, focus => { if (focus) verdictScope.value = "neighborhood"; });
+const verdictScope = ref<"neighborhood" | "rest">(!natureFocus.value && !healthFocus.value && !leisureFocus.value && queryString(route.query.compare) === "1" ? "rest" : "neighborhood");
+watch([natureFocus, healthFocus, leisureFocus], ([nature, health, leisure]) => { if (nature || health || leisure) verdictScope.value = "neighborhood"; });
 const verdictScopes = ["neighborhood", "rest"] as const;
 
 function moveScopeTab(event: KeyboardEvent) {
@@ -149,6 +178,7 @@ watch([dayDepartureTime, nightDepartureTime], () => { referenceNow.value = new D
 const requestedDay = computed(() => getNearbyParisJourneyDateTimeAtTime(dayDepartureTime.value, "workday", referenceNow.value));
 const requestedNight = computed(() => getNearbyParisJourneyDateTimeAtTime(nightDepartureTime.value, "any-day", referenceNow.value));
 const calendar = useVerdictGtfsCalendar(requestedDay, requestedNight);
+provide(factTimetableCalendarKey, { date: calendar.timetable, version: calendar.version, ready: calendar.ready });
 const { day: journeyDateTime, night: nightJourneyDateTime } = calendar;
 const transportBootstrapping = computed(() => nearby.isScanning.value || !calendar.ready.value);
 let gtfsRoutes = createGtfsNeighborhoodTravelRoutesProvider();
@@ -197,6 +227,7 @@ const journeyProvider = {
   findJourneys: routeComposer.probeJourneys,
 };
 const walkingRouteProvider = createNeighborhoodWalkingRoutesProvider();
+watch(() => comparisonOriginKey(nearby.selectedPlace.value), () => nearbyWalking.clear(), { flush: "sync" });
 const heavy = useNearbyHeavyTransports({
   origin: nearby.selectedPlace,
   network: nearby.transportMapNetwork,
@@ -223,10 +254,22 @@ const personalJourneys = useVerdictPersonalJourneys({
   origin: nearby.selectedPlace, datetime: journeyDateTime, provider: nearbyDataProviders.travelRoutes,
   gtfsVersion: calendar.version, calendarReady: calendar.ready,
 });
+const airports = useVerdictAirports({
+  origin: nearby.selectedPlace, datetime: journeyDateTime, provider: nearbyDataProviders.travelRoutes,
+  gtfsVersion: calendar.version, calendarReady: calendar.ready,
+  historical: computed(() => journeyDateTime.value !== requestedDay.value),
+});
+const leisureHubs = useVerdictLeisureHubs({
+  origin: nearby.selectedPlace, datetime: journeyDateTime, provider: journeyProvider,
+  createServerProvider: canUseBrowserNeighborhoodGtfs() ? () => createGtfsNeighborhoodTravelRoutesProvider({ runtime: "server" }) : undefined,
+  gtfsVersion: calendar.version, calendarReady: calendar.ready,
+  historical: computed(() => journeyDateTime.value !== requestedDay.value),
+});
 const score = useNearbyNeighborhoodScore({
   personalJourneys: personalJourneys.rows,
   fetchFrequency: fetchNeighborhoodGtfsFrequency,
   fetchLastService: fetchNeighborhoodGtfsLastService,
+  fetchEveningService: fetchNeighborhoodGtfsEveningService,
   journeySource: "gtfs",
   documentaryFirst: true,
   walkingPolicy: "ors-only",
@@ -261,6 +304,9 @@ const score = useNearbyNeighborhoodScore({
 });
 watch(natureFocus, focus => score.prepareGreenSpaces?.(focus), { immediate: true });
 const journeyPreview = computed(() => showJourneyPreview.value ? score.journeyPreview?.value : undefined);
+const transportFocusRun = computed(() => score.journeyPreview?.value);
+const transportFocusOpen = ref(false);
+const transportFocusId = ref<string>();
 const natureTransit = computed(() => ({
   probeJourneys: routeComposer.probeJourneys,
   datetime: journeyDateTime.value,
@@ -315,12 +361,12 @@ const criteriaWithPersonalJourneys = computed<NeighborhoodCriterionState[]>(() =
       ? { ...dataset, status: "stale" as const } : dataset),
 }));
 // The dedicated rows retain edit/delete controls even for unavailable journeys.
-const cardResult = computed(() => ({ ...score.result.value, categories: score.result.value.categories?.map(category => category.id !== "transport" ? category : {
+const cardResult = computed(() => withAirportAccessFacts({ ...score.result.value, categories: score.result.value.categories?.map(category => category.id !== "transport" ? category : {
   ...category,
   positiveFacts: category.positiveFacts.filter(fact => !fact.family.startsWith("personal-journey:")),
   negativeFacts: category.negativeFacts.filter(fact => !fact.family.startsWith("personal-journey:")),
   neutralFacts: category.neutralFacts.filter(fact => !fact.family.startsWith("personal-journey:")),
-}) }));
+}) ?? [] }, airports.facts.value));
 
 // Use the complete official GPE catalog for transit routing. The point verdict
 // only includes a small pedestrian-search radius, which misses stations that
@@ -375,12 +421,13 @@ watch(
   () => [
     nearby.selectedPlace.value?.lon,
     nearby.selectedPlace.value?.lat,
+    score.placesLoaded?.value ?? score.places.value.length > 0,
     score.places.value.map((place) => place.id).join(","),
   ] as const,
   () => {
     const origin = nearby.selectedPlace.value;
     const places = selectWalkingPlaces(score.places.value);
-    if (origin && places.length > 0) {
+    if (origin && places.length && (score.placesLoaded?.value ?? true)) {
       void nearbyWalking.loadPlaceMetricsForGroup(origin, places, "neighborhood-score");
     }
   },
@@ -405,14 +452,14 @@ const directoryUrl = computed(() => {
 const addressBookOpen = ref(false);
 type ScoreRetrySource = "stations" | "places" | "routes" | "verdict" | "timetables" | "walking" | "heavy" | "service-quality" | "coverage" | "satisfaction";
 const realEstateExportLoading = ref(Boolean(initialOrigin));
-const realEstatePdfSection = ref<NeighborhoodScorePdfSection>();
+const realEstatePdfReport = shallowRef<NearbyRealEstatePdfState["report"]>();
 const realEstateMarket = ref<NearbyRealEstatePdfState["market"]>();
 const trafficExportLoading = ref(false);
 const trafficPdfSection = ref<NeighborhoodScorePdfSection>();
 
 function updateRealEstateExportState(state: NearbyRealEstatePdfState): void {
   realEstateExportLoading.value = state.loading;
-  realEstatePdfSection.value = state.section;
+  realEstatePdfReport.value = state.report;
   realEstateMarket.value = state.market;
 }
 
@@ -440,14 +487,72 @@ const exportReady = computed(() => Boolean(initialOrigin
   && score.criteria.value.every(criterion => criterion.status !== "loading"
     && criterion.datasets.every(dataset => dataset.status !== "loading"))));
 const exportingPdf = ref(false);
-const pdfExportStatus = ref<"saved" | "cancelled" | "downloaded" | "error">();
+const pdfExportStatus = ref<"saved" | "cancelled" | "downloaded" | "generation-error" | "error">();
 const pdfPreviewEnabled = computed(() => import.meta.dev === true && Object.prototype.hasOwnProperty.call(route.query, "pdf"));
 const captureReport = shallowRef<VerdictPdfReport>();
 const pdfCapture = ref<InstanceType<typeof VerdictPdfPreview>>();
-const pdfLifetime = new AbortController();
-onUnmounted(() => pdfLifetime.abort());
+const pdfPreviewLifetime = new AbortController();
+onUnmounted(() => pdfPreviewLifetime.abort());
+type PdfSession = {
+  controller: AbortController;
+  fileName: string;
+  document?: PreparedNeighborhoodPdf;
+  phase: "ready" | "saving" | "manual" | "finished";
+  allowRecovery: boolean;
+};
+const pdfSession = shallowRef<PdfSession>();
+
+function dismissPdf() {
+  pdfSession.value?.controller.abort();
+  pdfSession.value = undefined;
+}
+onUnmounted(dismissPdf);
 const scopeData = shallowRef<VerdictScopeData>();
 const comparisonOrigin = computed(() => nearby.selectedPlace.value ?? initialOrigin);
+const leisureOriginAddressBookEntry = computed(() => {
+  const origin = comparisonOrigin.value;
+  if (!origin) return undefined;
+  return addressBook.entries.value.find(entry => entry.id === origin.id)
+    ?? addressBook.entries.value.find(entry => Math.abs(entry.lon - origin.lon) < 0.0001 && Math.abs(entry.lat - origin.lat) < 0.0001);
+});
+const leisureRoutePaths = shallowRef<GlobalMapPath[]>([]);
+const leisurePathRequests = new Map<string, Promise<GlobalMapPath[]>>();
+let leisurePathGeneration = 0;
+watch(() => nearby.transportMapNetwork.value, () => {
+  leisurePathGeneration += 1;
+  leisurePathRequests.clear();
+  leisureRoutePaths.value = [];
+});
+
+function prepareLeisureJourneyGeometry(id: string): void {
+  const row = [...leisureHubs.rows.value, ...leisureHubs.additionalRows.value].find(place => place.hub.id === id);
+  const network = nearby.transportMapNetwork.value;
+  if (row?.transit.status !== "ready" || row.transit.journey.source !== "gtfs" || !network) return;
+  const lineIds = new Set(row.transit.journey.sections.filter(isNearbyJourneyTransitSection).flatMap(section => {
+    const line = (section.lineId && network.linesById.get("line:" + section.lineId))
+      || resolveGlobalTransportItineraryLine(section, network.lines);
+    return line ? [line.id] : [];
+  }));
+  if (!lineIds.size) return;
+  const generation = leisurePathGeneration;
+  void Promise.all([...lineIds].map(lineId => {
+    let request = leisurePathRequests.get(lineId);
+    if (!request) {
+      request = nearby.loadJourneyDetailPaths(lineId).catch(error => {
+        leisurePathRequests.delete(lineId);
+        throw error;
+      });
+      leisurePathRequests.set(lineId, request);
+    }
+    return request.catch(() => []);
+  })).then(groups => {
+    if (generation !== leisurePathGeneration) return;
+    const pathsById = new Map(leisureRoutePaths.value.map(path => [path.id, path]));
+    for (const path of groups.flat()) pathsById.set(path.id, path);
+    leisureRoutePaths.value = [...pathsById.values()];
+  });
+}
+
 const reportScope = computed(() => scopeData.value?.originKey === comparisonOriginKey(comparisonOrigin.value) ? scopeData.value : undefined);
 const reportNetwork = computed(() => nearby.isScanning.value || nearby.error.value ? undefined : nearby.transportMapNetwork.value);
 const pdfOptions = computed(() => resolveVerdictPdfOptions(nearby.clusterGroupingDistanceMeters ? {
@@ -461,17 +566,31 @@ let pdfTransitGeneration = 1_000_000;
 const pdfCommerceState = shallowRef<{ key: string; commerce: NonNullable<VerdictPdfMapContext["commerce"]> }>();
 let pdfCommerceLoadingKey = "";
 let pdfCommerceLoading: Promise<NonNullable<VerdictPdfMapContext["commerce"]>> | undefined;
+const pdfEmploymentLineIds = computed(() => {
+  const network = reportNetwork.value;
+  if (!network) return [];
+  return [...new Set(collectVerdictPdfEmploymentHubs(cardResult.value).flatMap(hub =>
+    (hub.journey?.sections ?? []).filter(isNearbyJourneyTransitSection).flatMap(section => {
+      const line = (section.lineId && network.linesById.get("line:" + section.lineId))
+        || resolveGlobalTransportItineraryLine(section, network.lines);
+      return line ? [line.id] : [];
+    })))].sort();
+});
 const pdfTransitKey = computed(() => {
   const codes = reportScope.value?.geography?.neighborhoods.map(area => area.codeIris).sort().join(",") ?? "pending";
-  return `${comparisonOriginKey(comparisonOrigin.value)}|${codes}|${reportNetwork.value ? "network-ready" : "network-pending"}`;
+  return `${comparisonOriginKey(comparisonOrigin.value)}|${codes}|${reportNetwork.value ? "network-ready" : "network-pending"}|${pdfEmploymentLineIds.value.join(",")}`;
 });
 const pdfCommerceKey = computed(() => comparisonOriginKey(comparisonOrigin.value));
-watch(pdfCommerceKey, () => { pdfExportStatus.value = undefined; });
+watch([pdfCommerceKey, journeyDateTime, nightJourneyDateTime], () => {
+  dismissPdf();
+  pdfExportStatus.value = undefined;
+}, { flush: "sync" });
 const pdfExportMessage = computed(() => {
   const keys = {
     saved: "nearbyStations.neighborhoodScore.exportPdfSaved",
     cancelled: "nearbyStations.neighborhoodScore.exportPdfCancelled",
     downloaded: "nearbyStations.neighborhoodScore.exportPdfDownloaded",
+    "generation-error": "nearbyStations.neighborhoodScore.exportPreview.generationError",
     error: "nearbyStations.neighborhoodScore.exportPdfError",
   } as const;
   return pdfExportStatus.value ? t(keys[pdfExportStatus.value]) : "";
@@ -542,15 +661,26 @@ const scoreError = computed(() => {
   return score.error.value ? t("nearbyStations.neighborhoodScore.partialError") : undefined;
 });
 
-function createPdfReport(): VerdictPdfReport {
+function createPdfReport(result = cardResult.value): VerdictPdfReport {
+  const currentOrigin = comparisonOrigin.value;
+  const loadedRealEstate = realEstatePdfReport.value;
+  const reportOriginMatches = Boolean(currentOrigin && loadedRealEstate?.origin
+    && loadedRealEstate.origin.lon === currentOrigin.lon && loadedRealEstate.origin.lat === currentOrigin.lat);
   return buildVerdictPdfReport({
     locale: locale.value,
-    result: score.result.value,
+    result,
     location: originLabel.value,
-    city: comparisonOrigin.value?.city,
+    city: currentOrigin?.city,
+    origin: currentOrigin ? { lon: currentOrigin.lon, lat: currentOrigin.lat } : undefined,
+    greenSpaceJourneys: score.greenSpaceJourneys?.value,
+    healthWalkingRoutes: nearbyWalking.placeRoutes.value,
+    realEstate: reportOriginMatches ? loadedRealEstate : undefined,
+    gtfsReference: t("nearbyStations.neighborhoodScore.gtfsJourneyReference", {
+      dayTime: dayDepartureTime.value, nightTime: nightDepartureTime.value,
+    }),
     gtfsWarning: gtfsWarning.value,
     partialError: failedSource.value && failedSource.value !== "coverage" ? scoreError.value : undefined,
-    annexes: [trafficPdfSection.value, realEstatePdfSection.value],
+    annexes: [trafficPdfSection.value],
     options: pdfOptions.value,
   });
 }
@@ -583,10 +713,9 @@ async function ensurePdfTransit(signal: AbortSignal, waitForScope = true): Promi
       createVerdictPdfTransitViewport(localBounds, ++pdfTransitGeneration, 16),
     );
     signal.throwIfAborted();
-    const railIds = [...new Set(city.paths.map(path => path.lineId)
-      .filter(id => network.linesById.get(id)?.mode === "RER"))];
-    const detailedRailPaths = (await Promise.all(railIds.map(id =>
-      nearby.loadJourneyDetailPaths(id).catch(() => [])))).flat();
+    const lineIds = new Set(pdfEmploymentLineIds.value);
+    for (const path of city.paths) if (network.linesById.get(path.lineId)?.mode === "RER") lineIds.add(path.lineId);
+    const detailedRailPaths = (await Promise.all([...lineIds].map(id => nearby.loadJourneyDetailPaths(id).catch(() => [])))).flat();
     signal.throwIfAborted();
     return {
       detailedRailPaths,
@@ -613,7 +742,7 @@ async function ensurePdfTransit(signal: AbortSignal, waitForScope = true): Promi
 async function ensurePdfCommerce(signal: AbortSignal): Promise<NonNullable<VerdictPdfMapContext["commerce"]>> {
   signal.throwIfAborted();
   const key = pdfCommerceKey.value;
-  if (pdfCommerceState.value?.key === key) return pdfCommerceState.value.commerce;
+  if (pdfCommerceState.value?.key === key && pdfCommerceState.value.commerce.status === "ready") return pdfCommerceState.value.commerce;
   if (pdfCommerceLoading && pdfCommerceLoadingKey === key) return pdfCommerceLoading;
   const origin = comparisonOrigin.value;
   pdfCommerceLoadingKey = key;
@@ -641,11 +770,21 @@ async function ensurePdfCommerce(signal: AbortSignal): Promise<NonNullable<Verdi
   }
 }
 
-function enrichPdfMapContext(report: VerdictPdfReport, commerce?: NonNullable<VerdictPdfMapContext["commerce"]>): VerdictPdfReport {
+function localPdfCommerce() {
+  return buildNearbyCommerceModel({
+    places: score.places.value,
+    walkingRoutes: score.effectiveWalkingRoutes?.value ?? nearbyWalking.placeRoutes.value,
+    routesMatchOrigin: Boolean(nearby.selectedPlace.value ?? initialOrigin),
+    placesLoaded: score.placesLoaded?.value ?? score.places.value.length > 0,
+    radiusMeters: pdfOptions.value.maps.commerceFocusRadiusMeters,
+  });
+}
+
+function enrichPdfMapContext(report: VerdictPdfReport, commerce: NonNullable<VerdictPdfMapContext["commerce"]>, result = cardResult.value): VerdictPdfReport {
   const origin = comparisonOrigin.value;
   const savedPlace = addressBook.entries.value.find(entry => origin
     && Math.abs(entry.lat - origin.lat) < 0.0001 && Math.abs(entry.lon - origin.lon) < 0.0001);
-  const transport = score.result.value.categories.find(category => category.id === "transport");
+  const transport = result.categories.find(category => category.id === "transport");
   const facts = transport?.positiveFacts ?? [];
   report.mapContext.originIcon = savedPlace?.icon ?? "pin";
   if (commerce) report.mapContext.commerce = commerce;
@@ -656,8 +795,7 @@ function enrichPdfMapContext(report: VerdictPdfReport, commerce?: NonNullable<Ve
       const station = journey.sections.at(-1)?.fromName;
       return accessMinutes !== undefined && station ? [{ code: line, minutes: accessMinutes, station }] : [];
     });
-  return withVerdictPdfCommerceMaps(report, report.mapContext.commerce,
-    origin ? { lat: origin.lat, lon: origin.lon } : undefined);
+  return withVerdictPdfCommerceMaps(report, report.mapContext.commerce);
 }
 
 const pdfPreviewReport = computed(() => pdfPreviewEnabled.value && exportReady.value
@@ -665,13 +803,13 @@ const pdfPreviewReport = computed(() => pdfPreviewEnabled.value && exportReady.v
   && pdfCommerceState.value?.key === pdfCommerceKey.value
   ? enrichPdfMapContext(withVerdictPdfComparison(createPdfReport(), reportScope.value, reportNetwork.value,
     comparisonOrigin.value ? { lat: comparisonOrigin.value.lat, lon: comparisonOrigin.value.lon } : undefined,
-    pdfTransitState.value.transit), pdfCommerceState.value.commerce)
+    pdfTransitState.value.transit), { ...pdfCommerceState.value.commerce, nearby: localPdfCommerce() })
   : undefined);
 
 watch([pdfPreviewEnabled, exportReady, pdfTransitKey, pdfCommerceKey, reportNetwork], ([preview, ready]) => {
   if (preview && ready) {
-    void ensurePdfTransit(pdfLifetime.signal);
-    void ensurePdfCommerce(pdfLifetime.signal);
+    void ensurePdfTransit(pdfPreviewLifetime.signal);
+    void ensurePdfCommerce(pdfPreviewLifetime.signal);
   }
 }, { immediate: true });
 
@@ -692,13 +830,20 @@ function waitForPdfComparison(signal: AbortSignal): Promise<void> {
 
 async function exportScorePdf(): Promise<void> {
   if (!exportReady.value || exportingPdf.value) return;
+  dismissPdf();
   exportingPdf.value = true;
   pdfExportStatus.value = undefined;
+  const controller = new AbortController();
+  pdfSession.value = { controller, fileName: "", phase: "ready", allowRecovery: false };
+  const { signal } = controller;
   try {
-    const report = createPdfReport();
+    const result = cardResult.value;
+    const origin = comparisonOrigin.value;
+    const requestedTimes = [journeyDateTime.value, nightJourneyDateTime.value];
+    const report = createPdfReport(result);
+    const nearbyCommerce = localPdfCommerce();
     const originKey = comparisonOriginKey(comparisonOrigin.value);
     const network = reportNetwork.value;
-    const { signal } = pdfLifetime;
     const fileAddress = (originLabel.value ?? "")
       .normalize("NFKD")
       .replace(/\p{M}/gu, "")
@@ -710,27 +855,64 @@ async function exportScorePdf(): Promise<void> {
     await waitForPdfComparison(signal);
     signal.throwIfAborted();
     if (originKey !== comparisonOriginKey(comparisonOrigin.value)) throw new Error("Verdict address changed");
+    const scope = reportScope.value;
     const transit = await ensurePdfTransit(signal, false);
     const commerce = await ensurePdfCommerce(signal);
     signal.throwIfAborted();
     if (originKey !== comparisonOriginKey(comparisonOrigin.value)) throw new Error("Verdict address changed");
-    captureReport.value = withVerdictPdfComparison(report, reportScope.value, network,
-      comparisonOrigin.value ? { lat: comparisonOrigin.value.lat, lon: comparisonOrigin.value.lon } : undefined,
-      transit);
-    captureReport.value = enrichPdfMapContext(captureReport.value, commerce);
+    if (requestedTimes[0] !== journeyDateTime.value || requestedTimes[1] !== nightJourneyDateTime.value) {
+      throw new Error("Verdict departure time changed");
+    }
+    captureReport.value = enrichPdfMapContext(withVerdictPdfComparison(report, scope, network, origin, transit),
+      { ...commerce, nearby: nearbyCommerce }, result);
     await nextTick();
     const root = await pdfCapture.value?.fitPages();
     if (!root) throw new Error("Verdict PDF layout is unavailable");
-    const outcome = await downloadNeighborhoodScorePdf(root, `score-quartier${fileAddress ? `-${fileAddress}` : ""}.pdf`, report.title, signal);
-    pdfExportStatus.value = outcome.status;
+    const document = await prepareNeighborhoodScorePdf(root, report.title, signal);
+    signal.throwIfAborted();
+    pdfSession.value = { controller, document, fileName: `score-quartier${fileAddress ? `-${fileAddress}` : ""}.pdf`,
+      phase: "ready", allowRecovery: false };
   } catch (error) {
-    console.error("Verdict PDF export failed", error);
-    pdfExportStatus.value = "error";
+    if (!signal.aborted) {
+      console.error("Verdict PDF preparation failed", error);
+      pdfExportStatus.value = "generation-error";
+      dismissPdf();
+    }
   } finally {
     captureReport.value = undefined;
     exportingPdf.value = false;
   }
 }
+
+async function savePreparedPdf(automatic: boolean) {
+  const session = pdfSession.value;
+  if (!session?.document || session.controller.signal.aborted) return;
+  if (session.phase !== "ready" && (automatic || (session.phase !== "manual" && !session.allowRecovery))) return;
+
+  pdfSession.value = { ...session, phase: "saving", allowRecovery: false };
+  pdfExportStatus.value = undefined;
+  try {
+    const outcome = await exportPdf(session.document.bytes, session.fileName, { automatic });
+    if (session.controller.signal.aborted) return;
+    if (outcome.status === "blocked") {
+      pdfSession.value = { ...session, phase: "manual", allowRecovery: false };
+    } else {
+      pdfExportStatus.value = outcome.status;
+      const canRetry = outcome.status === "cancelled";
+      pdfSession.value = { ...session, phase: canRetry ? "manual" : "finished",
+        allowRecovery: automatic && outcome.status === "downloaded" };
+    }
+  } catch (error) {
+    if (session.controller.signal.aborted) return;
+    console.error("Verdict PDF export failed", error);
+    pdfExportStatus.value = "error";
+    pdfSession.value = { ...session, phase: "manual", allowRecovery: false };
+  }
+}
+
+const pdfDialogMessage = computed(() => pdfExportMessage.value || t(pdfSession.value?.phase === "saving"
+  ? "nearbyStations.neighborhoodScore.exportPdfSaving"
+  : "nearbyStations.neighborhoodScore.exportPreview.manual"));
 
 // No diagnostic serialization or extra requests on the normal verdict page.
 // This exposes only public page inputs/results, never server configuration.
@@ -792,6 +974,8 @@ const debugSnapshot = computed(() => debugVerdict.value ? {
     score: score.error.value?.message, walking: nearbyWalking.error.value?.message, serviceQuality: serviceQuality.error.value?.message },
   result: score.result.value,
   criteria: criteriaWithPersonalJourneys.value,
+  airportAccess: airports.debug.value,
+  leisureHubs: leisureHubs.debug.value,
   diagnostics: score.diagnostics.value,
   stations: nearby.stations.value,
   heavyCandidates: heavy.visibleCandidates.value,
@@ -1013,7 +1197,7 @@ function selectWalkingPlaces(places: readonly NearbyPlace[]): NearbyPlace[] {
           <Download :size="16" aria-hidden="true" />
           {{ t(exportingPdf ? "nearbyStations.neighborhoodScore.exportPdfSaving" : "nearbyStations.neighborhoodScore.exportPdf") }}
         </button>
-        <p v-if="pdfExportMessage" data-testid="verdict-pdf-export-status" :role="pdfExportStatus === 'error' ? 'alert' : 'status'">{{ pdfExportMessage }}</p>
+        <p v-if="pdfExportMessage" data-testid="verdict-pdf-export-status" :role="pdfExportStatus?.endsWith('error') ? 'alert' : 'status'">{{ pdfExportMessage }}</p>
         <Gauge class="nearby-neighborhood-score-page__icon" :size="42" aria-hidden="true" />
       </div>
     </header>
@@ -1045,6 +1229,10 @@ function selectWalkingPlaces(places: readonly NearbyPlace[]): NearbyPlace[] {
       :nature-origin="nearby.selectedPlace.value"
       :nature-transit="natureTransit"
       :nature-focus="natureFocus"
+      :health-origin="nearby.selectedPlace.value"
+      :health-focus="healthFocus"
+      :leisure-focus="leisureFocus"
+      :health-walking-routes="nearbyWalking.placeRoutes.value"
       :origin-label="originLabel"
       :workplace-label="workplaceLabel"
       :loading="scoreLoading"
@@ -1053,12 +1241,23 @@ function selectWalkingPlaces(places: readonly NearbyPlace[]): NearbyPlace[] {
       :retrying="Boolean(retryingSource)"
       :retry-disabled="false"
       :criteria="criteriaWithPersonalJourneys"
+      :informational-criteria="[airports.criterion.value, leisureHubs.criterion.value]"
       :real-estate-market="realEstateMarket"
       :transport-loading-tasks="transportLoadingTasks"
+      :transport-origin="nearby.selectedPlace.value"
+      :transport-journey-run="transportFocusRun"
+      :transport-network="nearby.transportMapNetwork.value"
+      :load-journey-preview-paths="nearby.loadJourneyPreviewPaths"
+      :load-journey-detail-paths="nearby.loadJourneyDetailPaths"
+      :transport-focus-open="transportFocusOpen"
+      :transport-focus-id="transportFocusId"
       :directory-url="directoryUrl"
       @change-origin="openAddressSelector"
       @update:nature-focus="updateNatureFocus"
+      @update:health-focus="updateHealthFocus"
       @prepare-nature="score.prepareGreenSpaces?.($event)"
+      @update:transport-focus-open="transportFocusOpen = $event"
+      @update:transport-focus-id="transportFocusId = $event"
       @retry-source="retryFailedSource"
     >
       <template #transport-preview>
@@ -1070,6 +1269,13 @@ function selectWalkingPlaces(places: readonly NearbyPlace[]): NearbyPlace[] {
         <NeighborhoodJourneyPreview v-if="journeyPreview" :key="journeyPreview.token" :run="journeyPreview"
           :origin-label="originLabel" :network="nearby.transportMapNetwork.value" :load-paths="nearby.loadJourneyPreviewPaths" :load-detail-paths="nearby.loadJourneyDetailPaths" />
         <NeighborhoodPassengerSatisfaction :survey="passengerSurvey" />
+      </template>
+      <template #leisure-hubs="{ focus, origin }">
+        <VerdictLeisureHubs :hubs="leisureHubs" :focus="focus" :origin="origin"
+          :origin-label="originLabel" :origin-icon="leisureOriginAddressBookEntry?.icon"
+          :origin-color="leisureOriginAddressBookEntry?.color" :network="nearby.transportMapNetwork.value"
+          :paths="leisureRoutePaths" @prepare="prepareLeisureJourneyGeometry"
+          @update:focus="updateLeisureFocus" />
       </template>
       <template #personal-journeys>
         <div v-if="gtfsWarning" class="nearby-neighborhood-score-page__gtfs-warning" role="status" data-testid="verdict-gtfs-reference">
@@ -1095,6 +1301,9 @@ function selectWalkingPlaces(places: readonly NearbyPlace[]): NearbyPlace[] {
   </main>
   <Teleport to="body">
     <VerdictPdfPreview v-if="pdfPreviewReport" :report="pdfPreviewReport" preview />
+    <VerdictPdfDownload v-if="pdfSession?.document" :pages="pdfSession.document.pages"
+      :file-name="pdfSession.fileName" :phase="pdfSession.phase" :message="pdfDialogMessage"
+      :allow-recovery="pdfSession.allowRecovery" :failed="pdfExportStatus === 'error'" @close="dismissPdf" @save="savePreparedPdf" />
     <VerdictPdfPreview v-if="captureReport" ref="pdfCapture" :report="captureReport" />
   </Teleport>
   <AdressBook

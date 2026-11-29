@@ -6,7 +6,7 @@ import { EARLY_LAST_SERVICE_CUTOFF_SECONDS, HEAVY_SCORE_MODES } from "../contrac
 import { findLineById, formatServiceTime } from "../journeys";
 import { formatTransportLineName } from "./heavyTransports";
 
-export function buildLastServiceFacts(input: NeighborhoodScoreInput) {
+export function buildLastServiceFacts(input: NeighborhoodScoreInput, replacedEarlyLines?: ReadonlySet<string>) {
   const { positiveFacts, negativeFacts, neutralFacts } = createTransportFactCollection();
   const observations = [...(input.lastServiceByLine ?? [])].flatMap(([lineId, lastService]) => {
     const line = findLineById(input, lineId);
@@ -26,7 +26,7 @@ export function buildLastServiceFacts(input: NeighborhoodScoreInput) {
     neutralFacts.push(fact);
   }
   for (const [lineId, lastService] of input.lastServiceByLine ?? []) {
-    if (!lastService || !Number.isFinite(lastService.seconds) || lastService.seconds < 0 || lastService.seconds >= EARLY_LAST_SERVICE_CUTOFF_SECONDS) continue;
+    if (replacedEarlyLines?.has(lineId) || !lastService || !Number.isFinite(lastService.seconds) || lastService.seconds < 0 || lastService.seconds >= EARLY_LAST_SERVICE_CUTOFF_SECONDS) continue;
     const line = findLineById(input, lineId);
     if (!line || !HEAVY_SCORE_MODES.has(line.mode)) continue;
     negativeFacts.push(makeFact({

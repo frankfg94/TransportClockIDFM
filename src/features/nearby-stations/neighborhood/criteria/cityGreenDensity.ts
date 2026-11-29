@@ -30,7 +30,8 @@ export function makeCanopyFact(measure: CanopyMeasure, city: boolean): Neighborh
       : band === 1 ? "nearbyStations.neighborhoodScore.canopyLevels.addressGreen"
       : measure.percentage < CANOPY_LABEL_THRESHOLDS.mineralBelowPercent ? "nearbyStations.neighborhoodScore.canopyLevels.addressMineral"
       : measure.percentage < CANOPY_LABEL_THRESHOLDS.lowBelowPercent ? "nearbyStations.neighborhoodScore.canopyLevels.addressLow" : "nearbyStations.neighborhoodScore.canopyLevels.addressModerate";
-  return { ...fact, labelKey, evidence: { ...fact.evidence, sourceUrl: NATURE_IN_CITY_URL, referencePeriod: measure.period } };
+  return { ...fact, labelKey, evidence: { ...fact.evidence, sourceName: "Nature en Ville · IGN",
+    sourceUrl: NATURE_IN_CITY_URL, referencePeriod: measure.period } };
 }
 
 export function addCityGreenDensity(category: NeighborhoodCategoryResult, measure: CanopyMeasure | undefined): NeighborhoodCategoryResult {

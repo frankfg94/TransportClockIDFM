@@ -162,7 +162,7 @@ describe("nearby place canvas scheduling", () => {
     }
   });
 
-  it("zooms into a dense place cluster when the canvas hit target is tapped", async () => {
+  it("zooms into a group of five places when its canvas hit target is tapped", async () => {
     const frames = new Map<number, FrameRequestCallback>();
     let sequence = 0;
     vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
@@ -187,18 +187,18 @@ describe("nearby place canvas scheduling", () => {
       .mockReturnValue(context as unknown as CanvasRenderingContext2D);
     const world = lonLatToWorld({ lon: 2.35, lat: 48.85 });
     const camera = createCamera({ centerWorldX: world.x, centerWorldY: world.y, zoom: 15, viewportWidthCssPx: 300, viewportHeightCssPx: 200 });
-    const places: NearbyPlace[] = [
-      { id: "place:a", name: "A", lon: 2.35, lat: 48.85, category: "shop", kind: "bakery", distanceMeters: 10 },
-      { id: "place:b", name: "B", lon: 2.350001, lat: 48.850001, category: "shop", kind: "bakery", distanceMeters: 11 },
-    ];
+    const places: NearbyPlace[] = Array.from({ length: 5 }, (_, index) => ({
+      id: `place:${String.fromCharCode(97 + index)}`, name: String.fromCharCode(65 + index),
+      lon: 2.35 + index * .000001, lat: 48.85 + index * .000001,
+      category: "shop", kind: "bakery", distanceMeters: 10 + index,
+    }));
     const wrapper = mount(NearbyPlaceCanvas, {
       props: { places, camera, radius: 600, city: false, preview: false, showNames: false, reducedMotion: false, canvasHitTesting: true },
     });
     try {
       tick(0);
       const [group] = clusterNearbyPlaceMarkers(
-        [{ place: { id: places[0]!.id }, worldX: world.x, worldY: world.y, order: 0 },
-          { place: { id: places[1]!.id }, worldX: lonLatToWorld(places[1]!).x, worldY: lonLatToWorld(places[1]!).y, order: 1 }],
+        places.map((place, order) => ({ place: { id: place.id }, worldX: lonLatToWorld(place).x, worldY: lonLatToWorld(place).y, order })),
         worldScaleAtZoom(camera.zoom),
       );
       expect(group?.kind).toBe("cluster");
@@ -218,6 +218,44 @@ describe("nearby place canvas scheduling", () => {
     } finally {
       wrapper.unmount();
       tick(16);
+    }
+  });
+
+  it("fans a two-place group apart and routes taps to the matching original place", async () => {
+    const frames = new Map<number, FrameRequestCallback>();
+    let sequence = 0;
+    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => { frames.set(++sequence, callback); return sequence; });
+    vi.stubGlobal("cancelAnimationFrame", (id: number) => frames.delete(id));
+    vi.stubGlobal("Image", class { onload?: () => void; set src(_value: string) { this.onload?.(); } });
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage: vi.fn(), scale: vi.fn(), setTransform: vi.fn(), clearRect: vi.fn(), beginPath: vi.fn(), arc: vi.fn(),
+      fill: vi.fn(), stroke: vi.fn(), fillText: vi.fn(), save: vi.fn(), restore: vi.fn(),
+    } as unknown as CanvasRenderingContext2D);
+    const origin = { lon: 2.35, lat: 48.85 };
+    const world = lonLatToWorld(origin);
+    const camera = createCamera({ centerWorldX: world.x, centerWorldY: world.y, zoom: 15, viewportWidthCssPx: 300, viewportHeightCssPx: 200 });
+    const places: NearbyPlace[] = ["place:a", "place:b"].map((id, index) => ({
+      id, name: id, ...origin, category: "shop", kind: "bakery", distanceMeters: 10 + index,
+    }));
+    const wrapper = mount(NearbyPlaceCanvas, {
+      props: { places, camera, radius: 600, city: false, preview: false, showNames: false, reducedMotion: false, canvasHitTesting: true },
+    });
+    try {
+      const groups = clusterNearbyPlaceMarkers(places.map((place, order) => ({
+        place: { id: place.id }, worldX: world.x, worldY: world.y, order,
+      })), worldScaleAtZoom(camera.zoom));
+      expect(groups.every(group => group.kind === "place")).toBe(true);
+      for (const group of groups) {
+        if (group.kind !== "place") continue;
+        await wrapper.get("canvas").trigger("click", {
+          clientX: 150 + group.offsetX,
+          clientY: 100 + group.offsetY,
+        });
+        expect(wrapper.emitted("selectPlace")?.at(-1)).toEqual([group.key]);
+      }
+    } finally {
+      wrapper.unmount();
+      for (const callback of frames.values()) callback(16);
     }
   });
 });
