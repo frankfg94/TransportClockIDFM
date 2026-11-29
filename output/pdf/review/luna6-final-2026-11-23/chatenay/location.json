@@ -1,0 +1,11 @@
+{
+  "selectedLabel": "277 avenue de la division leclerc chatenay malabry",
+  "verdictUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.764151&lon=2.267785&address=277+avenue+de+la+division+leclerc+chatenay+malabry&city=Ch%C3%A2tenay-Malabry",
+  "origin": {
+    "lat": 48.764151,
+    "lon": 2.267785,
+    "address": "277 avenue de la division leclerc chatenay malabry",
+    "city": "Châtenay-Malabry"
+  },
+  "selectedAt": "2026-11-23T21:59:11.292Z"
+}

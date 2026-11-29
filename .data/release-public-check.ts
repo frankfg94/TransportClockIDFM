@@ -1,0 +1,10 @@
+import '../scripts/mobile-release/common';
+const base = process.env.NUXT_PUBLIC_MOBILE_RELEASE_BASE_URL?.replace(/\/+$/, '');
+if (!base) throw new Error('Public release domain missing');
+const response = await fetch(`${base}/mobile-releases/android/latest.json`, {cache:'no-store'});
+if (!response.ok) throw new Error(`Manifest HTTP ${response.status}`);
+const manifest = await response.json() as {sourceRevision:string; versionCode:number; objectKey:string; sizeBytes:number};
+const url = `${base}/${manifest.objectKey}`;
+const file = await fetch(url,{method:'HEAD'});
+console.log(JSON.stringify({versionCode:manifest.versionCode,sourceRevision:manifest.sourceRevision,sizeBytes:manifest.sizeBytes,downloadStatus:file.status,contentLength:file.headers.get('content-length'),url}));
+if (manifest.versionCode !== 1004 || manifest.sourceRevision !== '9dadafeea4d5518f5213b697483164d21d75eb1f' || !file.ok || Number(file.headers.get('content-length')) !== manifest.sizeBytes) process.exitCode=1;

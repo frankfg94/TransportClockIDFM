@@ -1,0 +1,842 @@
+{
+  "url": "http://localhost:3000/nearby-neighborhood-score?lat=48.764151&lon=2.267785&address=277+avenue+de+la+division+leclerc+chatenay+malabry&city=Ch%C3%A2tenay-Malabry&pdf=1",
+  "pageCount": 35,
+  "layoutError": "Le PDF n’a pas pu être enregistré. Réessayez.",
+  "pages": [
+    {
+      "page": 1,
+      "id": "contents-1",
+      "title": "Sommaire · 1/3",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 719,
+        "scrollHeight": 719
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 2,
+      "id": "contents-2",
+      "title": "Sommaire · 2/3",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 552,
+        "scrollHeight": 552
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 3,
+      "id": "contents-3",
+      "title": "Sommaire · 3/3",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 164,
+        "scrollHeight": 164
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 4,
+      "id": "overview",
+      "title": "Verdict global",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 522,
+        "scrollHeight": 522
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 5,
+      "id": "city",
+      "title": "La ville en quelques chiffres",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 607,
+        "scrollHeight": 607
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 6,
+      "id": "commune-commerce-map",
+      "title": "Commerces à proximité de l’adresse",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "commerce",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 7,
+      "id": "nearby-commerce-legend-1",
+      "title": "Légende des commerces · page 1/2",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 806,
+        "scrollHeight": 806
+      },
+      "map": {
+        "kind": "commerce",
+        "height": 656,
+        "image": false,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 8,
+      "id": "nearby-commerce-legend-2",
+      "title": "Légende des commerces · page 2/2",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 833,
+        "scrollHeight": 833
+      },
+      "map": {
+        "kind": "commerce",
+        "height": 683,
+        "image": false,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 9,
+      "id": "commune-commerce-map-overview",
+      "title": "Commerces de la commune",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "commerce",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 10,
+      "id": "commune-commerce-legend-overview",
+      "title": "Légende des commerces",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 782,
+        "scrollHeight": 782
+      },
+      "map": {
+        "kind": "commerce",
+        "height": 633,
+        "image": false,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 11,
+      "id": "city-transit-rail-map",
+      "title": "Tous les transports de la ville · Métro, trains, tram et câble",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "city-transit",
+        "height": 805,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 12,
+      "id": "neighborhood-transit-rail-map",
+      "title": "Transports autour de l’adresse · Métro, trains, tram et câble",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "neighborhood-transit",
+        "height": 805,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 13,
+      "id": "neighborhood-transit-bus-map",
+      "title": "Bus à proximité",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "neighborhood-transit",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 14,
+      "id": "neighborhood-transit-bus-legend",
+      "title": "Légende complète des bus",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 503,
+        "scrollHeight": 503
+      },
+      "map": {
+        "kind": "neighborhood-transit",
+        "height": 354,
+        "image": false,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 15,
+      "id": "neighborhood-transit-night-map",
+      "title": "Noctiliens à proximité",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "neighborhood-transit",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 16,
+      "id": "employment-hubs-map",
+      "title": "Trajets vers les pôles d’emploi",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "employment-hubs",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 17,
+      "id": "employment-access-details-1",
+      "title": "Détail des trajets vers les pôles d’emploi",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 1227
+      },
+      "flow": {
+        "width": 688,
+        "height": 1227,
+        "scrollHeight": 1227
+      },
+      "map": null,
+      "accessRows": 5
+    },
+    {
+      "page": 18,
+      "id": "greenery-canopy-map",
+      "title": "Couverture des espaces verts",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "canopy",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 19,
+      "id": "greenery-map",
+      "title": "Parcs et espaces verts",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "greenery",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 20,
+      "id": "green-access-details-1",
+      "title": "Accès aux parcs et espaces verts",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 540,
+        "scrollHeight": 540
+      },
+      "map": null,
+      "accessRows": 4
+    },
+    {
+      "page": 21,
+      "id": "noise-map",
+      "title": "Bruit à l’échelle du quartier",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "noise",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 22,
+      "id": "transport",
+      "title": "Transports",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 749,
+        "scrollHeight": 749
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 23,
+      "id": "daily-life",
+      "title": "Vie quotidienne",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 453,
+        "scrollHeight": 453
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 24,
+      "id": "nature-leisure",
+      "title": "Nature & loisirs",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 640,
+        "scrollHeight": 640
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 25,
+      "id": "health",
+      "title": "Santé",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 370,
+        "scrollHeight": 370
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 26,
+      "id": "health-access-map",
+      "title": "Accès aux lieux de santé",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "health-access",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 27,
+      "id": "health-access-details-1",
+      "title": "Détail des accès aux lieux de santé",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 610,
+        "scrollHeight": 610
+      },
+      "map": null,
+      "accessRows": 6
+    },
+    {
+      "page": 28,
+      "id": "education",
+      "title": "Éducation",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 834,
+        "scrollHeight": 834
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 29,
+      "id": "living-environment",
+      "title": "Cadre de vie",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 296,
+        "scrollHeight": 296
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 30,
+      "id": "security",
+      "title": "Sécurité",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 553,
+        "scrollHeight": 553
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 31,
+      "id": "real-estate-map",
+      "title": "Carte des prix immobiliers",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "map": {
+        "kind": "real-estate",
+        "height": 846,
+        "image": true,
+        "loading": false,
+        "notice": null
+      },
+      "accessRows": 0
+    },
+    {
+      "page": 32,
+      "id": "real-estate-charts",
+      "title": "Prix et activité immobilière",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 673,
+        "scrollHeight": 673
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 33,
+      "id": "comparison",
+      "title": "Comparaison des quartiers",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 543,
+        "scrollHeight": 543
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 34,
+      "id": "sources",
+      "title": "Sources et limites",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 857,
+        "scrollHeight": 857
+      },
+      "map": null,
+      "accessRows": 0
+    },
+    {
+      "page": 35,
+      "id": "closing",
+      "title": "Mot de la fin",
+      "sheet": {
+        "width": 794,
+        "height": 1116
+      },
+      "body": {
+        "width": 688,
+        "height": 981,
+        "scrollHeight": 981
+      },
+      "flow": {
+        "width": 688,
+        "height": 354,
+        "scrollHeight": 354
+      },
+      "map": null,
+      "accessRows": 0
+    }
+  ],
+  "browserErrors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "sourceUrl": "http://localhost:3000/nearby-stations",
+  "selectedAddress": "20 avenue René Coty, 75014 Paris",
+  "verdictUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.829464&lon=2.333974&address=20+avenue+Ren%C3%A9+Coty,+75014+Paris&city=Paris",
+  "origin": {
+    "lat": "48.829464",
+    "lon": "2.333974",
+    "address": "20 avenue René Coty, 75014 Paris",
+    "city": "Paris"
+  },
+  "exportReady": {
+    "disabled": true,
+    "title": "L’export sera disponible à la fin des chargements"
+  },
+  "browserErrors": [
+    "console: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "console: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "console: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "console: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "console: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ]
+}

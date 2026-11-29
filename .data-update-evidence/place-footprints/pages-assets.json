@@ -1,0 +1,50 @@
+{
+  "root": "C:\\Users\\franc\\AndroidStudioProjects\\VibeIDFM\\TransportClockGPT\\dist",
+  "fileLimit": 20000,
+  "individualByteLimit": 26214400,
+  "fileCount": 12027,
+  "largestFiles": [
+    {
+      "path": "data\\places\\75056.json",
+      "bytes": 25166115
+    },
+    {
+      "path": "data\\place-footprints\\d9deccb9f9caaf38.json",
+      "bytes": 25165812
+    },
+    {
+      "path": "data\\place-footprints\\ecdd484d8d1c9dbd.json",
+      "bytes": 12092902
+    },
+    {
+      "path": "_gtfs-data\\routing\\v1\\581dde71434f086396b6f820f4a6c3d8e61e0470c22c7a1a90d38425cf6f341c\\27e83ba6-89f7-4931-a1a4-9e9365da9866\\index.json",
+      "bytes": 11947052
+    },
+    {
+      "path": "data\\global-map\\v1\\regional-bus.json",
+      "bytes": 10148232
+    },
+    {
+      "path": "data\\global-map\\v1\\catalog.json",
+      "bytes": 6462455
+    },
+    {
+      "path": "data\\global-map\\v1\\indexes\\stations.json",
+      "bytes": 5057755
+    },
+    {
+      "path": "data\\global-map\\v1\\chunks\\z11-1037-704-bus.json",
+      "bytes": 4989894
+    },
+    {
+      "path": "_worker.js\\index.js",
+      "bytes": 3790319
+    },
+    {
+      "path": "data\\global-map\\v1\\chunks\\z11-1036-704-bus.json",
+      "bytes": 3669677
+    }
+  ],
+  "oversized": [],
+  "passed": true
+}

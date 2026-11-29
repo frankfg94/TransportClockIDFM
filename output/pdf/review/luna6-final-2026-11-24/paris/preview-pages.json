@@ -1,0 +1,1065 @@
+{
+  "previewUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.829464&lon=2.333974&address=20+avenue+Ren%C3%A9+Coty,+75014+Paris&city=Paris&pdf=1",
+  "layout": {
+    "error": null,
+    "pages": [
+      {
+        "page": 1,
+        "id": "contents-1",
+        "title": "Sommaire · 1/4",
+        "bodyHeight": 981,
+        "flowHeight": 719
+      },
+      {
+        "page": 2,
+        "id": "contents-2",
+        "title": "Sommaire · 2/4",
+        "bodyHeight": 981,
+        "flowHeight": 552
+      },
+      {
+        "page": 3,
+        "id": "contents-3",
+        "title": "Sommaire · 3/4",
+        "bodyHeight": 981,
+        "flowHeight": 552
+      },
+      {
+        "page": 4,
+        "id": "contents-4",
+        "title": "Sommaire · 4/4",
+        "bodyHeight": 981,
+        "flowHeight": 403
+      },
+      {
+        "page": 5,
+        "id": "overview",
+        "title": "Verdict global",
+        "bodyHeight": 981,
+        "flowHeight": 496
+      },
+      {
+        "page": 6,
+        "id": "city",
+        "title": "La ville en quelques chiffres",
+        "bodyHeight": 981,
+        "flowHeight": 607
+      },
+      {
+        "page": 7,
+        "id": "commune-commerce-map",
+        "title": "Commerces à proximité de l’adresse",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 8,
+        "id": "nearby-commerce-legend-1",
+        "title": "Légende des commerces · page 1/7",
+        "bodyHeight": 981,
+        "flowHeight": 830
+      },
+      {
+        "page": 9,
+        "id": "nearby-commerce-legend-2",
+        "title": "Légende des commerces · page 2/7",
+        "bodyHeight": 981,
+        "flowHeight": 867
+      },
+      {
+        "page": 10,
+        "id": "nearby-commerce-legend-3",
+        "title": "Légende des commerces · page 3/7",
+        "bodyHeight": 981,
+        "flowHeight": 867
+      },
+      {
+        "page": 11,
+        "id": "nearby-commerce-legend-4",
+        "title": "Légende des commerces · page 4/7",
+        "bodyHeight": 981,
+        "flowHeight": 867
+      },
+      {
+        "page": 12,
+        "id": "nearby-commerce-legend-5",
+        "title": "Légende des commerces · page 5/7",
+        "bodyHeight": 981,
+        "flowHeight": 867
+      },
+      {
+        "page": 13,
+        "id": "nearby-commerce-legend-6",
+        "title": "Légende des commerces · page 6/7",
+        "bodyHeight": 981,
+        "flowHeight": 867
+      },
+      {
+        "page": 14,
+        "id": "nearby-commerce-legend-7",
+        "title": "Légende des commerces · page 7/7",
+        "bodyHeight": 981,
+        "flowHeight": 793
+      },
+      {
+        "page": 15,
+        "id": "commune-commerce-map-overview",
+        "title": "Commerces de la commune",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 16,
+        "id": "commune-commerce-legend-overview-1",
+        "title": "Légende des commerces · page 1/4",
+        "bodyHeight": 981,
+        "flowHeight": 612
+      },
+      {
+        "page": 17,
+        "id": "commune-commerce-legend-overview-2",
+        "title": "Légende des commerces · page 2/4",
+        "bodyHeight": 981,
+        "flowHeight": 612
+      },
+      {
+        "page": 18,
+        "id": "commune-commerce-legend-overview-3",
+        "title": "Légende des commerces · page 3/4",
+        "bodyHeight": 981,
+        "flowHeight": 612
+      },
+      {
+        "page": 19,
+        "id": "commune-commerce-legend-overview-4",
+        "title": "Légende des commerces · page 4/4",
+        "bodyHeight": 981,
+        "flowHeight": 612
+      },
+      {
+        "page": 20,
+        "id": "city-transit-rail-map",
+        "title": "Tous les transports de la ville · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 21,
+        "id": "neighborhood-transit-rail-map",
+        "title": "Transports autour de l’adresse · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 22,
+        "id": "neighborhood-transit-bus-map",
+        "title": "Bus à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 23,
+        "id": "neighborhood-transit-bus-legend",
+        "title": "Légende complète des bus",
+        "bodyHeight": 981,
+        "flowHeight": 783
+      },
+      {
+        "page": 24,
+        "id": "neighborhood-transit-night-map",
+        "title": "Noctiliens à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 25,
+        "id": "employment-hubs-map",
+        "title": "Trajets vers les pôles d’emploi",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 26,
+        "id": "employment-access-details-1",
+        "title": "Détail des trajets vers les pôles d’emploi · page 1/3",
+        "bodyHeight": 981,
+        "flowHeight": 514
+      },
+      {
+        "page": 27,
+        "id": "employment-access-details-2",
+        "title": "Détail des trajets vers les pôles d’emploi · page 2/3",
+        "bodyHeight": 981,
+        "flowHeight": 544
+      },
+      {
+        "page": 28,
+        "id": "employment-access-details-3",
+        "title": "Détail des trajets vers les pôles d’emploi · page 3/3",
+        "bodyHeight": 981,
+        "flowHeight": 334
+      },
+      {
+        "page": 29,
+        "id": "greenery-canopy-map",
+        "title": "Couverture des espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 30,
+        "id": "greenery-map",
+        "title": "Parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 31,
+        "id": "green-access-details-1",
+        "title": "Accès aux parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 377
+      },
+      {
+        "page": 32,
+        "id": "noise-map",
+        "title": "Bruit à l’échelle du quartier",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 33,
+        "id": "transport",
+        "title": "Transports",
+        "bodyHeight": 981,
+        "flowHeight": 767
+      },
+      {
+        "page": 34,
+        "id": "daily-life",
+        "title": "Vie quotidienne",
+        "bodyHeight": 981,
+        "flowHeight": 901
+      },
+      {
+        "page": 35,
+        "id": "nature-leisure",
+        "title": "Nature & loisirs",
+        "bodyHeight": 981,
+        "flowHeight": 615
+      },
+      {
+        "page": 36,
+        "id": "health",
+        "title": "Santé",
+        "bodyHeight": 981,
+        "flowHeight": 429
+      },
+      {
+        "page": 37,
+        "id": "health-access-map",
+        "title": "Accès aux lieux de santé",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 38,
+        "id": "health-access-details-1",
+        "title": "Détail des accès aux lieux de santé · page 1/6",
+        "bodyHeight": 981,
+        "flowHeight": 735
+      },
+      {
+        "page": 39,
+        "id": "health-access-details-2",
+        "title": "Détail des accès aux lieux de santé · page 2/6",
+        "bodyHeight": 981,
+        "flowHeight": 735
+      },
+      {
+        "page": 40,
+        "id": "health-access-details-3",
+        "title": "Détail des accès aux lieux de santé · page 3/6",
+        "bodyHeight": 981,
+        "flowHeight": 871
+      },
+      {
+        "page": 41,
+        "id": "health-access-details-4",
+        "title": "Détail des accès aux lieux de santé · page 4/6",
+        "bodyHeight": 981,
+        "flowHeight": 871
+      },
+      {
+        "page": 42,
+        "id": "health-access-details-5",
+        "title": "Détail des accès aux lieux de santé · page 5/6",
+        "bodyHeight": 981,
+        "flowHeight": 854
+      },
+      {
+        "page": 43,
+        "id": "health-access-details-6",
+        "title": "Détail des accès aux lieux de santé · page 6/6",
+        "bodyHeight": 981,
+        "flowHeight": 820
+      },
+      {
+        "page": 44,
+        "id": "education",
+        "title": "Éducation",
+        "bodyHeight": 981,
+        "flowHeight": 660
+      },
+      {
+        "page": 45,
+        "id": "education-details-1",
+        "title": "Établissements scolaires · page 1/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 46,
+        "id": "education-details-2",
+        "title": "Établissements scolaires · page 2/8",
+        "bodyHeight": 981,
+        "flowHeight": 728
+      },
+      {
+        "page": 47,
+        "id": "education-details-3",
+        "title": "Établissements scolaires · page 3/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 48,
+        "id": "education-details-4",
+        "title": "Établissements scolaires · page 4/8",
+        "bodyHeight": 981,
+        "flowHeight": 671
+      },
+      {
+        "page": 49,
+        "id": "education-details-5",
+        "title": "Établissements scolaires · page 5/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 50,
+        "id": "education-details-6",
+        "title": "Établissements scolaires · page 6/8",
+        "bodyHeight": 981,
+        "flowHeight": 671
+      },
+      {
+        "page": 51,
+        "id": "education-details-7",
+        "title": "Établissements scolaires · page 7/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 52,
+        "id": "education-details-8",
+        "title": "Établissements scolaires · page 8/8",
+        "bodyHeight": 981,
+        "flowHeight": 356
+      },
+      {
+        "page": 53,
+        "id": "living-environment",
+        "title": "Cadre de vie",
+        "bodyHeight": 981,
+        "flowHeight": 354
+      },
+      {
+        "page": 54,
+        "id": "security",
+        "title": "Sécurité",
+        "bodyHeight": 981,
+        "flowHeight": 449
+      },
+      {
+        "page": 55,
+        "id": "real-estate-map",
+        "title": "Carte des prix immobiliers",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 56,
+        "id": "real-estate-charts",
+        "title": "Prix et activité immobilière",
+        "bodyHeight": 981,
+        "flowHeight": 626
+      },
+      {
+        "page": 57,
+        "id": "comparison",
+        "title": "Comparaison des quartiers",
+        "bodyHeight": 981,
+        "flowHeight": 543
+      },
+      {
+        "page": 58,
+        "id": "sources",
+        "title": "Sources et limites",
+        "bodyHeight": 981,
+        "flowHeight": 917
+      },
+      {
+        "page": 59,
+        "id": "closing",
+        "title": "Mot de la fin",
+        "bodyHeight": 981,
+        "flowHeight": 376
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "id": "contents-1",
+      "title": "Sommaire · 1/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nScore du quartier\n\n20 avenue René Coty, 75014 Paris\n\nSommaire · 1/4\nVerdict global\n05\nLa ville en quelques chiffres\n06\nCommerces à proximité de l’adresse\n07\nLégende des commerces · page 1/7\n08\nLégende des commerces · page 2/7\n09\nLégende des commerces · page 3/7\n10\nLégende des commerces · page 4/7\n11\nLégende des commerces · page 5/7\n12\nLégende des commerces · page 6/7\n13\nLégende des commerces · page 7/7\n14\nCommerces de la commune\n15\nLégende des commerces · page 1/4\n16\nLégende des commerces · page 2/4\n17\nLégende des commerces · page 3/4\n18\nLégende des commerces · page 4/4\n19\nDonnées chargées le 24 nov. 2026, 00:06\nPage 1 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 2,
+      "id": "contents-2",
+      "title": "Sommaire · 2/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nSommaire · 2/4\nTous les transports de la ville · Métro, trains, tram et câble\n20\nTransports autour de l’adresse · Métro, trains, tram et câble\n21\nBus à proximité\n22\nLégende complète des bus\n23\nNoctiliens à proximité\n24\nTrajets vers les pôles d’emploi\n25\nDétail des trajets vers les pôles d’emploi · page 1/3\n26\nDétail des trajets vers les pôles d’emploi · page 2/3\n27\nDétail des trajets vers les pôles d’emploi · page 3/3\n28\nCouverture des espaces verts\n29\nParcs et espaces verts\n30\nAccès aux parcs et espaces verts\n31\nBruit à l’échelle du quartier\n32\nTransports\n33\nVie quotidienne\n34\nDonnées chargées le 24 nov. 2026, 00:06\nPage 2 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 3,
+      "id": "contents-3",
+      "title": "Sommaire · 3/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nSommaire · 3/4\nNature & loisirs\n35\nSanté\n36\nAccès aux lieux de santé\n37\nDétail des accès aux lieux de santé · page 1/6\n38\nDétail des accès aux lieux de santé · page 2/6\n39\nDétail des accès aux lieux de santé · page 3/6\n40\nDétail des accès aux lieux de santé · page 4/6\n41\nDétail des accès aux lieux de santé · page 5/6\n42\nDétail des accès aux lieux de santé · page 6/6\n43\nÉducation\n44\nÉtablissements scolaires · page 1/8\n45\nÉtablissements scolaires · page 2/8\n46\nÉtablissements scolaires · page 3/8\n47\nÉtablissements scolaires · page 4/8\n48\nÉtablissements scolaires · page 5/8\n49\nDonnées chargées le 24 nov. 2026, 00:06\nPage 3 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 4,
+      "id": "contents-4",
+      "title": "Sommaire · 4/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nSommaire · 4/4\nÉtablissements scolaires · page 6/8\n50\nÉtablissements scolaires · page 7/8\n51\nÉtablissements scolaires · page 8/8\n52\nCadre de vie\n53\nSécurité\n54\nCarte des prix immobiliers\n55\nPrix et activité immobilière\n56\nComparaison des quartiers\n57\nSources et limites\n58\nMot de la fin\n59\nDonnées chargées le 24 nov. 2026, 00:06\nPage 4 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 5,
+      "id": "overview",
+      "title": "Verdict global",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nVerdict global\n\nScore global\n\n8 / 10\nPratique\n\nDonnées exploitables pour 7 catégorie(s) sur 7.\n\nPoints forts\nJardin du Luxembourg accessible en 13 min via RER B · 22 ha\nChâtelet en 15 min\nGare du Nord en 18 min\nGare Montparnasse en 12 min\nPoints faibles\nViolences physiques hors cadre familial : parmi les 18 % de communes avec le plus de faits enregistrés\nVols violents sans arme : parmi les 6 % de communes avec le plus de faits enregistrés\nEnvironnement sonore au point : bruyant (0/10)\n\n83 autres éléments sont consultables dans le Verdict en ligne.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 5 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 6,
+      "id": "city",
+      "title": "La ville en quelques chiffres",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLa ville en quelques chiffres\n\nParis\n\n105,1 km²\nSuperficie couverte\n992\nQuartiers statistiques (IRIS)\n48 121\nCommerces recensés\n58 545\nActivités économiques recensées\n3 193\nStations de transport\n1 751,7 ha\nParcs et espaces verts\nDonnées chargées le 24 nov. 2026, 00:06\nPage 6 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 7,
+      "id": "commune-commerce-map",
+      "title": "Commerces à proximité de l’adresse",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nCommerces à proximité de l’adresse\n\nVue rapprochée des commerces recensés autour de l’adresse sélectionnée.\n\n15 min à pied · estimation\n52\n36\n131\n210\n170\n34\n72\n26\n52\n6\n140\n117\n100\n54\n162\n23\n95\n6\n68\n47\n34\n10\n58\n26\n14\n13\n5\n16\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n\nLa légende complète figure sur la page suivante.\n\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 7 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 8,
+      "id": "nearby-commerce-legend-1",
+      "title": "Légende des commerces · page 1/7",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 1/7\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 213\nRestaurant\n40\nCoiffeur\n15\nCommerce\n14\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 704\nRestaurant\n94\nRestauration rapide\n47\nCoiffeur\n42\nVêtements\n40\nCommerce\n32\nÉpicerie\n30\nBeauté\n27\nBoulangerie\n23\nService\n20\nCafé\n17\nOpticien\n17\nPrimeur\n17\nBoucherie\n15\nChaussures\n14\nTraiteur\n14\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 868\nRestaurant\n145\nCommerce\n55\nÉpicerie\n50\nCoiffeur\n48\nRestauration rapide\n45\nBeauté\n40\nBoulangerie\n35\nService\n34\nCafé\n33\nMassage\n26\nVêtements\n23\nBar\n16\nLaverie\n16\nPrimeur\n16\nFleuriste\n14\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 8 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 9,
+      "id": "nearby-commerce-legend-2",
+      "title": "Légende des commerces · page 2/7",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 2/7\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 213\nVêtements\n9\nÉpicerie\n8\nBeauté\n7\nRestauration rapide\n7\nService\n7\nMassage\n6\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 704\nSupermarché\n12\nLivres\n11\nCaviste\n10\nMassage\n10\nBazar\n9\nFleuriste\n9\nPressing\n8\nChocolaterie\n7\nInformatique\n7\nLaverie\n7\nMeubles\n7\nTéléphonie\n7\nAudioprothèse\n6\nCordonnier\n6\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 868\nBoucherie\n11\nVélos\n11\nLivres\n10\nOpticien\n9\nPresse\n9\nPressing\n9\nSupermarché\n9\nTailleur\n9\nBijouterie\n8\nPompes funèbres\n8\nTraiteur\n8\nPub\n7\nTéléphonie\n7\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 9 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 10,
+      "id": "nearby-commerce-legend-3",
+      "title": "Légende des commerces · page 3/7",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 3/7\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 213\nFleuriste\n5\nInformatique\n5\nBoulangerie\n4\nConstructeur\n4\nCosmétiques\n4\nLivres\n4\nPressing\n4\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 704\nPresse\n6\nTailleur\n6\nFromagerie\n5\nPâtisserie\n5\nTabac\n5\nAccessoires de mode\n4\nBar\n4\nCadeaux\n4\nÉlectronique\n4\nKiosque\n4\nLiterie\n4\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 868\nMoto\n6\nPlombier\n6\nBricolage\n5\nCaviste\n5\nConstructeur\n5\nJouets\n5\nKiosque\n5\nSerrurerie\n5\nArts créatifs\n4\nBazar\n4\nChaussures\n4\nCordonnier\n4\nCuisines\n4\nMeubles\n4\nPeinture\n4\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 10 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 11,
+      "id": "nearby-commerce-legend-4",
+      "title": "Légende des commerces · page 4/7",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 4/7\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 213\nTatouage\n4\nArts créatifs\n3\nCafé\n3\nPharmacie\n3\nPlombier\n3\nPrimeur\n3\nTéléphonie\n3\nVélos\n3\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 704\nProduits surgelés\n4\nSerrurerie\n4\nSport\n4\nAgence de voyage\n3\nGarage\n3\nJouets\n3\nNettoyage\n3\nPompes funèbres\n3\nRéparation électronique\n3\nThé\n3\nTissus\n3\nVape\n3\nVélos\n3\nVin\n3\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 868\nAgence de voyage\n3\nAntiquités\n3\nArtisanat\n3\nBilletterie\n3\nChocolaterie\n3\nNettoyage\n3\nProduits surgelés\n3\nReprographie\n3\nSport\n3\nTatouage\n3\nVin\n3\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 11 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 12,
+      "id": "nearby-commerce-legend-5",
+      "title": "Légende des commerces · page 5/7",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 5/7\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 213\nAnimalerie\n2\nBar\n2\nBazar\n2\nBoucherie\n2\nCaviste\n2\nChaussures\n2\nÉlectronique\n2\nÉquipement de la maison\n2\nLaverie\n2\nNettoyage\n2\nOpticien\n2\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 704\nAntiquités\n2\nAutomobile\n2\nBijouterie\n2\nCafé en grains\n2\nCosmétiques\n2\nDécoration intérieure\n2\nMarché\n2\nMoto\n2\nNégoce\n2\nParfumerie\n2\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 868\nAccessoires de mode\n2\nBoissons\n2\nConfiserie\n2\nCouturier\n2\nDécoration intérieure\n2\nFromagerie\n2\nGarage\n2\nInformatique\n2\nJeux\n2\nLiterie\n2\nMarché\n2\nMatériel médical\n2\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 12 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 13,
+      "id": "nearby-commerce-legend-6",
+      "title": "Légende des commerces · page 6/7",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 6/7\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 213\nPresse\n2\nSerrurerie\n2\nSupermarché\n2\nTabac\n2\nTailleur\n2\nAccessoires de mode\n1\nAgence de voyage\n1\nArtisanat\n1\nAudioprothèse\n1\nBricolage\n1\nConfiserie\n1\nCuisines\n1\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 704\nPoissonnerie\n2\nQuincaillerie\n2\nRéparation moto\n2\nReprographie\n2\nAnimalerie\n1\nArts créatifs\n1\nBilletterie\n1\nCouturier\n1\nCuisines\n1\nÉlectroménager\n1\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 868\nPâtisserie\n2\nRéparation électronique\n2\nTabac\n2\nThé\n2\nAssociation\n1\nAudioprothèse\n1\nAutomobile\n1\nCadeaux\n1\nCosmétiques\n1\nÉclairage\n1\nÉlectronique\n1\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 13 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 14,
+      "id": "nearby-commerce-legend-7",
+      "title": "Légende des commerces · page 7/7",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 7/7\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n1 785 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 1 785 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 213\nFromagerie\n1\nJeux vidéo\n1\nRéparation électronique\n1\nTraiteur\n1\nVape\n1\nVin\n1\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 704\nÉquipement de la maison\n1\nGlacier\n1\nInstruments de musique\n1\nMaroquinerie\n1\nMatériel médical\n1\nPlombier\n1\nPub\n1\nRideaux\n1\nTatouage\n1\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 868\nEntreprise\n1\nÉquipement de la maison\n1\nGrossiste\n1\nMaroquinerie\n1\nModélisme\n1\nParfumerie\n1\nPharmacie\n1\nPhoto et vidéo\n1\nPhotographie\n1\nPoissonnerie\n1\nQuincaillerie\n1\nRevêtements de sol\n1\nSalle de bains\n1\nTissus\n1\nVape\n1\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 14 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 15,
+      "id": "commune-commerce-map-overview",
+      "title": "Commerces de la commune",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nCommerces de la commune\n\nCommerces recensés dans le même inventaire local que celui de la carte interactive de la ville.\n\n8 134\n1 907\n3 721\n847\n3 680\n4 004\n1 739\n1 839\n2 342\n3 525\n3 596\n3 635\n11\n652\n1 010\n182\n3 715\n1 449\n705\n700\n8\n29\n36\n391\n12\n19\n28\n162\n34\n© contributeurs OpenStreetMap · OpenFreeMap\n48 121 commerces recensés dans la commune\n\nLa légende complète figure sur la page suivante.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 15 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 16,
+      "id": "commune-commerce-legend-overview-1",
+      "title": "Légende des commerces · page 1/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 1/4\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n48 121 commerces recensés dans la commune\nRestaurant\n9 019\nVêtements\n3 663\nCommerce\n3 104\nRestauration rapide\n2 932\nCafé\n2 529\nCoiffeur\n2 049\nÉpicerie\n1 909\nBar\n1 745\nBeauté\n1 421\nBoulangerie\n1 314\nOpticien\n882\nService\n780\nBijouterie\n704\nLivres\n608\nTraiteur\n570\nChaussures\n540\nTéléphonie\n538\nLaverie\n513\nSupermarché\n504\nArts créatifs\n478\nBoucherie\n469\nFleuriste\n431\nMassage\n416\nCadeaux\n411\nPrimeur\n400\nCaviste\n367\nDécoration intérieure\n327\nMeubles\n326\nCosmétiques\n325\nPâtisserie\n317\nAgence de voyage\n292\nPressing\n292\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 16 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 17,
+      "id": "commune-commerce-legend-overview-2",
+      "title": "Légende des commerces · page 2/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 2/4\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n48 121 commerces recensés dans la commune\nChocolaterie\n277\nPub\n275\nVélos\n240\nAntiquités\n234\nPresse\n234\nTailleur\n232\nKiosque\n229\nTabac\n224\nParfumerie\n211\nSerrurerie\n210\nVin\n209\nAccessoires de mode\n201\nReprographie\n169\nBazar\n165\nInformatique\n156\nPlombier\n155\nAudioprothèse\n154\nFromagerie\n149\nCordonnier\n147\nVape\n146\nGlacier\n138\nCouturier\n135\nProduits surgelés\n130\nTatouage\n126\nSport\n125\nPompes funèbres\n123\nBilletterie\n118\nMoto\n118\nÉquipement de la maison\n115\nCuisines\n111\nGarage\n110\nInstruments de musique\n106\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 17 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 18,
+      "id": "commune-commerce-legend-overview-3",
+      "title": "Légende des commerces · page 3/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 3/4\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n48 121 commerces recensés dans la commune\nRéparation électronique\n106\nJouets\n104\nConfiserie\n103\nMarché\n100\nTissus\n98\nAutomobile\n97\nÉlectronique\n97\nCafé en grains\n94\nPoissonnerie\n94\nThé\n88\nQuincaillerie\n82\nBricolage\n75\nMaroquinerie\n74\nLiterie\n71\nConstructeur\n69\nMusique\n69\nNettoyage\n64\nPhotographie\n60\nPeinture\n55\nAnimalerie\n52\nPharmacie\n51\nNégoce\n49\nArtisanat\n46\nJeux\n46\nÉclairage\n45\nSalle de bains\n44\nTapis\n44\nHi-fi\n42\nRéparation moto\n36\nAgence immobilière\n33\nCentre commercial\n32\nOrganisation caritative\n31\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 18 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 19,
+      "id": "commune-commerce-legend-overview-4",
+      "title": "Légende des commerces · page 4/4",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende des commerces · page 4/4\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n48 121 commerces recensés dans la commune\nBoissons\n30\nRevêtements de sol\n30\nMatériel médical\n29\nÉlectroménager\n25\nRéparation\n25\nCarrelage\n22\nGrossiste\n22\nJeux vidéo\n18\nArticles de fête\n13\nPhoto et vidéo\n13\nJardinerie\n11\nVidéo\n11\nModélisme\n10\nEspace restauration\n9\nProduits fermiers\n9\nPièces automobiles\n6\nRideaux\n5\nSouvenirs\n5\nAlimentation saine\n4\nCheminées\n4\nEntreprise\n4\nGalerie\n3\nSécurité\n3\nAssociation\n2\nÉtablissement social\n2\nPneus\n2\nAccessoires\n1\nBières\n1\nForêt / bois\n1\nHorloge\n1\nMercerie\n1\nPapeterie\n1\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 24 nov. 2026, 00:06\nPage 19 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 20,
+      "id": "city-transit-rail-map",
+      "title": "Tous les transports de la ville · Métro, trains, tram et câble",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nTous les transports de la ville · Métro, trains, tram et câble\n\nLignes et stations de métro, RER, train, tramway et câble dans la commune.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nMétro · 16 lignes · RER · 5 lignes · Câble · 1 ligne · Transilien · 8 lignes · Tram · 5 lignes · Train · 10 lignes\nVotre quartier\nDenfert-Rochereau\n≈ 6 min à pied\n≈ 7 min à pied\nMontsouris\n10 min via BUS 88\nDenfert-Rochereau\n11 min à pied\nÀ proximité\nPlace d'Italie\n17 min via BUS 64\nPernety\n17 min via BUS 62\nTolbiac\n18 min via BUS 62\nGare du Nord\nTER\nTER\n18 min via RER B\nLa Motte-Picquet-Grenelle\n20 min via Métro 6\nRennes\n21 min via BUS 68\nGare Montparnasse\nTER\nTER\n23 min via BUS 88\nMaison Blanche\n24 min via BUS BIEVRES\nTrocadéro\n25 min via Métro 6\nSaint-Michel Notre-Dame\n27 min via BUS 38\nChâtelet\n29 min via BUS 38\nMagenta\n30 min via RER B\nDonnées chargées le 24 nov. 2026, 00:06\nPage 20 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 21,
+      "id": "neighborhood-transit-rail-map",
+      "title": "Transports autour de l’adresse · Métro, trains, tram et câble",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nTransports autour de l’adresse · Métro, trains, tram et câble\n\nLignes et arrêts dans un rayon de 1 km autour de l’adresse étudiée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nMétro · 11 lignes · RER · 4 lignes · Transilien · 3 lignes · Tram · 1 ligne · Train · 4 lignes\nVotre quartier\nDenfert-Rochereau\n≈ 6 min à pied\n≈ 7 min à pied\nMontsouris\n10 min via BUS 88\nDenfert-Rochereau\n11 min à pied\nÀ proximité\nPlace d'Italie\n17 min via BUS 64\nPernety\n17 min via BUS 62\nTolbiac\n18 min via BUS 62\nGare du Nord\nTER\nTER\n18 min via RER B\nLa Motte-Picquet-Grenelle\n20 min via Métro 6\nRennes\n21 min via BUS 68\nGare Montparnasse\nTER\nTER\n23 min via BUS 88\nMaison Blanche\n24 min via BUS BIEVRES\nTrocadéro\n25 min via Métro 6\nSaint-Michel Notre-Dame\n27 min via BUS 38\nChâtelet\n29 min via BUS 38\nMagenta\n30 min via RER B\nDonnées chargées le 24 nov. 2026, 00:06\nPage 21 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 22,
+      "id": "neighborhood-transit-bus-map",
+      "title": "Bus à proximité",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nBus à proximité\n\nLignes de bus avec un arrêt à 1 km ou moins de l’adresse.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nBus · 16 lignes\nLa légende complète figure sur la page suivante.\nDonnées chargées le 24 nov. 2026, 00:06\nPage 22 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 23,
+      "id": "neighborhood-transit-bus-legend",
+      "title": "Légende complète des bus",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nLégende complète des bus\n\nLignes, arrêts les plus proches, temps à pied et destinations desservies.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nBus · 16 lignes\nDareau - René Coty\n≈ 2 min à pied\nVers Porte d'Auteuil · Montsouris - Tombe Issoire\nDareau - René Coty\n≈ 2 min à pied\nVers Denfert-Rochereau - Métro - RER\nLa Tombe Issoire\n≈ 4 min à pied\nVers Porte de France · Porte de Saint-Cloud\nLa Tombe Issoire\n≈ 4 min à pied\nVers Place de l'Abbé Georges Henocque · Docteur Laurent\nMouton-Duvernet\n≈ 6 min à pied\nVers Châtillon - Montrouge-Métro · Place de Clichy\nMouton-Duvernet\n≈ 7 min à pied\nVers Pte de la Chapelle - St-Denis · Porte d'Orléans\nGare de Denfert-Rochereau\n≈ 7 min à pied\nVers Porte des Lilas\nDenfert-Rochereau – Musées\n≈ 9 min à pied\nVers Place d'Italie · Gare de Denfert-Rochereau\nAlésia - Maine\n≈ 10 min à pied\nVers Porte d'Orléans · Porte de Champerret\nGlacière - Tolbiac\n≈ 11 min à pied\nVers Porte de Saint-Ouen - Hôpital Bichat · Stade Charléty - Porte de Gentilly\nRue Bénard\n≈ 13 min à pied\nVers Vanves-Lycée Michelet\nPorte d'Orléans\n≈ 16 min à pied\nVers École Vétérinaire de Maisons-Alfort · La Briqueterie\nPorte d'Orléans\n≈ 16 min à pied\nVers Groupe Scolaire Sophie Barat · Robinson RER\nPorte d'Orléans\n≈ 16 min à pied\nVers Bourg-la-Reine RER · Maison Blanche\nPorte d'Orléans\n≈ 16 min à pied\nVers Porte de Saint Cloud Murat\nPorte d'Orléans\n≈ 17 min à pied\nVers Avenue Saint-Marc\nDonnées chargées le 24 nov. 2026, 00:06\nPage 23 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 24,
+      "id": "neighborhood-transit-night-map",
+      "title": "Noctiliens à proximité",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nNoctiliens à proximité\n\nArrêts à 1 km ou moins, et accès à pied en moins de 15 min.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nNoctilien · 5 lignes\nMouton-Duvernet\n≈ 7 min à pied\nVers Mairie de Saint-Ouen - République · Gare de La Croix de Berny · Porte d'Orléans\nMouton-Duvernet\n≈ 7 min à pied\nVers Châtelet · Hôpital de Longjumeau · Porte d'Orléans\nAlésia - Maine\n11 min à pied\nVers Gare Montparnasse · Gare de Chaville-Rive Droite · Centre Bus\nDenfert-Rochereau - Arago\n11 min à pied\nVers Châtelet · Gare de Saint-Rémy-lès-Chevreuse\nDenfert-Rochereau - Arago\n11 min à pied\nVers Châtelet · Gare d'Arpajon\nDonnées chargées le 24 nov. 2026, 00:06\nPage 24 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 25,
+      "id": "employment-hubs-map",
+      "title": "Trajets vers les pôles d’emploi",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nTrajets vers les pôles d’emploi\n\nTrajets retenus par le calcul du Verdict, sans nouvel appel de routage.\n\n1\n2\n3\n4\n5\n© contributeurs OpenStreetMap · OpenFreeMap\nTrajets vers les pôles d’emploi · 5\n1\nLa Défense\n2\nVal de Fontenay\n3\nNanterre La Folie\n4\nLa Plaine Saint-Denis\n5\nVélizy\nTrajets retenus par le calcul du Verdict, sans nouvel appel de routage.\nDonnées chargées le 24 nov. 2026, 00:06\nPage 25 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 26,
+      "id": "employment-access-details-1",
+      "title": "Détail des trajets vers les pôles d’emploi · page 1/3",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des trajets vers les pôles d’emploi · page 1/3\n1\nLa Défense\n\n27 min de trajet\n\n29 min écoulées\n\nAttente initiale : 3 min\n\nMarche : 7 min\n\n1 correspondance(s)\n\nStation : La Défense\n\nLignes : B · A\n\nRER\n\nÉtapes connues : 20 avenue René Coty, 75014 Paris → Denfert-Rochereau → Châtelet - Les Halles → La Défense\n\n2\nVal de Fontenay\n\n33 min de trajet\n\n36 min écoulées\n\nAttente initiale : 3 min\n\nMarche : 7 min\n\n1 correspondance(s)\n\nStation : Val de Fontenay\n\nLignes : B · A\n\nRER\n\nÉtapes connues : 20 avenue René Coty, 75014 Paris → Denfert-Rochereau → Châtelet - Les Halles → Val de Fontenay\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 26 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 27,
+      "id": "employment-access-details-2",
+      "title": "Détail des trajets vers les pôles d’emploi · page 2/3",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des trajets vers les pôles d’emploi · page 2/3\n3\nNanterre La Folie\n\n34 min de trajet\n\n36 min écoulées\n\nAttente initiale : 3 min\n\nMarche : 7 min\n\n2 correspondance(s)\n\nStation : Nanterre-La-Folie\n\nLignes : B · A · E\n\nRER\n\nÉtapes connues : 20 avenue René Coty, 75014 Paris → Denfert-Rochereau → Châtelet - Les Halles → La Défense → Nanterre-La-Folie\n\n4\nLa Plaine Saint-Denis\n\n36 min de trajet\n\n38 min écoulées\n\nAttente initiale : 3 min\n\nMarche : 7 min\n\n1 correspondance(s)\n\nStation : Saint-Denis - Pleyel\n\nLignes : B · 14\n\nRER · METRO\n\nÉtapes connues : 20 avenue René Coty, 75014 Paris → Denfert-Rochereau → Châtelet - Les Halles → Châtelet → Saint-Denis - Pleyel\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 27 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 28,
+      "id": "employment-access-details-3",
+      "title": "Détail des trajets vers les pôles d’emploi · page 3/3",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des trajets vers les pôles d’emploi · page 3/3\n5\nVélizy\n\n62 min de trajet\n\n63 min écoulées\n\nAttente initiale : 1 min\n\nMarche : 8 min\n\n2 correspondance(s)\n\nStation : Vélizy 2\n\nLignes : 4 · 194 · T6\n\nMETRO · BUS · TRAM\n\nÉtapes connues : 20 avenue René Coty, 75014 Paris → Mouton-Duvernet → Porte d'Orléans → Châtillon - Montrouge → Vélizy 2 → Vélizy\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 28 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 29,
+      "id": "greenery-canopy-map",
+      "title": "Couverture des espaces verts",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nCouverture des espaces verts\n\nCouvert arboré mesuré autour de l’adresse et dans la commune, selon les géométries publiées.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nCouvert arboré mesuré\nGéométries de couvert arboré chargées.\nNature en Ville · IGN · 2021–2023 · 22 %\nNature en Ville · IGN · 2021–2023 · 18,2 %\nDonnées chargées le 24 nov. 2026, 00:06\nPage 29 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 30,
+      "id": "greenery-map",
+      "title": "Parcs et espaces verts",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nParcs et espaces verts\n\nParcs et bois cités dans les points forts du Verdict.\n\nJardin du Luxembourg\nJardin Marie-Therese Auffray\nSquare Claude-Nicolas Ledoux\nJardinets De L'Avenue Rene Coty\n1\n© contributeurs OpenStreetMap · OpenFreeMap\nEspaces verts des faits positifs · 3 · Les numéros correspondent aux pages de détail suivantes.\nDonnées chargées le 24 nov. 2026, 00:06\nPage 30 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 31,
+      "id": "green-access-details-1",
+      "title": "Accès aux parcs et espaces verts",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nAccès aux parcs et espaces verts\n1\nJardin du Luxembourg\n\nÀ pied · 31 min · mesuré\n\nEn transport · 15 min · mesuré\n\nLignes : B\n\nStation : Luxembourg\n\n2\nJardin Marie-Therese Auffray\n\nÀ pied · ≈ 6 min · estimé\n\nTracé indisponible ; le site reste répertorié.\n\nEspaces verts et assimilés\n\n3\nSquare Claude-Nicolas Ledoux\n\nÀ pied · ≈ 7 min · estimé\n\nTracé indisponible ; le site reste répertorié.\n\nEspaces verts et assimilés\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 31 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 32,
+      "id": "noise-map",
+      "title": "Bruit à l’échelle du quartier",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nBruit à l’échelle du quartier\n\nCouche Bruitparif détaillée, au niveau de zoom haute précision, autour de l’adresse.\n\n© contributeurs OpenStreetMap · OpenFreeMap · Bruitparif · carte stratégique 2024\nCalme\nIntermédiaire\nBruyant\nDonnées chargées le 24 nov. 2026, 00:06\nPage 32 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 33,
+      "id": "transport",
+      "title": "Transports",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nTransports\n\n9 / 10\n\nPoints forts\nChâtelet en 15 min\nGare du Nord en 18 min\nGare Montparnasse en 12 min\nChâtelet sans correspondance\nTramway T3a à Montsouris joignable en 10 min via BUS 88, BUS 38, BUS 92, BUS BIEVRES, BUS 21, BUS 216, BUS 68\nRER B — tronçon commun Aulnay-sous-Bois – Bourg-la-Reine à Denfert-Rochereau joignable en 11 min à pied\nRégularité des transports proches : 93 %\nPoints faibles\nDernier passage théorique de Train TER vers 19:43\nRepères et données\nHub d’emplois : La Défense en 27 min\nHub d’emplois : Nanterre La Folie en 34 min\nHub d’emplois : La Plaine Saint-Denis en 36 min\nHub d’emplois : Val de Fontenay en 33 min\nHub d’emplois : Vélizy en 62 min\nFréquence théorique en pointe (Métro 5) : 1.8 min\n\n60 autres éléments sont consultables dans le Verdict en ligne.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 33 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 34,
+      "id": "daily-life",
+      "title": "Vie quotidienne",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nVie quotidienne\n\n10 / 10\n\nPoints forts\nMarché Auguste-Blanqui · 20 min à pied · 13 min 36 s via 6 en direct\nMarché Alésia · 13 min à pied\nMarché Mouton-Duvernet · 11 min à pied\nMarché Edgar Quinet · 27 min à pied · 14 min 01 s via 6 en direct\nSupermarchés de taille moyenne à moins de 10 min à pied : E.Leclerc (≈7 min) · > 1 000 m² (estimé)\nRue commerçante riche : fromagerie, boucherie, traiteur et boulangerie à environ 10 min\nSupermarchés à moins de 10 min à pied : Franprix (≈2 min) · Ganam Mini Market (≈3 min) · U Express (≈4 min) · Diana exotique (≈5 min) · Carrefour City (≈5 min) · Panier Sympa (≈5 min) · Vel Alimentation (≈5 min) · Les Saisonniers (≈5 min) · NOUS anti-gaspi (≈5 min) · Carrefour Express (≈5 min) · Carrefour City (≈5 min) · Monoprix (≈5 min) · Biocoop (≈6 min) · Marché Saint-Jacques (≈6 min) · Photomaton (≈6 min) · Le Panier d'Alesia (≈6 min) · Franprix (≈6 min) · Carrefour Express (≈6 min) · Carrefour City (≈6 min) · Monoprix (≈6 min) · Franprix (≈7 min) · Naturalia (≈7 min) · E.Leclerc (≈7 min) · G20 (≈7 min) · Magau (≈7 min) · Supermarché (≈8 min) · Franprix (≈8 min) · Lidl (≈8 min) · G20 (≈8 min) · Les Magasins Couche Tard (≈8 min) · Ali Exotique Market (≈8 min) · Speed Market (≈9 min) · Vijith (≈9 min) · Leader Supermarket (≈9 min) · Gowry Alimentation (≈9 min) · Aldi (≈9 min) · R. Tharma Stores (≈9 min) · Carrefour Market (≈9 min) · Franprix (≈9 min) · Omi Maiko (≈9 min) · Franprix (≈9 min) · Happy Panier (≈9 min) · Supermarché (≈9 min) · Thipika Supermarché (≈9 min) · Smak (≈9 min)\nRepères et données\nMarché Cervantes · 26 min 22 s via 62 en direct\nMarché Bercy · 29 min 20 s via 6 en direct\nMarché Les Halles · 21 min 00 s via B en direct\nMarché Vincent Auriol · 16 min 21 s via 6 en direct\nMarché Maison-Blanche · 22 min 13 s via 62 en direct\nMarché Bobillot · 22 min à pied · 19 min 26 s via BIEVRES en direct\n\n25 autres éléments sont consultables dans le Verdict en ligne.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 34 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 35,
+      "id": "nature-leisure",
+      "title": "Nature & loisirs",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nNature & loisirs\n\n10 / 10\n\nPoints forts\nJardin du Luxembourg accessible en 13 min via RER B · 22 ha\nPathé Alésia · 10 min à pied · 9 min 36 s via 62 en direct · Cinéma de taille moyenne\nJardin Marie-Therese Auffray à environ 6 min à pied · 2650 m²\nSquare Claude-Nicolas Ledoux à environ 7 min à pied · 2535 m²\nJardinets De L'Avenue Rene Coty, espace vert géré à 30 m\nLieu culturel, sportif ou d’intérêt « Atelier Vermeer » à environ 1 min\nRepères et données\nCouverture arborée de la commune · 22 %\nQuartier peu arboré · 18.2 %\nParc Montsouris · accès en 11 min\nSquare du Serment-de-Koufra · accès en 14 min\nParc du Crédit Agricole · accès en 17 min\nSquare René-Le-Gall · accès en 18 min\n\n8 autres éléments sont consultables dans le Verdict en ligne.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 35 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 36,
+      "id": "health",
+      "title": "Santé",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nSanté\n\n8 / 10\n\nPoints forts\nClinique du Louvre · 28 min via B en direct\nCentre médical de l'institut Pasteur · 19 min via 6 en direct\nInstitut de la Vue Paris Saint-Joseph · 22 min via 62 en direct\nCentre de santé Saint Jacques · 23 min via 6 en direct\nHôpital de jour Raymond Cahn - Cerep-Phymentin · 14 min via B en direct\nArnaud Sananes · 19 min via 62 en direct\nInstitut Curie · 19 min via B en direct\n\n26 autres éléments sont consultables dans le Verdict en ligne.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 36 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 37,
+      "id": "health-access-map",
+      "title": "Accès aux lieux de santé",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nAccès aux lieux de santé\n\nPharmacies et hôpitaux des facts positifs Santé, avec les seuls tracés fiables déjà disponibles.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n© contributeurs OpenStreetMap · OpenFreeMap\nAccès aux lieux de santé · 48\nPharmacies et hôpitaux des facts positifs Santé, avec les seuls tracés fiables déjà disponibles.\nLes numéros correspondent aux pages de détail suivantes.\nDonnées chargées le 24 nov. 2026, 00:06\nPage 37 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 38,
+      "id": "health-access-details-1",
+      "title": "Détail des accès aux lieux de santé · page 1/6",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des accès aux lieux de santé · page 1/6\n1\nPharmacie Coty-Issoire\n\nPharmacie · à pied · ≈ 2 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n2\nPharmacie Sarrette\n\nPharmacie · à pied · ≈ 4 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n3\nDroguerie\n\nPharmacie · à pied · ≈ 4 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n4\nPharmacie Chouvin\n\nPharmacie · à pied · ≈ 5 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n5\nPharmacie de l'avenue\n\nPharmacie · à pied · ≈ 5 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n6\nParashop\n\nPharmacie · à pied · ≈ 5 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n7\nPharmacie du Lion\n\nPharmacie · à pied · ≈ 6 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n8\nPharmacie\n\nPharmacie · à pied · ≈ 7 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 38 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 39,
+      "id": "health-access-details-2",
+      "title": "Détail des accès aux lieux de santé · page 2/6",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des accès aux lieux de santé · page 2/6\n9\nGrande Pharmacie Alésia\n\nPharmacie · à pied · ≈ 7 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n10\nSarl Pharmacie Place Denfert-Rochereau\n\nPharmacie · à pied · ≈ 8 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n11\nPharmacie de la Mairie\n\nPharmacie · à pied · ≈ 8 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n12\nPharmacie Homéopathique Maine Vally\n\nPharmacie · à pied · ≈ 8 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n13\nLedos Podologie\n\nPharmacie · à pied · ≈ 8 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n14\nPharmacie du Parc\n\nPharmacie · à pied · ≈ 9 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n15\nGrande Pharmacie Daguerre\n\nPharmacie · à pied · ≈ 9 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n16\nPharmacie Raspail 14e\n\nPharmacie · à pied · ≈ 9 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 39 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 40,
+      "id": "health-access-details-3",
+      "title": "Détail des accès aux lieux de santé · page 3/6",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des accès aux lieux de santé · page 3/6\n17\nHôpital Tarnier\n\nHôpital · en transport · 13 min · mesuré\n\nLignes : B\n\nStation : Port Royal\n\n18\nMaternité Port Royal\n\nHôpital · en transport · 13 min · mesuré\n\nLignes : B\n\nStation : Port Royal\n\n19\nHôpital de jour Raymond Cahn - Cerep-Phymentin\n\nHôpital · en transport · 14 min · mesuré\n\nLignes : B\n\nStation : Cité Universitaire\n\n20\nGHU Paris Psychiatrie & neurosciences - site Sainte-Anne\n\nHôpital · en transport · 14 min · mesuré\n\nLignes : 88\n\nStation : Alésia - René Coty\n\n21\nInstitut Mutualiste Montsouris\n\nHôpital · en transport · 14 min · mesuré\n\nLignes : 88\n\nStation : Parc Montsouris\n\n22\nHôpital Cochin\n\nHôpital · en transport · 17 min · mesuré\n\nLignes : B\n\nStation : Port Royal\n\n23\nHôpital du Val de Grâce\n\nHôpital · en transport · 18 min · mesuré\n\nLignes : B\n\nStation : Port Royal\n\n24\nIPOP Institut d'ORL Pédiatrique\n\nHôpital · en transport · 18 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 40 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 41,
+      "id": "health-access-details-4",
+      "title": "Détail des accès aux lieux de santé · page 4/6",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des accès aux lieux de santé · page 4/6\n25\nArnaud Sananes\n\nHôpital · en transport · 19 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\n26\nHôpital Broca\n\nHôpital · en transport · 19 min · mesuré\n\nLignes : 6\n\nStation : Glacière\n\n27\nInstitut Curie\n\nHôpital · en transport · 19 min · mesuré\n\nLignes : B\n\nStation : Luxembourg\n\n28\nCentre médical de l'institut Pasteur\n\nHôpital · en transport · 19 min · mesuré\n\nLignes : 6\n\nStation : Pasteur\n\n29\nHôpital Privé des Peupliers\n\nHôpital · en transport · 20 min · mesuré\n\nLignes : 62\n\nStation : Bobillot - Tolbiac\n\n30\nHôtel-Dieu\n\nHôpital · en transport · 21 min · mesuré\n\nLignes : B\n\nStation : Saint-Michel Notre-Dame\n\n31\nHôpital Necker Enfants Malades\n\nHôpital · en transport · 22 min · mesuré\n\nLignes : 6\n\nStation : Pasteur\n\n32\nInstitut de la Vue Paris Saint-Joseph\n\nHôpital · en transport · 22 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 41 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 42,
+      "id": "health-access-details-5",
+      "title": "Détail des accès aux lieux de santé · page 5/6",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des accès aux lieux de santé · page 5/6\n33\nHôpital La Collégiale\n\nHôpital · à pied · ≈ 22 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n34\nLes Colombages\n\nHôpital · en transport · 23 min · mesuré\n\nLignes : 62\n\nStation : Alésia - Didot\n\n35\nHôpital Pitié-Salpêtrière\n\nHôpital · en transport · 23 min · mesuré\n\nLignes : 6\n\nStation : Chevaleret\n\n36\nCentre de santé Saint Jacques\n\nHôpital · en transport · 23 min · mesuré\n\nLignes : 6\n\nStation : Pasteur\n\n37\nFondation Hospitalière Sainte-Marie\n\nHôpital · en transport · 24 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\n38\nAura\n\nHôpital · en transport · 24 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\n39\nClinique Alleray Labrouste\n\nHôpital · en transport · 24 min · mesuré\n\nLignes : 62\n\nStation : Labrouste\n\n40\nClinique Arago\n\nHôpital · en transport · 25 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 42 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 43,
+      "id": "health-access-details-6",
+      "title": "Détail des accès aux lieux de santé · page 6/6",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nDétail des accès aux lieux de santé · page 6/6\n41\nHôpital Léopold Bellan\n\nHôpital · en transport · 25 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\n42\nHôpital Saint-Joseph\n\nHôpital · en transport · 25 min · mesuré\n\nLignes : 62\n\nStation : Plaisance - Hôpital Saint-Joseph\n\n43\nClinique du Sport\n\nHôpital · à pied · ≈ 26 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n44\nHôpital des Gardiens de la Paix\n\nHôpital · à pied · ≈ 26 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n45\nUnité de Soins de Suite de la Fondation Rothschild\n\nHôpital · en transport · 28 min · mesuré\n\nLignes : 6\n\nStation : Daumesnil\n\n46\nClinique du Louvre\n\nHôpital · en transport · 28 min · mesuré\n\nLignes : B\n\nStation : Châtelet - Les Halles\n\n47\nClinique Geoffroy Saint-Hilaire\n\nHôpital · à pied · ≈ 28 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n48\nCentre Hospitalier Public Fondation Vallée\n\nHôpital · en transport · 29 min · mesuré\n\nLignes : B\n\nStation : Gentilly\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 43 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 44,
+      "id": "education",
+      "title": "Éducation",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉducation\n\n10 / 10\n\nÉcole primaire\nÉtablissements recensés : 20\nÉcole maternelle\nÉtablissements recensés : 12\nCrèche\nÉtablissements recensés : 37\nCollège\nÉtablissements recensés : 21\nLycée\nÉtablissements recensés : 9\nFormation ou établissement spécialisé\nÉtablissements recensés : 35\nDonnées chargées le 24 nov. 2026, 00:06\nPage 44 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 45,
+      "id": "education-details-1",
+      "title": "Établissements scolaires · page 1/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 1/8\nÉcole primaire\nÉcole Primaire (≈3 min)\nÉcole primaire privée Sévigné (≈7 min)\nÉcole élémentaire Arago (≈7 min)\nÉcole élémentaire d'Alésia (≈8 min)\nÉcole élémentaire publique boulard (≈8 min)\nÉcole primaire Prisse d'Avennes (≈9 min)\nÉcole élémentaire de la Glacière (≈9 min)\nÉcole primaire privée Notre-Dame de France (≈9 min)\nÉcole Élémentaire Severo (≈11 min)\nÉcole Élémentaire (≈11 min)\nÉcole élémentaire Antoine Chantin (≈11 min)\nÉcole élémentaire Vulpian (≈12 min)\nÉcole Élémentaire Hyppolite Maindron (≈13 min)\nÉcole Élémentaire Asseline (≈13 min)\nÉcole Élémentaire Hippolyte Maindron (≈13 min)\nÉcole élémentaire privée La Bruyère-Sainte-Isabelle (≈14 min)\nÉcole élémentaire de la Providence (école B) (≈15 min)\nÉcole primaire Providence (≈15 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 45 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 46,
+      "id": "education-details-2",
+      "title": "Établissements scolaires · page 2/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 2/8\nÉcole primaire\nÉcole élémentaire de la Providence (école A) (≈15 min)\nÉcole élémentaire d'application Arago (≈15 min)\nÉcole maternelle\nÉcole maternelle publique (≈7 min)\nÉcole Maternelle 34 rue Sarrette (≈8 min)\nÉcole Maternelle Boulard (≈8 min)\nÉcole maternelle Jean Dolent (≈8 min)\nÉcole maternelle de la Glacière (≈9 min)\nÉcole Maternelle Sarrette A (≈9 min)\nÉcole Maternelle (≈11 min)\nÉcole maternelle Maurice Ripoche (≈12 min)\nÉcole maternelle Antoine Chantin (15) (≈12 min)\nÉcole Maternelle Hippolyte Maindron (≈13 min)\nÉcole maternelle Paul Gervais (≈13 min)\nÉcole maternelle Espérance (≈14 min)\nCrèche\nCrèche familiale municipale Broussais (≈3 min)\nLa maison enchantée (≈3 min)\nHalte Garderie Municipale Broussais (≈3 min)\nLes Petits Lutins de L'art (≈3 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 46 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 47,
+      "id": "education-details-3",
+      "title": "Établissements scolaires · page 3/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 3/8\nCrèche\nBabilou (≈3 min)\ncrèche people & baby (≈5 min)\nÉcole du cirque (≈6 min)\nBabilou (≈6 min)\nCrèche collective (≈7 min)\nCrèche collective municipale Cabanis (≈7 min)\nBabilou (≈7 min)\nCrêche parentale Pirouett' (≈8 min)\nChrysalide (≈9 min)\nCrèche du Petit-Moulin (≈9 min)\nLa cabane de Liancourt (≈9 min)\nCrèche Charles Fénelon (≈9 min)\nFamily Sphere (≈10 min)\nLe berceau des rois (≈11 min)\nPeople & baby (≈11 min)\nCrèche municipale Liancourt (≈11 min)\nLes Ti Mannai (≈11 min)\nMairie de Paris (≈12 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 47 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 48,
+      "id": "education-details-4",
+      "title": "Établissements scolaires · page 4/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 4/8\nCrèche\nCrèche collective municipale Hippolyte Maindron (≈12 min)\nMicro crèche - la cabane (≈12 min)\nTillou Crèche (≈13 min)\nMicro-crèche Pernety (≈13 min)\nCrèche Cochin (≈13 min)\nCrèche Collective Municipale Barrault (≈14 min)\nCrèche Municipale Pascal (≈14 min)\nCrèche Babilou Paris Edouard Jacques (≈14 min)\nCrèche municipale (≈14 min)\nCrèche collective (≈14 min)\nCrèche familiale Garenne Sainte-Léonie (≈14 min)\nCrèche collective municipale de la Garenne (≈14 min)\nLa Maison Bleue (≈15 min)\nPerlimpinpin (≈15 min)\nLa Cool Douche (≈15 min)\nCollège\nInstitut de formation en soins infirmiers - hôpital Cochin-La Rochefoucauld (≈3 min)\nInstitut de formation en soins infirmiers Virginie Olivier (≈6 min)\nÉcole d'animation, VFX et jeu vidéo (≈6 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 48 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 49,
+      "id": "education-details-5",
+      "title": "Établissements scolaires · page 5/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 5/8\nCollège\nCollège Jean Moulin (≈7 min)\nCollège Saint-Exupéry (≈7 min)\nÉcole Supérieure de Tourisme (≈8 min)\nFaculté de théologie protestante de Paris (≈8 min)\nCollège Alphonse Daudet (≈9 min)\nCollège privé Notre-Dame de France (≈9 min)\nCollège et Lycée privés Morvan (≈9 min)\nPPA Business School (≈10 min)\nÉcole normale supérieure – Campus de Jourdan (≈10 min)\nCollège Georges Braque (≈11 min)\nÉcole Supérieure de Travail Social (≈11 min)\nArtmedium Cours de Dessin (≈11 min)\nÉcole Camondo (≈11 min)\nÉcole Spéciale d'Architecture (≈12 min)\nCollège Rodin (≈14 min)\nCollège privé La Bruyère-Sainte-Isabelle (≈15 min)\nLycée hôtelier Guillaume Tirel (≈15 min)\nESCG Paris (≈15 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 49 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 50,
+      "id": "education-details-6",
+      "title": "Établissements scolaires · page 6/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 6/8\nLycée\nLycée général et technologique Émile Dubois (≈5 min)\nLycée général privé Notre-Dame de France (≈9 min)\nLycée professionnel Erik Satie (≈9 min)\nLycée polyvalent privé Catherine Labouré (≈10 min)\nSection d'enseignement professionnel du Lycée polyvalent Lucas de Nehou (≈11 min)\nLycée Rodin (≈13 min)\nLycée Municipal d'Adultes Philippe Leclerc de Hauteclocque (≈14 min)\nLycée professionnel Corvisart-Arts Graphiques et des Arts du Livre (≈14 min)\nLycée polyvalent Le Rebours (≈15 min)\nFormation ou établissement spécialisé\nAuto École GP Conduite (≈2 min)\nÉtablissement éducatif (≈3 min)\nL'école de musique (≈4 min)\nDestination permis (≈4 min)\nCours privé Alfred de Musset (≈4 min)\nIMEP (≈5 min)\nUniversité de Paris (≈6 min)\nCours de guitare classique et jazz (≈7 min)\nE.P.PU Sibelle (≈7 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 50 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 51,
+      "id": "education-details-7",
+      "title": "Établissements scolaires · page 7/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 7/8\nFormation ou établissement spécialisé\nGSL Coaching (≈7 min)\nAuto-moto école Denfert (≈9 min)\nÉtablissement éducatif (≈9 min)\nGroupe scolaire Notre-Dame de France (≈9 min)\nObservatoire de Paris (≈10 min)\nÉcole Wurtz (≈10 min)\nAHPermis (≈11 min)\n14 campus (≈11 min)\nÉcole Léon-Maurice Nordmann (≈11 min)\nCER (≈11 min)\nMilado (≈12 min)\nL'Apprenti Musicien (≈12 min)\nLISAA Design graphique (≈12 min)\nAuto-école Glacière (≈13 min)\nUniversité Paris 1 Panthéon Sorbonne Maison Internationale (≈13 min)\nAcadémie Internationale de Management (AIM) (≈13 min)\nCours de guitare (≈13 min)\nLes Petits Bilingues (≈13 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 51 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 52,
+      "id": "education-details-8",
+      "title": "Établissements scolaires · page 8/8",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nÉtablissements scolaires · page 8/8\nFormation ou établissement spécialisé\nGénération Permis (≈14 min)\nStudio international (≈14 min)\nCité scolaire Rodin (≈14 min)\nCité Internationale Universitaire (≈14 min)\nLearn and fun (≈14 min)\nUniversité Paris 1 Panthéon Sorbonne Centre René-Cassin (≈15 min)\nCité Internationale Universitaire de Paris (≈15 min)\nÉcole Ozar Hatorah (≈15 min)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 52 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 53,
+      "id": "living-environment",
+      "title": "Cadre de vie",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nCadre de vie\n\n3 / 10\n\nPoints faibles\nEnvironnement sonore au point : bruyant (0/10)\nRepères et données\nQualité de l’air au point : intermédiaire (5/10)\nVariation sonore autour de l’adresse : de très calme à bruyant (0–10/10)\nDonnées chargées le 24 nov. 2026, 00:06\nPage 53 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 54,
+      "id": "security",
+      "title": "Sécurité",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nSécurité\n\n4 / 10\n\nPoints faibles\nViolences physiques hors cadre familial : parmi les 18 % de communes avec le plus de faits enregistrés\nVols violents sans arme : parmi les 6 % de communes avec le plus de faits enregistrés\nRepères et données\nCambriolages de logements : parmi les 26 % de communes avec le moins de faits enregistrés\nVols liés aux véhicules : parmi les 47 % de communes avec le moins de faits enregistrés\nDestructions et dégradations volontaires : parmi les 73 % de communes avec le moins de faits enregistrés\nDonnées chargées le 24 nov. 2026, 00:06\nPage 54 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 55,
+      "id": "real-estate-map",
+      "title": "Carte des prix immobiliers",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nCarte des prix immobiliers\n\nPrix médian DVF global par maille publiée ; les mailles restent discrètes.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nPrix médian tous types · €/m²\nParis 14e Arrondissement · 2021–2025\n8 525–9 341 €/m²\n9 341–10 157 €/m²\n10 157–10 973 €/m²\n10 973–11 788 €/m²\n11 788–12 604 €/m²\nZone proche · rayon de 600 m\nReste du quartier IRIS\nAutres zones de la commune\nAucune maille publiée dans cette zone (seuil de confidentialité ou absence de ventes).\nSource : DGFiP, fichier DVF géolocalisé diffusé sur data.gouv.fr. Traitement : VibeIDFM. · Licence Ouverte / Open Licence version 2.0\nDonnées chargées le 24 nov. 2026, 00:06\nPage 55 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 56,
+      "id": "real-estate-charts",
+      "title": "Prix et activité immobilière",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nPrix et activité immobilière\n\nSéries publiées, sans interpolation ni prévision.\n\nPrix médian · €/m²\n9 660 €/m²\nPrix moyen · €/m²\n9 681 €/m²\nTransactions\n174\nPrix médian pondéré des mailles proches et du reste du quartier\n\nComparatif local indisponible : un des deux échantillons publiés est insuffisant.\n\nHistorique annuel\n\nParc de Montsouris 5 · 2021–2025\n\n2021\n2022\n2023\n2024\n2025\n10 633\n7 906\n2021 · 10 633 €/m² · 43 transactions\n2022 · 10 208 €/m² · 41 transactions\n2023 · 9 496 €/m² · 36 transactions\n2024 · 7 906 €/m² · 24 transactions\n2025 · 9 275 €/m² · 30 transactions\nTransactions\n2021\n2022\n2023\n2024\n2025\n43\n0\nMaisons · Appartements\n\nPrix séparés par type indisponibles à cette portée publiée.\n\nPortée : Parc de Montsouris 5 · Période DVF : 2021–2025 · 174 transactions\n\nLes médianes locales sont pondérées par les transactions des mailles publiées. Les ventes et leur composition varient dans le temps ; les séries ne sont pas des prévisions.\n\nSource : DGFiP, fichier DVF géolocalisé diffusé sur data.gouv.fr. Traitement : VibeIDFM.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 56 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 57,
+      "id": "comparison",
+      "title": "Comparaison des quartiers",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nComparaison des quartiers\n\nParis\n\nQuartier étudié\nParc de Montsouris 5\n\n\tQuartier étudié\tMédiane des autres IRIS\tRang\nCommerces recensés\t247,1 /km²\t531,6 /km²\t736 sur 992\nActivités économiques recensées\t317,7 /km²\t665,2 /km²\t735 sur 992\nParcs et espaces verts\t0 %\t0 %\t408 sur 992\nStations de transport\t23,5 /km²\t29,7 /km²\t574 sur 992\n\nLes indicateurs comparent les quartiers statistiques IRIS de la commune. Le rang 1 correspond à la valeur la plus élevée parmi les quartiers documentés pour cet indicateur.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 57 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 58,
+      "id": "sources",
+      "title": "Sources et limites",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nSources et limites\nPérimètre et limites\nLa note et les faits décrivent l’adresse étudiée. Les chiffres communaux et la comparaison reposent sur le découpage statistique IRIS.\nLes chiffres représentent les lieux recensés dans les jeux de données disponibles. Une donnée manquante est signalée séparément d’une valeur de zéro.\nCatégories non notées faute de données suffisantes — Établissements scolaires · page 3/8, Établissements scolaires · page 4/8, Établissements scolaires · page 5/8, Établissements scolaires · page 6/8, Établissements scolaires · page 7/8, Établissements scolaires · page 8/8, Cadre de vie, Sécurité\nQuota ORS épuisé : les parcours piétons manquants sont estimés (≈). Les parcours déjà en cache et les horaires GTFS restent utilisables.\nSources signalées comme anciennes — Moyennes horaires temps réel des polluants réglementés\nDonnées utilisées\nContours statistiques IRIS · INSEE — fichier fourni au projet · Édition présente dans le fichier fourni\nInventaire des lieux · OpenStreetMap et sources complémentaires · 15 sept. 2026\nParcs publics · Institut Paris Region\nRéseau de transport · Île-de-France Mobilités\nCalendrier et avancement du Grand Paris Express · Société des grands projets · Calendrier 2026–2031 vérifié le 1er septembre 2026\nEmprises de gestion des espaces verts · Département des Hauts-de-Seine · 1953\nEspaces verts et assimilés · Ville de Paris — Paris Data · Couche des emprises publiques traitée par Paris Data\nPoint de localisation des gares du Grand Paris Express · Société des grands projets · Coordonnées 2016, projet revérifié en 2026\nStatistiques air-bruit · Airparif et Bruitparif · 2024\nCouches SIG air-bruit – 9 classes · Airparif et Bruitparif · 2024\nMoyennes horaires temps réel des polluants réglementés · Laboratoire Central de Surveillance de la Qualité de l’Air · Temps réel horaire\nBase statistique communale de la délinquance enregistrée · Service statistique ministériel de la sécurité intérieure · 2016–2025, géographie 2026\nBase des séries chronologiques du SSMSI · Service statistique ministériel de la sécurité intérieure · Séries annuelles disponibles jusqu’en 2025\nAPI Découpage administratif · Etalab / data.gouv.fr\nRéférentiels et données de transport franciliens · Île-de-France Mobilités\nQualité de service des transports en commun franciliens · Île-de-France Mobilités — consolidation RATP, SNCF et opérateurs · 2025\nDonnées OpenStreetMap utilisées par openrouteservice · Contributeurs OpenStreetMap\nDonnées chargées le 24 nov. 2026, 00:06\nPage 58 sur 59",
+      "mapNotices": []
+    },
+    {
+      "page": 59,
+      "id": "closing",
+      "title": "Mot de la fin",
+      "text": "TransportClock · Verdict\n\n20 avenue René Coty, 75014 Paris\n\nMot de la fin\n\nLes points à retenir pour cette adresse\n\nPoints forts\nJardin du Luxembourg accessible en 13 min via RER B · 22 ha\nChâtelet en 15 min\nPoints faibles\nViolences physiques hors cadre familial : parmi les 18 % de communes avec le plus de faits enregistrés\nVols violents sans arme : parmi les 6 % de communes avec le plus de faits enregistrés\n\nLe Verdict en ligne permet de revoir les faits détaillés et d’explorer les trajets depuis cette adresse.\n\nDonnées chargées le 24 nov. 2026, 00:06\nPage 59 sur 59",
+      "mapNotices": []
+    }
+  ],
+  "previewErrors": [
+    {
+      "page": "pdf-preview",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    }
+  ],
+  "previewHttpErrors": [
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    }
+  ]
+}

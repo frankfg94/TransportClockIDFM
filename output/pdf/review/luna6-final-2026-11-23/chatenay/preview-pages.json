@@ -1,0 +1,767 @@
+{
+  "previewUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.764151&lon=2.267785&address=277+avenue+de+la+division+leclerc+chatenay+malabry&city=Ch%C3%A2tenay-Malabry&pdf=1",
+  "layout": {
+    "error": null,
+    "pages": [
+      {
+        "page": 1,
+        "id": "contents-1",
+        "title": "Sommaire · 1/3",
+        "bodyHeight": 981,
+        "flowHeight": 719
+      },
+      {
+        "page": 2,
+        "id": "contents-2",
+        "title": "Sommaire · 2/3",
+        "bodyHeight": 981,
+        "flowHeight": 552
+      },
+      {
+        "page": 3,
+        "id": "contents-3",
+        "title": "Sommaire · 3/3",
+        "bodyHeight": 981,
+        "flowHeight": 224
+      },
+      {
+        "page": 4,
+        "id": "overview",
+        "title": "Verdict global",
+        "bodyHeight": 981,
+        "flowHeight": 522
+      },
+      {
+        "page": 5,
+        "id": "city",
+        "title": "La ville en quelques chiffres",
+        "bodyHeight": 981,
+        "flowHeight": 607
+      },
+      {
+        "page": 6,
+        "id": "commune-commerce-map",
+        "title": "Commerces à proximité de l’adresse",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 7,
+        "id": "nearby-commerce-legend-1",
+        "title": "Légende des commerces · page 1/2",
+        "bodyHeight": 981,
+        "flowHeight": 806
+      },
+      {
+        "page": 8,
+        "id": "nearby-commerce-legend-2",
+        "title": "Légende des commerces · page 2/2",
+        "bodyHeight": 981,
+        "flowHeight": 809
+      },
+      {
+        "page": 9,
+        "id": "commune-commerce-map-overview",
+        "title": "Commerces de la commune",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 10,
+        "id": "commune-commerce-legend-overview",
+        "title": "Légende des commerces",
+        "bodyHeight": 981,
+        "flowHeight": 782
+      },
+      {
+        "page": 11,
+        "id": "city-transit-rail-map",
+        "title": "Tous les transports de la ville · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 12,
+        "id": "neighborhood-transit-rail-map",
+        "title": "Transports autour de l’adresse · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 13,
+        "id": "neighborhood-transit-bus-map",
+        "title": "Bus à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 14,
+        "id": "neighborhood-transit-bus-legend",
+        "title": "Légende complète des bus",
+        "bodyHeight": 981,
+        "flowHeight": 503
+      },
+      {
+        "page": 15,
+        "id": "neighborhood-transit-night-map",
+        "title": "Noctiliens à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 16,
+        "id": "employment-hubs-map",
+        "title": "Trajets vers les pôles d’emploi",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 17,
+        "id": "employment-access-details-1",
+        "title": "Détail des trajets vers les pôles d’emploi · page 1/3",
+        "bodyHeight": 981,
+        "flowHeight": 546
+      },
+      {
+        "page": 18,
+        "id": "employment-access-details-2",
+        "title": "Détail des trajets vers les pôles d’emploi · page 2/3",
+        "bodyHeight": 981,
+        "flowHeight": 578
+      },
+      {
+        "page": 19,
+        "id": "employment-access-details-3",
+        "title": "Détail des trajets vers les pôles d’emploi · page 3/3",
+        "bodyHeight": 981,
+        "flowHeight": 351
+      },
+      {
+        "page": 20,
+        "id": "greenery-canopy-map",
+        "title": "Couverture des espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 21,
+        "id": "greenery-map",
+        "title": "Parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 22,
+        "id": "green-access-details-1",
+        "title": "Accès aux parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 540
+      },
+      {
+        "page": 23,
+        "id": "noise-map",
+        "title": "Bruit à l’échelle du quartier",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 24,
+        "id": "transport",
+        "title": "Transports",
+        "bodyHeight": 981,
+        "flowHeight": 749
+      },
+      {
+        "page": 25,
+        "id": "daily-life",
+        "title": "Vie quotidienne",
+        "bodyHeight": 981,
+        "flowHeight": 453
+      },
+      {
+        "page": 26,
+        "id": "nature-leisure",
+        "title": "Nature & loisirs",
+        "bodyHeight": 981,
+        "flowHeight": 640
+      },
+      {
+        "page": 27,
+        "id": "health",
+        "title": "Santé",
+        "bodyHeight": 981,
+        "flowHeight": 370
+      },
+      {
+        "page": 28,
+        "id": "health-access-map",
+        "title": "Accès aux lieux de santé",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 29,
+        "id": "health-access-details-1",
+        "title": "Détail des accès aux lieux de santé",
+        "bodyHeight": 981,
+        "flowHeight": 610
+      },
+      {
+        "page": 30,
+        "id": "education",
+        "title": "Éducation",
+        "bodyHeight": 981,
+        "flowHeight": 834
+      },
+      {
+        "page": 31,
+        "id": "living-environment",
+        "title": "Cadre de vie",
+        "bodyHeight": 981,
+        "flowHeight": 296
+      },
+      {
+        "page": 32,
+        "id": "security",
+        "title": "Sécurité",
+        "bodyHeight": 981,
+        "flowHeight": 553
+      },
+      {
+        "page": 33,
+        "id": "real-estate-map",
+        "title": "Carte des prix immobiliers",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 34,
+        "id": "real-estate-charts",
+        "title": "Prix et activité immobilière",
+        "bodyHeight": 981,
+        "flowHeight": 673
+      },
+      {
+        "page": 35,
+        "id": "comparison",
+        "title": "Comparaison des quartiers",
+        "bodyHeight": 981,
+        "flowHeight": 543
+      },
+      {
+        "page": 36,
+        "id": "sources",
+        "title": "Sources et limites",
+        "bodyHeight": 981,
+        "flowHeight": 857
+      },
+      {
+        "page": 37,
+        "id": "closing",
+        "title": "Mot de la fin",
+        "bodyHeight": 981,
+        "flowHeight": 354
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page": 1,
+      "id": "contents-1",
+      "title": "Sommaire · 1/3",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nScore du quartier\n\n277 avenue de la division leclerc chatenay malabry\n\nSommaire · 1/3\nVerdict global\n04\nLa ville en quelques chiffres\n05\nCommerces à proximité de l’adresse\n06\nLégende des commerces · page 1/2\n07\nLégende des commerces · page 2/2\n08\nCommerces de la commune\n09\nLégende des commerces\n10\nTous les transports de la ville · Métro, trains, tram et câble\n11\nTransports autour de l’adresse · Métro, trains, tram et câble\n12\nBus à proximité\n13\nLégende complète des bus\n14\nNoctiliens à proximité\n15\nTrajets vers les pôles d’emploi\n16\nDétail des trajets vers les pôles d’emploi · page 1/3\n17\nDétail des trajets vers les pôles d’emploi · page 2/3\n18\nDonnées chargées le 23 nov. 2026, 23:00\nPage 1 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 2,
+      "id": "contents-2",
+      "title": "Sommaire · 2/3",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nSommaire · 2/3\nDétail des trajets vers les pôles d’emploi · page 3/3\n19\nCouverture des espaces verts\n20\nParcs et espaces verts\n21\nAccès aux parcs et espaces verts\n22\nBruit à l’échelle du quartier\n23\nTransports\n24\nVie quotidienne\n25\nNature & loisirs\n26\nSanté\n27\nAccès aux lieux de santé\n28\nDétail des accès aux lieux de santé\n29\nÉducation\n30\nCadre de vie\n31\nSécurité\n32\nCarte des prix immobiliers\n33\nDonnées chargées le 23 nov. 2026, 23:00\nPage 2 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 3,
+      "id": "contents-3",
+      "title": "Sommaire · 3/3",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nSommaire · 3/3\nPrix et activité immobilière\n34\nComparaison des quartiers\n35\nSources et limites\n36\nMot de la fin\n37\nDonnées chargées le 23 nov. 2026, 23:00\nPage 3 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 4,
+      "id": "overview",
+      "title": "Verdict global",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nVerdict global\n\nScore global\n\n9 / 10\nTrès pratique\n\nDonnées exploitables pour 7 catégorie(s) sur 7.\n\nPoints forts\nDomaine de Sceaux accessible en 11 min via Tramway T10 · 163 ha\nDomaine de la Vallée aux Loups accessible en 12 min à pied · 60 ha\nTramway T10 au pied de l’adresse\nCambriolages de logements : parmi les 21 % de communes avec le moins de faits enregistrés\nPoints faibles\nVols violents sans arme : parmi les 20 % de communes avec le plus de faits enregistrés\n\n34 autres éléments sont consultables dans le Verdict en ligne.\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 4 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 5,
+      "id": "city",
+      "title": "La ville en quelques chiffres",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nLa ville en quelques chiffres\n\nChâtenay-Malabry\n\n6,4 km²\nSuperficie couverte\n14\nQuartiers statistiques (IRIS)\n171\nCommerces recensés\n238\nActivités économiques recensées\n88\nStations de transport\n193 ha\nParcs et espaces verts\nDonnées chargées le 23 nov. 2026, 23:00\nPage 5 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 6,
+      "id": "commune-commerce-map",
+      "title": "Commerces à proximité de l’adresse",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nCommerces à proximité de l’adresse\n\nVue rapprochée des commerces recensés autour de l’adresse sélectionnée.\n\n15 min à pied · estimation\n6\n7\n10\n16\n8\n8\n© contributeurs OpenStreetMap · OpenFreeMap\n85 commerces retenus dans la zone de 15 min à pied\n\nLa légende complète figure sur la page suivante.\n\n0 durées routées · 85 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 23 nov. 2026, 23:00\nPage 6 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 7,
+      "id": "nearby-commerce-legend-1",
+      "title": "Légende des commerces · page 1/2",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nLégende des commerces · page 1/2\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n85 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 85 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 13\nBoulangerie\n1\nBeauté\n1\nBoucherie\n1\nÉpicerie\n1\nRestauration rapide\n1\nCoiffeur\n1\nAudioprothèse\n1\nLaverie\n1\nMarché\n1\nOpticien\n1\nPub\n1\nRestaurant\n1\nSupermarché\n1\nPlus de 5 à 10 min · 15\nRestaurant\n4\nBoulangerie\n2\nÉpicerie\n2\nBeauté\n1\nBoucherie\n1\nRestauration rapide\n1\nPompes funèbres\n1\nPrimeur\n1\nCoiffeur\n1\nCommerce\n1\nPlus de 10 à 15 min · 57\nRestaurant\n6\nCoiffeur\n5\nBoulangerie\n3\nÉpicerie\n3\nOpticien\n3\nCommerce\n3\n\nTypes de cette tranche répartis sur une autre page.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 23 nov. 2026,",
+      "mapNotices": []
+    },
+    {
+      "page": 8,
+      "id": "nearby-commerce-legend-2",
+      "title": "Légende des commerces · page 2/2",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nLégende des commerces · page 2/2\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n85 commerces retenus dans la zone de 15 min à pied\n0 durées routées · 85 estimées\nDurée piétonne routée quand elle est disponible ; sinon estimation à vol d’oiseau à 80 m/min. Le cercle pointillé marque 15 min estimées, pas une isochrone.\nLes commerces proviennent de l’inventaire OSM publié pour les communes proches disponibles.\nJusqu’à 5 min · 13\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 5 à 10 min · 15\n\nTypes de cette tranche répartis sur une autre page.\n\nPlus de 10 à 15 min · 57\nCafé\n2\nRestauration rapide\n2\nFleuriste\n2\nAudioprothèse\n2\nSupermarché\n2\nCaviste\n1\nBeauté\n1\nLivres\n1\nBoucherie\n1\nPièces automobiles\n1\nGarage\n1\nFromagerie\n1\nNettoyage\n1\nVêtements\n1\nCosmétiques\n1\nPressing\n1\nPompes funèbres\n1\nJardinerie\n1\nPrimeur\n1\nDécoration intérieure\n1\nCuisines\n1\nLaverie\n1\nMatériel médical\n1\nPresse\n1\nPub\n1\nPoissonnerie\n1\nService\n1\nCordonnier\n1\nThé\n1\n\nTypes d",
+      "mapNotices": []
+    },
+    {
+      "page": 9,
+      "id": "commune-commerce-map-overview",
+      "title": "Commerces de la commune",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nCommerces de la commune\n\nCommerces recensés dans le même inventaire local que celui de la carte interactive de la ville.\n\n6\n13\n22\n17\n22\n8\n11\n16\n5\n7\n8\n6\n16\n© contributeurs OpenStreetMap · OpenFreeMap\n171 commerces recensés dans la commune\n\nLa légende complète figure sur la page suivante.\n\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 23 nov. 2026, 23:00\nPage 9 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 10,
+      "id": "commune-commerce-legend-overview",
+      "title": "Légende des commerces",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nLégende des commerces\n\nNombre de commerces recensés par type dans la zone affichée.\n\n© contributeurs OpenStreetMap · OpenFreeMap\n171 commerces recensés dans la commune\nCommerce\n22\nRestaurant\n21\nBoulangerie\n13\nCoiffeur\n12\nBeauté\n9\nÉpicerie\n9\nRestauration rapide\n6\nOpticien\n6\nSupermarché\n6\nService\n5\nBoucherie\n4\nPub\n4\nCafé\n3\nPressing\n3\nFleuriste\n3\nAudioprothèse\n3\nCuisines\n3\nLaverie\n3\nPièces automobiles\n2\nGarage\n2\nVêtements\n2\nPompes funèbres\n2\nPrimeur\n2\nDécoration intérieure\n2\nPresse\n2\nCaviste\n1\nBar\n1\nVélos\n1\nLivres\n1\nTraiteur\n1\nFromagerie\n1\nNettoyage\n1\nCosmétiques\n1\nProduits surgelés\n1\nJardinerie\n1\nÉquipement de la maison\n1\nSerrurerie\n1\nCentre commercial\n1\nMarché\n1\nMatériel médical\n1\nPâtisserie\n1\nPharmacie\n1\nPoissonnerie\n1\nCordonnier\n1\nThé\n1\nVape\n1\nVin\n1\n© OpenStreetMap contributors · ODbL\nDonnées chargées le 23 nov. 2026, 23:00\nPage 10 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 11,
+      "id": "city-transit-rail-map",
+      "title": "Tous les transports de la ville · Métro, trains, tram et câble",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nTous les transports de la ville · Métro, trains, tram et câble\n\nLignes et stations de métro, RER, train, tramway et câble dans la commune.\n\n•\nLes Peintres\n2 min\n➜\nLa Croix de Berny\n16 min\n➜\nHôpital Béclère\n16 min\n➜\nORLYVAL\nAntony\n18 min\n•\nRobinson\n21 min\n➜\n18\nMassy-Palaiseau\n23–27 min\n➜\n15\nArcueil-Cachan\n29 min\n© contributeurs OpenStreetMap · OpenFreeMap\nMétro · 2 lignes · RER · 2 lignes · Train · 1 ligne · Tram · 3 lignes · Transilien · 1 ligne\nVotre quartier\nLes Peintres\n2 min à pied\nÀ proximité\nLa Croix de Berny\n16 min via Tramway T10\nHôpital Béclère\n16 min via Tramway T10\nAntony\nORLYVAL\n18 min via Tramway T10 → RER B\nRobinson\n21 min via BUS 194\nMassy-Palaiseau\n18\n23 min via Tramway T10 → RER B\n27 min via Tramway T10 → RER B\nArcueil-Cachan\n15\n29 min via Tramway T10 → RER B\nDonnées chargées le 23 nov. 2026, 23:00\nPage 11 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 12,
+      "id": "neighborhood-transit-rail-map",
+      "title": "Transports autour de l’adresse · Métro, trains, tram et câble",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nTransports autour de l’adresse · Métro, trains, tram et câble\n\nLignes et arrêts dans un rayon de 1 km autour de l’adresse étudiée.\n\n•\nLes Peintres\n2 min\n➜\nLa Croix de Berny\n16 min\n➜\nHôpital Béclère\n16 min\n➜\nORLYVAL\nAntony\n18 min\n➜\nRobinson\n21 min\n➜\n18\nMassy-Palaiseau\n23–27 min\n➜\n15\nArcueil-Cachan\n29 min\n© contributeurs OpenStreetMap · OpenFreeMap\nMétro · 2 lignes · RER · 2 lignes · Train · 1 ligne · Tram · 3 lignes · Transilien · 1 ligne\nVotre quartier\nLes Peintres\n2 min à pied\nÀ proximité\nLa Croix de Berny\n16 min via Tramway T10\nHôpital Béclère\n16 min via Tramway T10\nAntony\nORLYVAL\n18 min via Tramway T10 → RER B\nRobinson\n21 min via BUS 194\nMassy-Palaiseau\n18\n23 min via Tramway T10 → RER B\n27 min via Tramway T10 → RER B\nArcueil-Cachan\n15\n29 min via Tramway T10 → RER B\nDonnées chargées le 23 nov. 2026, 23:00\nPage 12 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 13,
+      "id": "neighborhood-transit-bus-map",
+      "title": "Bus à proximité",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nBus à proximité\n\nLignes de bus avec un arrêt à 1 km ou moins de l’adresse.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nBus · 8 lignes\nLa légende complète figure sur la page suivante.\nDonnées chargées le 23 nov. 2026, 23:00\nPage 13 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 14,
+      "id": "neighborhood-transit-bus-legend",
+      "title": "Légende complète des bus",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nLégende complète des bus\n\nLignes, arrêts les plus proches, temps à pied et destinations desservies.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nBus · 8 lignes\nCimetière Nouveau\n≈ 3 min à pied\nVers Gare de la Croix de Berny\nLes Peintres\n≈ 3 min à pied\nVers Robinson · Sophie Barat\nThéâtre La Piscine\n≈ 5 min à pied\nVers Groupe Scolaire Sophie Barat\nFaculté de Pharmacie\n≈ 6 min à pied\nVers Gare de Robinson · Malabry · Collège M.L.-King / Lycée Franco-Allemand\nLes Coccinelles\n≈ 12 min à pied\nVers Gare de La Croix de Berny\nSophie Barat\n≈ 12 min à pied\nVers Jean Moulin\nVallée aux Loups\n≈ 15 min à pied\nVers Lycée Polyvalent\nMairie de Châtenay-Malabry\n≈ 16 min à pied\nVers Pierre Sémard - Châtillon-Montrouge · Igny RER · Mairie d'Igny\nDonnées chargées le 23 nov. 2026, 23:00\nPage 14 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 15,
+      "id": "neighborhood-transit-night-map",
+      "title": "Noctiliens à proximité",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nNoctiliens à proximité\n\nArrêts à 1 km ou moins, et accès à pied en moins de 15 min.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nNoctilien · 2 lignes\nLes Peintres\n4 min à pied\nVers Marché International de Rungis · Gare Montparnasse · La Cavée\nThéâtre La Piscine\n7 min à pied\nVers Moulon · Gare Montparnasse · Théâtre des Sources\nDonnées chargées le 23 nov. 2026, 23:00\nPage 15 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 16,
+      "id": "employment-hubs-map",
+      "title": "Trajets vers les pôles d’emploi",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nTrajets vers les pôles d’emploi\n\nTrajets retenus par le calcul du Verdict, sans nouvel appel de routage.\n\n1\n2\n3\n4\n5\n© contributeurs OpenStreetMap · OpenFreeMap\nTrajets vers les pôles d’emploi · 5\n1\nVélizy\n2\nLa Défense\n· Aucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\n3\nNanterre La Folie\n· Aucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\n4\nVal de Fontenay\n· Aucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\n5\nLa Plaine Saint-Denis\n· Aucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\nTrajets retenus par le calcul du Verdict, sans nouvel appel de routage.\nDonnées chargées le 23 nov. 2026, 23:00\nPage 16 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 17,
+      "id": "employment-access-details-1",
+      "title": "Détail des trajets vers les pôles d’emploi · page 1/3",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nDétail des trajets vers les pôles d’emploi · page 1/3\n1\nVélizy\n\n31 min de trajet\n\n31 min écoulées\n\nAttente initiale : 1 min\n\nMarche : 3 min\n\n1 correspondance(s)\n\nStation : Vélizy 2\n\nLignes : T10 · T6\n\nTRAM\n\nÉtapes connues : 277 avenue de la division leclerc chatenay malabry → Les Peintres → Hôpital Béclère → Vélizy 2 → Vélizy\n\n2\nLa Défense\n\n51 min de trajet\n\n53 min écoulées\n\nAttente initiale : 2 min\n\nMarche : 2 min\n\n2 correspondance(s)\n\nStation : La Défense\n\nLignes : T10 · B · A\n\nTRAM · RER\n\nÉtapes connues : 277 avenue de la division leclerc chatenay malabry → Les Peintres → La Croix de Berny → Châtelet - Les Halles → La Défense\n\nAucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 17 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 18,
+      "id": "employment-access-details-2",
+      "title": "Détail des trajets vers les pôles d’emploi · page 2/3",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nDétail des trajets vers les pôles d’emploi · page 2/3\n3\nNanterre La Folie\n\n57 min de trajet\n\n59 min écoulées\n\nAttente initiale : 2 min\n\nMarche : 2 min\n\n3 correspondance(s)\n\nStation : Nanterre-La-Folie\n\nLignes : T10 · B · A · E\n\nTRAM · RER\n\nÉtapes connues : 277 avenue de la division leclerc chatenay malabry → Les Peintres → La Croix de Berny → Châtelet - Les Halles → La Défense → Nanterre-La-Folie\n\nAucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\n\n4\nVal de Fontenay\n\n58 min de trajet\n\n60 min écoulées\n\nAttente initiale : 2 min\n\nMarche : 2 min\n\n2 correspondance(s)\n\nStation : Val de Fontenay\n\nLignes : T10 · B · A\n\nTRAM · RER\n\nÉtapes connues : 277 avenue de la division leclerc chatenay malabry → Les Peintres → La Croix de Berny → Châtelet - Les Halles → Val de Fontenay\n\nAucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 18 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 19,
+      "id": "employment-access-details-3",
+      "title": "Détail des trajets vers les pôles d’emploi · page 3/3",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nDétail des trajets vers les pôles d’emploi · page 3/3\n5\nLa Plaine Saint-Denis\n\n60 min de trajet\n\n61 min écoulées\n\nAttente initiale : 2 min\n\nMarche : 2 min\n\n2 correspondance(s)\n\nStation : Saint-Denis - Pleyel\n\nLignes : T10 · B · 14\n\nTRAM · RER · METRO\n\nÉtapes connues : 277 avenue de la division leclerc chatenay malabry → Les Peintres → La Croix de Berny → Châtelet - Les Halles → Châtelet → Saint-Denis - Pleyel\n\nAucune géométrie fiable pour ce trajet ; les arrêts connus restent indiqués.\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 19 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 20,
+      "id": "greenery-canopy-map",
+      "title": "Couverture des espaces verts",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nCouverture des espaces verts\n\nCouvert arboré mesuré autour de l’adresse et dans la commune, selon les géométries publiées.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nCouvert arboré mesuré\nGéométries de couvert arboré chargées.\nNature en Ville · IGN · 2021–2023 · 45,7 %\nNature en Ville · IGN · 2021–2023 · 29,4 %\nDonnées chargées le 23 nov. 2026, 23:00\nPage 20 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 21,
+      "id": "greenery-map",
+      "title": "Parcs et espaces verts",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nParcs et espaces verts\n\nParcs et bois cités dans les points forts du Verdict.\n\nDomaine de Sceaux\nDomaine de la Vallée aux Loups\nArboretum\nForêt domaniale de Verrières\nCollège Thomas-Masaryk\n1\n2\n3\n4\n© contributeurs OpenStreetMap · OpenFreeMap\nEspaces verts des faits positifs · 4 · Les numéros correspondent aux pages de détail suivantes.\nDonnées chargées le 23 nov. 2026, 23:00\nPage 21 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 22,
+      "id": "green-access-details-1",
+      "title": "Accès aux parcs et espaces verts",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nAccès aux parcs et espaces verts\n1\nDomaine de la Vallée aux Loups\n\nÀ pied · 12 min · mesuré\n\nEn transport · ≈ 10 min · estimé\n\nLignes : T10\n\nStation : Vallée aux Loups\n\n2\nArboretum\n\nÀ pied · 17 min · mesuré\n\nEn transport · 18 min · mesuré\n\nLignes : 194\n\nStation : Jean Jaurès\n\nhttps://www.data.gouv.fr/datasets/liste-des-jardins-remarquables\n\n3\nForêt domaniale de Verrières\n\nÀ pied · 20 min · mesuré\n\nEn transport · 21 min · mesuré\n\nLignes : 194\n\nStation : Sophie Barat\n\n4\nDomaine de Sceaux\n\nÀ pied · 27 min · mesuré\n\nEn transport · ≈ 13 min · estimé\n\nLignes : T10\n\nStation : La Croix de Berny\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 22 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 23,
+      "id": "noise-map",
+      "title": "Bruit à l’échelle du quartier",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nBruit à l’échelle du quartier\n\nCouche Bruitparif détaillée, au niveau de zoom haute précision, autour de l’adresse.\n\n© contributeurs OpenStreetMap · OpenFreeMap · Bruitparif · carte stratégique 2024\nCalme\nIntermédiaire\nBruyant\nDonnées chargées le 23 nov. 2026, 23:00\nPage 23 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 24,
+      "id": "transport",
+      "title": "Transports",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nTransports\n\n9 / 10\n\nPoints forts\nTramway T10 au pied de l’adresse\nFuture gare Arcueil - Cachan (ligne 15) et RER B joignables en 29 min via Tramway T10 → RER B\nFuture gare Massy - Palaiseau (ligne 18) et Transilien V et RER C et RER B joignables en 23 min via Tramway T10 → RER B\nTrain ORLYVAL à Antony joignable en 18 min via Tramway T10 → RER B, BUS 412\nRER B — branche Saint-Rémy-lès-Chevreuse à La Croix de Berny joignable en 16 min via Tramway T10, BUS 412\nTramway T6 à Hôpital Béclère joignable en 16 min via Tramway T10\nTramway T12 — branche Massy - Palaiseau à Massy-Palaiseau - BV voie 3 joignable en 27 min via Tramway T10 → RER B\nRepères et données\nFuture gare Bagneux (ligne 15) et Métro 4 joignables en 53 min via Tramway T10 → RER B → Métro 4\nFuture gare Châtillon - Montrouge (ligne 15) et Tramway T6 joignables en 35 min via Tramway T10 → Tramway T6\nHub d’emplois : La Défense en 51 min\nHub d’emplois : Nanterre La Folie en 57 min\nHub d’emplois : La Plaine Saint-Denis en 60 min\nHub d’emplois : Val de Font",
+      "mapNotices": []
+    },
+    {
+      "page": 25,
+      "id": "daily-life",
+      "title": "Vie quotidienne",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nVie quotidienne\n\n10 / 10\n\nPoints forts\nHalles (Le Plessis-Robinson) · marché premium · 38 min à pied · ≈17 min 01 s via T10 en direct\nSupermarchés de taille moyenne à moins de 10 min à pied : Lidl (≈4 min) · 1 127 m²\nSupermarchés à moins de 10 min à pied : RCH Distribution (≈3 min) · Lidl (≈4 min) · Carrefour City (≈6 min) · Ô marché de la butte (≈8 min) · Le Relais Exotique (≈8 min)\n62 commerces du quotidien à environ 15 min\n19 restaurants ou cafés à environ 15 min\nRepères et données\nMarché Colbert · 22 min à pied · ≈19 min 32 s via T10 en direct\nDonnées chargées le 23 nov. 2026, 23:00\nPage 25 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 26,
+      "id": "nature-leisure",
+      "title": "Nature & loisirs",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nNature & loisirs\n\n10 / 10\n\nPoints forts\nVille arborée · 45.7 %\nDomaine de Sceaux accessible en 11 min via Tramway T10 · 163 ha\nDomaine de la Vallée aux Loups accessible en 12 min à pied · 60 ha\nArboretum · Jardin remarquable à 17 min à pied · 13 ha\nCinéma Le Rex · 12 min à pied · ≈4 min 47 s via T10 en direct · Cinéma de taille moyenne\nForêt domaniale de Verrières · lisière à 8 min, massif principal à 20 min à pied\nCollège Thomas-Masaryk, espace vert géré à 257 m\nRepères et données\nQuartier assez arboré · 29.4 %\nParc du Souvenir Français · accès en 17 min\nParc Léonard-de-Vinci · accès en 10 min\nJardin de Robinson · accès en 20 min\nParc des Alisiers · accès en 13 min\nLe Parc boisé · Domaine de la Vallée aux Loups · 5 ha\n\n16 autres éléments sont consultables dans le Verdict en ligne.\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 26 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 27,
+      "id": "health",
+      "title": "Santé",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nSanté\n\n8 / 10\n\nPoints forts\nHôpital Marie-Lannelongue · 18 min via T10 en direct\nGroupe Hospitalier Paul Guiraud - Site de Clamart · 18 min via T10 en direct\nHôpital privé d'Antony · 25 min via T10 en direct\nHôpital Antoine Béclère · 26 min via T10 en direct\nPharmacies à moins de 10 min à pied : Pharmacie du Stade (≈5 min) · Pharmacie de la Division Leclerc (≈7 min)\nDonnées chargées le 23 nov. 2026, 23:00\nPage 27 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 28,
+      "id": "health-access-map",
+      "title": "Accès aux lieux de santé",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nAccès aux lieux de santé\n\nPharmacies et hôpitaux des facts positifs Santé, avec les seuls tracés fiables déjà disponibles.\n\n1\n2\n3\n4\n5\n6\n© contributeurs OpenStreetMap · OpenFreeMap\nAccès aux lieux de santé · 6\nPharmacies et hôpitaux des facts positifs Santé, avec les seuls tracés fiables déjà disponibles.\nLes numéros correspondent aux pages de détail suivantes.\nDonnées chargées le 23 nov. 2026, 23:00\nPage 28 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 29,
+      "id": "health-access-details-1",
+      "title": "Détail des accès aux lieux de santé",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nDétail des accès aux lieux de santé\n1\nPharmacie du Stade\n\nPharmacie · à pied · ≈ 5 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n2\nPharmacie de la Division Leclerc\n\nPharmacie · à pied · ≈ 7 min · estimé\n\nTracé indisponible ; le lieu est conservé dans la liste.\n\n3\nHôpital Marie-Lannelongue\n\nHôpital · en transport · 18 min · mesuré\n\nLignes : T10\n\nStation : Noveos\n\n4\nGroupe Hospitalier Paul Guiraud - Site de Clamart\n\nHôpital · en transport · 18 min · mesuré\n\nLignes : T10\n\nStation : Hôpital Béclère\n\n5\nHôpital privé d'Antony\n\nHôpital · en transport · 25 min · mesuré\n\nLignes : T10\n\nStation : La Croix de Berny\n\n6\nHôpital Antoine Béclère\n\nHôpital · en transport · 26 min · mesuré\n\nLignes : T10\n\nStation : Hôpital Béclère\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 29 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 30,
+      "id": "education",
+      "title": "Éducation",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nÉducation\n\n10 / 10\n\nÉcole primaire\nÉcoles élémentaires ou primaires dans un rayon d’environ 20 min : École élémentaire Thomas Masaryk (≈4 min) · École élémentaire publique Jules Verne (≈4 min) · École primaire Pierre Brossolette (≈13 min)\nÉcole maternelle\nÉcoles maternelles dans un rayon d’environ 20 min : École maternelle Pierre Brossolette (≈13 min)\nCrèche\nCrèches dans un rayon d’environ 20 min : Crèche municipale Les Coccinelles (≈9 min) · Micro-Crèche Ségoline (≈11 min) · La Maison Bleue (≈12 min) · Crèche Saint-Fiacre (≈14 min)\nCollège\nCollèges dans un rayon d’environ 20 min : Collège Thomas Masaryk (≈5 min) · Collège Pierre Brossolette (≈14 min) · Collège Léonard de Vinci (≈14 min)\nLycée\nLycées dans un rayon d’environ 20 min : Lycée général et technologique Emmanuel Mounier (≈11 min) · Lycée Missak et Mélinée Manouchian (≈13 min)\nFormation ou établissement spécialisé\nAutres établissements éducatifs dans un rayon d’environ 20 min : Groupe scolaire Sophie Barat (≈9 min) · Pierre Mendes France (≈9 min) ·",
+      "mapNotices": []
+    },
+    {
+      "page": 31,
+      "id": "living-environment",
+      "title": "Cadre de vie",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nCadre de vie\n\n5 / 10\n\nRepères et données\nQualité de l’air au point : intermédiaire (5/10)\nEnvironnement sonore au point : intermédiaire (5/10)\nVariation sonore autour de l’adresse : de très calme à bruyant (0–10/10)\nDonnées chargées le 23 nov. 2026, 23:00\nPage 31 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 32,
+      "id": "security",
+      "title": "Sécurité",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nSécurité\n\n5 / 10\n\nPoints forts\nCambriolages de logements : parmi les 21 % de communes avec le moins de faits enregistrés\nPoints faibles\nVols violents sans arme : parmi les 20 % de communes avec le plus de faits enregistrés\nRepères et données\nViolences physiques hors cadre familial : parmi les 51 % de communes avec le moins de faits enregistrés\nVols sans violence contre les personnes : parmi les 56 % de communes avec le moins de faits enregistrés\nVols liés aux véhicules : parmi les 56 % de communes avec le moins de faits enregistrés\nDestructions et dégradations volontaires : parmi les 51 % de communes avec le moins de faits enregistrés\nDonnées chargées le 23 nov. 2026, 23:00\nPage 32 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 33,
+      "id": "real-estate-map",
+      "title": "Carte des prix immobiliers",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nCarte des prix immobiliers\n\nPrix médian DVF global par maille publiée ; les mailles restent discrètes.\n\n© contributeurs OpenStreetMap · OpenFreeMap\nPrix médian tous types · €/m²\nChâtenay-Malabry · 2021–2025\n3 626–4 247 €/m²\n4 247–4 868 €/m²\n4 868–5 489 €/m²\n5 489–6 111 €/m²\n6 111–6 732 €/m²\nZone proche · rayon de 600 m\nReste du quartier IRIS\nAutres zones de la commune\nAucune maille publiée dans cette zone (seuil de confidentialité ou absence de ventes).\nSource : DGFiP, fichier DVF géolocalisé diffusé sur data.gouv.fr. Traitement : VibeIDFM. · Licence Ouverte / Open Licence version 2.0\nDonnées chargées le 23 nov. 2026, 23:00\nPage 33 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 34,
+      "id": "real-estate-charts",
+      "title": "Prix et activité immobilière",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nPrix et activité immobilière\n\nSéries publiées, sans interpolation ni prévision.\n\nPrix médian · €/m²\n5 198 €/m²\nPrix moyen · €/m²\n5 071 €/m²\nTransactions\n274\nPrix médian pondéré des mailles proches et du reste du quartier\n\nZone proche · rayon de 600 m · Petit Châtenay\n\nZone proche\n4 332 €/m²\nTransactions · 114\nReste du quartier\n5 358 €/m²\nTransactions · 147\nHistorique annuel\n\nPetit Châtenay · 2021–2025\n\n2021\n2022\n2023\n2024\n2025\n5 369\n4 939\n2021 · 5 369 €/m² · 102 transactions\n2022 · 5 174 €/m² · 62 transactions\n2023 · 5 000 €/m² · 35 transactions\n2024 · 4 939 €/m² · 32 transactions\n2025 · 4 991 €/m² · 43 transactions\nTransactions\n2021\n2022\n2023\n2024\n2025\n102\n0\nMaisons · Appartements\n\nPrix séparés par type indisponibles à cette portée publiée.\n\nPortée : Petit Châtenay · Période DVF : 2021–2025 · 274 transactions\n\nLes médianes locales sont pondérées par les transactions des mailles publiées. Les ventes et leur composition varient dans le temps ; les séries ne sont pas des prévisions.\n\nSource : DGFiP, fichier D",
+      "mapNotices": []
+    },
+    {
+      "page": 35,
+      "id": "comparison",
+      "title": "Comparaison des quartiers",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nComparaison des quartiers\n\nChâtenay-Malabry\n\nQuartier étudié\nPetit Châtenay\n\n\tQuartier étudié\tMédiane des autres IRIS\tRang\nCommerces recensés\t22,3 /km²\t16,8 /km²\t7 sur 14\nActivités économiques recensées\t26 /km²\t33,5 /km²\t8 sur 14\nParcs et espaces verts\t0,7 %\t2,4 %\t10 sur 14\nStations de transport\t9,3 /km²\t19,2 /km²\t11 sur 14\n\nLes indicateurs comparent les quartiers statistiques IRIS de la commune. Le rang 1 correspond à la valeur la plus élevée parmi les quartiers documentés pour cet indicateur.\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 35 sur 37",
+      "mapNotices": []
+    },
+    {
+      "page": 36,
+      "id": "sources",
+      "title": "Sources et limites",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nSources et limites\nPérimètre et limites\nLa note et les faits décrivent l’adresse étudiée. Les chiffres communaux et la comparaison reposent sur le découpage statistique IRIS.\nLes chiffres représentent les lieux recensés dans les jeux de données disponibles. Une donnée manquante est signalée séparément d’une valeur de zéro.\nQuota ORS épuisé : les parcours piétons manquants sont estimés (≈). Les parcours déjà en cache et les horaires GTFS restent utilisables.\nSources signalées comme anciennes — Moyennes horaires temps réel des polluants réglementés\nDonnées utilisées\nContours statistiques IRIS · INSEE — fichier fourni au projet · Édition présente dans le fichier fourni\nInventaire des lieux · OpenStreetMap et sources complémentaires · 15 sept. 2026\nParcs publics · Institut Paris Region\nRéseau de transport · Île-de-France Mobilités\nCalendrier et avancement du Grand Paris Express · Société des grands projets · Calendrier 2026–2031 vérifié le 1er septembre 2026\nEmprises de gestion des espaces verts · Département d",
+      "mapNotices": []
+    },
+    {
+      "page": 37,
+      "id": "closing",
+      "title": "Mot de la fin",
+      "text": "TransportClock · Verdict\n\n277 avenue de la division leclerc chatenay malabry\n\nMot de la fin\n\nLes points à retenir pour cette adresse\n\nPoints forts\nDomaine de Sceaux accessible en 11 min via Tramway T10 · 163 ha\nDomaine de la Vallée aux Loups accessible en 12 min à pied · 60 ha\nPoints faibles\nVols violents sans arme : parmi les 20 % de communes avec le plus de faits enregistrés\n\nLe Verdict en ligne permet de revoir les faits détaillés et d’explorer les trajets depuis cette adresse.\n\nDonnées chargées le 23 nov. 2026, 23:00\nPage 37 sur 37",
+      "mapNotices": []
+    }
+  ],
+  "previewErrors": [
+    {
+      "page": "pdf-preview",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "page": "pdf-preview",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    }
+  ],
+  "previewHttpErrors": [
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/94003.json"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "pdf-preview",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    }
+  ]
+}

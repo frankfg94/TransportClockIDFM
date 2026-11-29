@@ -1,0 +1,10 @@
+{
+  "url": "http://localhost:3000/nearby-stations",
+  "state": {
+    "tag": "BUTTON",
+    "role": "combobox",
+    "value": "",
+    "outerHTML": "<button data-v-69262f1a=\"\" id=\"my-nearby-address-preset\" class=\"material-combobox__trigger\" type=\"button\" role=\"combobox\" aria-label=\"Adresse de départ\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span data-v-69262f1a=\"\" class=\"material-combobox__value\">9 rue chateaubriand 92320</span><span data-v-69262f1a=\"\" class=\"material-combobox__chevron\" aria-hidden=\"true\"></span></button>",
+    "parentHTML": "<div data-v-69262f1a=\"\" data-v-5139c05b=\"\" class=\"material-combobox\"><button data-v-69262f1a=\"\" id=\"my-nearby-address-preset\" class=\"material-combobox__trigger\" type=\"button\" role=\"combobox\" aria-label=\"Adresse de départ\" aria-expanded=\"false\" aria-haspopup=\"listbox\"><span data-v-69262f1a=\"\" class=\"material-combobox__value\">9 rue chateaubriand 92320</span><span data-v-69262f1a=\"\" class=\"material-combobox__chevron\" aria-hidden=\"true\"></span></button><!--teleport start--><!--teleport end--></div>"
+  }
+}

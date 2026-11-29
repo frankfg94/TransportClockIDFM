@@ -1,0 +1,880 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "address": "20 avenue René Coty, 75014 Paris",
+  "menu": {
+    "opened": true,
+    "closed": true,
+    "actionCount": 8,
+    "label": "Menu de la carte",
+    "controlsVisible": true,
+    "closeButtonFound": true,
+    "closeButtonBox": {
+      "x": 327,
+      "y": 451.125,
+      "height": 36,
+      "width": 36
+    },
+    "closeLabel": "Fermer le menu de la carte",
+    "closeTapped": true
+  },
+  "mapSection": {
+    "opened": false,
+    "state": {
+      "canvases": [
+        {
+          "zoom": 14.16399077231932,
+          "selectedPlaceId": null,
+          "groupCount": 30,
+          "groupKinds": {
+            "cluster": 25,
+            "place": 5
+          },
+          "x": 13,
+          "y": 607,
+          "width": 349,
+          "height": 778,
+          "visibleClusters": [
+            {
+              "label": "76 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 987
+            },
+            {
+              "label": "42 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 1043
+            },
+            {
+              "label": "147 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 987
+            },
+            {
+              "label": "78 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 1043
+            },
+            {
+              "label": "59 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 931
+            },
+            {
+              "label": "18 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 987
+            },
+            {
+              "label": "176 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 931
+            },
+            {
+              "label": "29 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 931
+            },
+            {
+              "label": "14 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 1043
+            },
+            {
+              "label": "103 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 987
+            },
+            {
+              "label": "17 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 1099
+            },
+            {
+              "label": "133 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 1043
+            },
+            {
+              "label": "152 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 931
+            },
+            {
+              "label": "68 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 987
+            },
+            {
+              "label": "42 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 875
+            },
+            {
+              "label": "77 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 875
+            },
+            {
+              "label": "39 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 1099
+            },
+            {
+              "label": "26 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 931
+            },
+            {
+              "label": "10 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 875
+            },
+            {
+              "label": "88 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 1043
+            },
+            {
+              "label": "19 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 1099
+            },
+            {
+              "label": "36 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 1099
+            },
+            {
+              "label": "15 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 1099
+            },
+            {
+              "label": "35 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 875
+            },
+            {
+              "label": "19 lieux regroupés, zoomer sur ce secteur",
+              "x": 26,
+              "y": 987
+            }
+          ]
+        }
+      ],
+      "busMarkers": [
+        {
+          "label": "Dareau - René Coty, 119 m, 2 min à pied, 2 lignes desservent cette station",
+          "x": 188,
+          "y": 974
+        },
+        {
+          "label": "Alésia - René Coty, 188 m, 3 min à pied, 3 lignes desservent cette station",
+          "x": 201,
+          "y": 1027
+        },
+        {
+          "label": "La Tombe Issoire, 229 m, 3 min à pied, 2 lignes desservent cette station",
+          "x": 162,
+          "y": 1030
+        },
+        {
+          "label": "René Coty, 266 m, 4 min à pied",
+          "x": 208,
+          "y": 1038
+        },
+        {
+          "label": "Daguerre, 403 m, 6 min à pied, 3 lignes desservent cette station",
+          "x": 151,
+          "y": 934
+        },
+        {
+          "label": "Gare de Denfert-Rochereau, 428 m, 6 min à pied, 4 lignes desservent cette station",
+          "x": 185,
+          "y": 904
+        },
+        {
+          "label": "Douanier Rousseau, 431 m, 6 min à pied",
+          "x": 152,
+          "y": 1064
+        },
+        {
+          "label": "Alésia - Maine, 437 m, 6 min à pied, 6 lignes desservent cette station",
+          "x": 110,
+          "y": 999
+        },
+        {
+          "label": "Denfert-Rochereau - Métro - RER, 457 m, 6 min à pied",
+          "x": 186,
+          "y": 914
+        },
+        {
+          "label": "Dareau - Saint-Jacques, 473 m, 6 min à pied, 2 lignes desservent cette station",
+          "x": 255,
+          "y": 935
+        },
+        {
+          "label": "Thomas Francine, 474 m, 6 min à pied",
+          "x": 247,
+          "y": 1055
+        },
+        {
+          "label": "Alésia - Général Leclerc, 481 m, 7 min à pied, 8 lignes desservent cette station",
+          "x": 94,
+          "y": 1037
+        },
+        {
+          "label": "Sarrette, 496 m, 7 min à pied",
+          "x": 125,
+          "y": 1058
+        },
+        {
+          "label": "Denfert-Rochereau – Musées, 511 m, 7 min à pied, 5 lignes desservent cette station",
+          "x": 155,
+          "y": 910
+        },
+        {
+          "label": "Lacaze, 558 m, 7 min à pied",
+          "x": 146,
+          "y": 1086
+        },
+        {
+          "label": "Parc Montsouris, 570 m, 8 min à pied, 2 lignes desservent cette station",
+          "x": 217,
+          "y": 1093
+        },
+        {
+          "label": "Denfert-Rochereau - Arago, 605 m, 8 min à pied, 5 lignes desservent cette station",
+          "x": 176,
+          "y": 889
+        },
+        {
+          "label": "Alésia - Jean Moulin, 616 m, 8 min à pied",
+          "x": 80,
+          "y": 1020
+        },
+        {
+          "label": "Glacière - Tolbiac, 629 m, 8 min à pied, 3 lignes desservent cette station",
+          "x": 282,
+          "y": 1056
+        },
+        {
+          "label": "Froidevaux, 637 m, 8 min à pied, 2 lignes desservent cette station",
+          "x": 149,
+          "y": 889
+        },
+        {
+          "label": "La Sibelle, 641 m, 9 min à pied",
+          "x": 247,
+          "y": 1093
+        },
+        {
+          "label": "Place Jules Henaffe, 664 m, 9 min à pied",
+          "x": 159,
+          "y": 1111
+        },
+        {
+          "label": "Victor Considérant, 664 m, 9 min à pied",
+          "x": 165,
+          "y": 880
+        },
+        {
+          "label": "Daviel, 677 m, 9 min à pied",
+          "x": 307,
+          "y": 1009
+        },
+        {
+          "label": "Glacière - Tolbiac, 697 m, 9 min à pied",
+          "x": 297,
+          "y": 1056
+        },
+        {
+          "label": "Mairie du 14e, 698 m, 9 min à pied, 2 lignes desservent cette station",
+          "x": 74,
+          "y": 945
+        },
+        {
+          "label": "Glacière - Auguste Blanqui, 712 m, 9 min à pied, 2 lignes desservent cette station",
+          "x": 322,
+          "y": 966
+        },
+        {
+          "label": "Parc Montsouris, 727 m, 10 min à pied",
+          "x": 265,
+          "y": 1100
+        },
+        {
+          "label": "Paul Fort, 751 m, 10 min à pied",
+          "x": 109,
+          "y": 1105
+        },
+        {
+          "label": "Rue Bénard, 753 m, 10 min à pied",
+          "x": 57,
+          "y": 963
+        },
+        {
+          "label": "Montsouris - Tombe Issoire, 758 m, 10 min à pied, 2 lignes desservent cette station",
+          "x": 145,
+          "y": 1124
+        },
+        {
+          "label": "Parc Montsouris, 789 m, 10 min à pied",
+          "x": 287,
+          "y": 1095
+        }
+      ]
+    },
+    "stateAfterScroll": {
+      "canvases": [
+        {
+          "zoom": 14.16399077231932,
+          "selectedPlaceId": null,
+          "groupCount": 30,
+          "groupKinds": {
+            "cluster": 25,
+            "place": 5
+          },
+          "x": 13,
+          "y": 33,
+          "width": 349,
+          "height": 778,
+          "visibleClusters": [
+            {
+              "label": "76 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 413
+            },
+            {
+              "label": "42 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 469
+            },
+            {
+              "label": "147 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 413
+            },
+            {
+              "label": "78 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 469
+            },
+            {
+              "label": "59 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 357
+            },
+            {
+              "label": "18 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 413
+            },
+            {
+              "label": "176 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 357
+            },
+            {
+              "label": "29 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 357
+            },
+            {
+              "label": "14 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 469
+            },
+            {
+              "label": "103 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 413
+            },
+            {
+              "label": "17 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 525
+            },
+            {
+              "label": "133 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 469
+            },
+            {
+              "label": "152 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 357
+            },
+            {
+              "label": "68 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 413
+            },
+            {
+              "label": "42 lieux regroupés, zoomer sur ce secteur",
+              "x": 194,
+              "y": 301
+            },
+            {
+              "label": "77 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 301
+            },
+            {
+              "label": "39 lieux regroupés, zoomer sur ce secteur",
+              "x": 138,
+              "y": 525
+            },
+            {
+              "label": "26 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 357
+            },
+            {
+              "label": "10 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 301
+            },
+            {
+              "label": "88 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 469
+            },
+            {
+              "label": "19 lieux regroupés, zoomer sur ce secteur",
+              "x": 250,
+              "y": 525
+            },
+            {
+              "label": "36 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 525
+            },
+            {
+              "label": "15 lieux regroupés, zoomer sur ce secteur",
+              "x": 306,
+              "y": 525
+            },
+            {
+              "label": "35 lieux regroupés, zoomer sur ce secteur",
+              "x": 82,
+              "y": 301
+            },
+            {
+              "label": "19 lieux regroupés, zoomer sur ce secteur",
+              "x": 26,
+              "y": 413
+            }
+          ]
+        }
+      ],
+      "busMarkers": [
+        {
+          "label": "Dareau - René Coty, 119 m, 2 min à pied, 2 lignes desservent cette station",
+          "x": 188,
+          "y": 400
+        },
+        {
+          "label": "Alésia - René Coty, 188 m, 3 min à pied, 3 lignes desservent cette station",
+          "x": 201,
+          "y": 453
+        },
+        {
+          "label": "La Tombe Issoire, 229 m, 3 min à pied, 2 lignes desservent cette station",
+          "x": 162,
+          "y": 456
+        },
+        {
+          "label": "René Coty, 266 m, 4 min à pied",
+          "x": 208,
+          "y": 464
+        },
+        {
+          "label": "Daguerre, 403 m, 6 min à pied, 3 lignes desservent cette station",
+          "x": 151,
+          "y": 360
+        },
+        {
+          "label": "Gare de Denfert-Rochereau, 428 m, 6 min à pied, 4 lignes desservent cette station",
+          "x": 185,
+          "y": 330
+        },
+        {
+          "label": "Douanier Rousseau, 431 m, 6 min à pied",
+          "x": 152,
+          "y": 490
+        },
+        {
+          "label": "Alésia - Maine, 437 m, 6 min à pied, 6 lignes desservent cette station",
+          "x": 110,
+          "y": 425
+        },
+        {
+          "label": "Denfert-Rochereau - Métro - RER, 457 m, 6 min à pied",
+          "x": 186,
+          "y": 340
+        },
+        {
+          "label": "Dareau - Saint-Jacques, 473 m, 6 min à pied, 2 lignes desservent cette station",
+          "x": 255,
+          "y": 361
+        },
+        {
+          "label": "Thomas Francine, 474 m, 6 min à pied",
+          "x": 247,
+          "y": 481
+        },
+        {
+          "label": "Alésia - Général Leclerc, 481 m, 7 min à pied, 8 lignes desservent cette station",
+          "x": 94,
+          "y": 463
+        },
+        {
+          "label": "Sarrette, 496 m, 7 min à pied",
+          "x": 125,
+          "y": 484
+        },
+        {
+          "label": "Denfert-Rochereau – Musées, 511 m, 7 min à pied, 5 lignes desservent cette station",
+          "x": 155,
+          "y": 336
+        },
+        {
+          "label": "Lacaze, 558 m, 7 min à pied",
+          "x": 146,
+          "y": 512
+        },
+        {
+          "label": "Parc Montsouris, 570 m, 8 min à pied, 2 lignes desservent cette station",
+          "x": 217,
+          "y": 519
+        },
+        {
+          "label": "Denfert-Rochereau - Arago, 605 m, 8 min à pied, 5 lignes desservent cette station",
+          "x": 176,
+          "y": 315
+        },
+        {
+          "label": "Alésia - Jean Moulin, 616 m, 8 min à pied",
+          "x": 80,
+          "y": 446
+        },
+        {
+          "label": "Glacière - Tolbiac, 629 m, 8 min à pied, 3 lignes desservent cette station",
+          "x": 282,
+          "y": 482
+        },
+        {
+          "label": "Froidevaux, 637 m, 8 min à pied, 2 lignes desservent cette station",
+          "x": 149,
+          "y": 315
+        },
+        {
+          "label": "La Sibelle, 641 m, 9 min à pied",
+          "x": 247,
+          "y": 519
+        },
+        {
+          "label": "Place Jules Henaffe, 664 m, 9 min à pied",
+          "x": 159,
+          "y": 537
+        },
+        {
+          "label": "Victor Considérant, 664 m, 9 min à pied",
+          "x": 165,
+          "y": 306
+        },
+        {
+          "label": "Daviel, 677 m, 9 min à pied",
+          "x": 307,
+          "y": 435
+        },
+        {
+          "label": "Glacière - Tolbiac, 697 m, 9 min à pied",
+          "x": 297,
+          "y": 482
+        },
+        {
+          "label": "Mairie du 14e, 698 m, 9 min à pied, 2 lignes desservent cette station",
+          "x": 74,
+          "y": 371
+        },
+        {
+          "label": "Glacière - Auguste Blanqui, 712 m, 9 min à pied, 2 lignes desservent cette station",
+          "x": 322,
+          "y": 392
+        },
+        {
+          "label": "Parc Montsouris, 727 m, 10 min à pied",
+          "x": 265,
+          "y": 526
+        },
+        {
+          "label": "Paul Fort, 751 m, 10 min à pied",
+          "x": 109,
+          "y": 531
+        },
+        {
+          "label": "Rue Bénard, 753 m, 10 min à pied",
+          "x": 57,
+          "y": 389
+        },
+        {
+          "label": "Montsouris - Tombe Issoire, 758 m, 10 min à pied, 2 lignes desservent cette station",
+          "x": 145,
+          "y": 550
+        },
+        {
+          "label": "Parc Montsouris, 789 m, 10 min à pied",
+          "x": 287,
+          "y": 521
+        }
+      ]
+    }
+  },
+  "clusterTouch": {
+    "attempted": true,
+    "zoomChanged": true,
+    "nearestBus": {
+      "label": "Rue Bénard, 753 m, 10 min à pied",
+      "distance": 40
+    },
+    "hit": {
+      "hitsClusterTarget": true,
+      "tag": "BUTTON",
+      "className": "nearby-map__place-cluster-target",
+      "coordinates": {
+        "x": 26,
+        "y": 413
+      }
+    },
+    "zoomLabelBefore": "100%",
+    "attempts": [
+      {
+        "label": "19 lieux regroupés, zoomer sur ce secteur",
+        "cameraBefore": 14.16399077231932,
+        "cameraAfter": 15.363990772319319,
+        "changed": true,
+        "visibleClusterCount": 15
+      }
+    ],
+    "zoomBefore": 14.16399077231932,
+    "zoomAfter": 15.363990772319319,
+    "zoomLabelAfter": "230%"
+  },
+  "smallGroupTouch": {
+    "attempted": true,
+    "selected": true,
+    "componentStateAvailable": true,
+    "stateKeys": [
+      "props",
+      "emit",
+      "t",
+      "locale",
+      "presentPlace",
+      "canvas",
+      "targets",
+      "iconDefinitions",
+      "entries",
+      "markerGroups",
+      "clusterTargets",
+      "visibleClusterKeys",
+      "hoveredId",
+      "index",
+      "entryById",
+      "activeEntries",
+      "reference",
+      "frame",
+      "fullPaintPending",
+      "dirtyPlaces",
+      "disposed",
+      "context",
+      "ratio",
+      "fontSize",
+      "fontFamily",
+      "lastTargetTransform",
+      "lastInverseScale",
+      "padding",
+      "leaving",
+      "sprites",
+      "pendingSprites",
+      "markup",
+      "rebuild",
+      "presentations",
+      "presentationFor",
+      "cameraChanged",
+      "schedule",
+      "scheduleFrame",
+      "color",
+      "sprite",
+      "label",
+      "syncEntryVisibility",
+      "prepareHoverRepaint",
+      "paint",
+      "placement",
+      "canvasPoint",
+      "hitTest",
+      "clusterHitTest",
+      "handleCanvasPointerMove",
+      "handleCanvasPointerLeave",
+      "handleCanvasClick",
+      "handleCanvasContextMenu",
+      "handleCanvasKeydown",
+      "activeStyle",
+      "targetPosition",
+      "clearHover",
+      "PlaceTooltip",
+      "nearbyPlaceWalkingMinutes",
+      "PLACE_ICON_COMPONENTS"
+    ],
+    "markerGroupCount": 76,
+    "candidateCells": [
+      {
+        "cell": "97637:66345",
+        "count": 2,
+        "id": "node:5209365514",
+        "name": "Crèche du Petit-Moulin",
+        "x": 279.45456383500107,
+        "y": 451.6780019584237,
+        "hitTarget": {
+          "tag": "CANVAS",
+          "className": "nearby-map__place-canvas nearby-map__place-canvas--hit-test",
+          "label": "Carte des stations à proximité"
+        },
+        "nearestBus": {
+          "label": "Alésia - Jean Moulin, 616 m, 8 min à pied",
+          "distance": 56
+        }
+      },
+      {
+        "cell": "97637:66345",
+        "count": 2,
+        "id": "node:2996093212",
+        "name": "Rock 4 You",
+        "x": 279.4545638348908,
+        "y": 421.6780019582623,
+        "hitTarget": {
+          "tag": "CANVAS",
+          "className": "nearby-map__place-canvas nearby-map__place-canvas--hit-test",
+          "label": "Carte des stations à proximité"
+        },
+        "nearestBus": {
+          "label": "Rue Bénard, 753 m, 10 min à pied",
+          "distance": 60
+        }
+      },
+      {
+        "cell": "97636:66346",
+        "count": 4,
+        "id": "node:3561266493",
+        "name": "Bio C' Bon",
+        "x": 258.8057078656312,
+        "y": 463.18509051561523,
+        "hitTarget": {
+          "tag": "CANVAS",
+          "className": "nearby-map__place-canvas nearby-map__place-canvas--hit-test",
+          "label": "Carte des stations à proximité"
+        },
+        "nearestBus": {
+          "label": "Alésia - Jean Moulin, 616 m, 8 min à pied",
+          "distance": 63
+        }
+      },
+      {
+        "cell": "97636:66346",
+        "count": 4,
+        "id": "node:373744329",
+        "name": "Monoprix",
+        "x": 240.8057078654191,
+        "y": 481.1850905158246,
+        "hitTarget": {
+          "tag": "CANVAS",
+          "className": "nearby-map__place-canvas nearby-map__place-canvas--hit-test",
+          "label": "Carte des stations à proximité"
+        },
+        "nearestBus": {
+          "label": "Alésia - Jean Moulin, 616 m, 8 min à pied",
+          "distance": 73
+        }
+      },
+      {
+        "cell": "97636:66346",
+        "count": 4,
+        "id": "node:12212737219",
+        "name": "Institut National de Recherches Archéologiques Préventives",
+        "x": 240.805707865763,
+        "y": 445.18509051582834,
+        "hitTarget": {
+          "tag": "CANVAS",
+          "className": "nearby-map__place-canvas nearby-map__place-canvas--hit-test",
+          "label": "Carte des stations à proximité"
+        },
+        "nearestBus": {
+          "label": "Rue Bénard, 753 m, 10 min à pied",
+          "distance": 82
+        }
+      },
+      {
+        "cell": "97636:66346",
+        "count": 4,
+        "id": "node:9426763057",
+        "name": "GiFi",
+        "x": 222.80570786550877,
+        "y": 463.1850905156451,
+        "hitTarget": {
+          "tag": "CANVAS",
+          "className": "nearby-map__place-canvas nearby-map__place-canvas--hit-test",
+          "label": "Carte des stations à proximité"
+        },
+        "nearestBus": {
+          "label": "Alésia - Jean Moulin, 616 m, 8 min à pied",
+          "distance": 96
+        }
+      }
+    ],
+    "candidate": {
+      "cell": "97637:66345",
+      "count": 2,
+      "id": "node:5209365514",
+      "name": "Crèche du Petit-Moulin",
+      "x": 279.45456383500107,
+      "y": 451.6780019584237,
+      "hitTarget": {
+        "tag": "CANVAS",
+        "className": "nearby-map__place-canvas nearby-map__place-canvas--hit-test",
+        "label": "Carte des stations à proximité"
+      },
+      "nearestBus": {
+        "label": "Alésia - Jean Moulin, 616 m, 8 min à pied",
+        "distance": 56
+      }
+    },
+    "tooltip": "Crèche du Petit-Moulin\nÉcole maternelle\n9 min à pied"
+  },
+  "layout": {
+    "innerWidth": 390,
+    "documentWidth": 375,
+    "overflow": false,
+    "mapCanvasWidth": 349,
+    "placeClusters": [
+      "31 lieux regroupés, zoomer sur ce secteur",
+      "22 lieux regroupés, zoomer sur ce secteur",
+      "18 lieux regroupés, zoomer sur ce secteur",
+      "40 lieux regroupés, zoomer sur ce secteur",
+      "35 lieux regroupés, zoomer sur ce secteur",
+      "27 lieux regroupés, zoomer sur ce secteur",
+      "22 lieux regroupés, zoomer sur ce secteur",
+      "35 lieux regroupés, zoomer sur ce secteur",
+      "18 lieux regroupés, zoomer sur ce secteur",
+      "13 lieux regroupés, zoomer sur ce secteur",
+      "38 lieux regroupés, zoomer sur ce secteur",
+      "25 lieux regroupés, zoomer sur ce secteur",
+      "11 lieux regroupés, zoomer sur ce secteur",
+      "20 lieux regroupés, zoomer sur ce secteur",
+      "12 lieux regroupés, zoomer sur ce secteur"
+    ]
+  }
+}

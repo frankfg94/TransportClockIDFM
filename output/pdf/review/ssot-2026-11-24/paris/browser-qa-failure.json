@@ -1,0 +1,43 @@
+{
+  "id": "paris",
+  "at": "2026-11-24T05:34:38.559Z",
+  "message": "TimeoutError: Waiting for selector `[data-testid=\"verdict-export-pdf\"]` failed\n    at CSSQueryHandler.waitFor (file:///C:/Users/franc/AndroidStudioProjects/VibeIDFM/TransportClockGPT/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/common/QueryHandler.js:211:46)\n    at async CdpFrame.waitForSelector (file:///C:/Users/franc/AndroidStudioProjects/VibeIDFM/TransportClockGPT/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js:541:21)\n    at async CdpPage.waitForSelector (file:///C:/Users/franc/AndroidStudioProjects/VibeIDFM/TransportClockGPT/node_modules/puppeteer/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:1387:20)\n    at async file:///C:/Users/franc/AndroidStudioProjects/VibeIDFM/TransportClockGPT/output/pdf/review/luna6-final-2026-11-23/full-browser-qa.mjs:125:3",
+  "browserErrors": [],
+  "httpErrors": [
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/articles?sourceId=metropole-grand-paris"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/articles?sourceId=notaires-grand-paris"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/sources"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/walking/matrix"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.292908382045531%3B48.78756698215641"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.27424386095015%3B48.81422563914295"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/sources"
+    }
+  ]
+}

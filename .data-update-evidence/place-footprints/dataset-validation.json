@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "counts": {
+    "forest": 19219,
+    "park": 5334,
+    "mall": 233,
+    "garden": 11566,
+    "supermarket": 661,
+    "wood": 7090
+  },
+  "places": 44103,
+  "observed": 44119,
+  "withoutVerifiedFootprint": 16,
+  "examples": [
+    {
+      "id": "relation:2768926",
+      "name": "Parc de Sceaux",
+      "kind": "park",
+      "areaM2": 1712043,
+      "vertices": 285
+    },
+    {
+      "id": "way:150389811",
+      "name": "Westfield Vélizy 2",
+      "kind": "mall",
+      "areaM2": 55376,
+      "footprintGroupId": "relation:3595109",
+      "vertices": 180
+    },
+    {
+      "id": "way:678745793",
+      "name": "Westfield Vélizy 2",
+      "kind": "mall",
+      "areaM2": 55376,
+      "footprintGroupId": "relation:3595109",
+      "vertices": 180
+    },
+    {
+      "id": "way:150380716",
+      "name": "Auchan",
+      "kind": "supermarket",
+      "areaM2": 6658,
+      "vertices": 22
+    },
+    {
+      "id": "way:155222966",
+      "name": "Aldi",
+      "kind": "supermarket",
+      "areaM2": 1004,
+      "vertices": 8
+    }
+  ]
+}

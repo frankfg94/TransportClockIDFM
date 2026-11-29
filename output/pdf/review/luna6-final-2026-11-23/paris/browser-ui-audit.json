@@ -1,0 +1,738 @@
+{
+  "origin": {
+    "lat": 48.829464,
+    "lon": 2.333974,
+    "address": "20 avenue René Coty, 75014 Paris",
+    "city": "Paris"
+  },
+  "readyState": {
+    "exportDisabled": false,
+    "exportTitle": "Télécharger les résultats en PDF",
+    "mainBusy": "false",
+    "loading": [],
+    "alerts": [
+      "Quota ORS épuisé : les parcours piétons manquants sont estimés (≈). Les parcours déjà en cache et les horaires GTFS restent utilisables.\nReessayer"
+    ],
+    "visibleText": "Revenir aux stations proches\n\nÀ PROXIMITÉ · SYNTHÈSE\n\nScore du quartier\n\nUne synthèse explicable basée uniquement sur les données réellement disponibles.\n\n20 avenue René Coty, 75014 Paris\n\nTemps théoriques GTFS : prochain jour ouvré à 09:00, Noctilien à 03:00. Seule l’attente initiale est retirée de la note. Les détails indiquent la durée totale, la marche et les attentes.\n\nHeures de départ prises en compte\nDépart en journée\nDépart de nuit\nExporter en PDF\nQuartier\nReste de la ville\n\nParc de Montsouris 5 · 0,1 km²\n\nCommerces\n\n21 recensés · 247,1 / km²\n\nActivité économique\n\n27 recensés · 317,7 / km²\n\nEspaces verts\n\n18,9 % de couverture arborée IGN\n\n0 ha recensés · 0 % du périmètre\n\nTransports\n\n2 arrêts et 2 lignes distinctes recensés dans le contour.\n\n23,5 / km²\n\nSYNTHÈSE DOCUMENTÉE\n\nLes signaux du quartier\n20 avenue René Coty, 75014 Paris\n8\n/10\nAide\nQuota ORS épuisé : les parcours piétons manquants sont estimés (≈). Les parcours déjà en cache et les horaires GTFS restent utilisables.\nReessayer\n\nPratique\n\nDonnées exploitables pour 7 catégorie(s) sur 7.\n\nPOINTS FORTS\n\n+++\nJardin du Luxembourg accessible en 13 min via RER B · 22 ha\n\n+++\nChâtelet en 15 min\n\n+++\nGare du Nord en 18 min\n\n+++\nGare Montparnasse en 12 min\n\n+++\nChâtelet sans correspondance\n\n+\nPathé Alésia · 10 min à pied · 9 min 36 s via 62 en direct · Cinéma de taille moyenne\n\n+\nMarché Auguste-Blanqui · 20 min à pied · 13 min 36 s via 6 en direct\n\n+\nJardin Marie-Therese Auffray à environ 6 min à pied · 2650 m²\n\n+\nSquare Claude-Nicolas Ledoux à environ 7 min à pied · 2535 m²\n\n+\nSupermarchés de taille moyenne à moins de 10 min à pied : E.Leclerc (≈7 min) · > 1 000 m² (estimé)\n\n+\nRue commerçante riche : fromagerie, boucherie, traiteur et boulangerie à environ 10 min\n\n+\nTramway T3a à Montsouris joignable en 10 min via"
+  },
+  "mobileReadyState": {
+    "exportDisabled": true,
+    "exportTitle": "L’export sera disponible à la fin des chargements",
+    "mainBusy": "true",
+    "loading": [
+      {
+        "tag": "MAIN",
+        "label": null,
+        "text": "Revenir aux stations proches\n\nÀ PROXIMITÉ · SYNTHÈSE\n\nScore du quartier\n\nUne syn"
+      },
+      {
+        "tag": "DIV",
+        "label": "Chargement des sources du score du quartier",
+        "text": ""
+      },
+      {
+        "tag": "SECTION",
+        "label": null,
+        "text": "Repères descriptifs autour de cette adresse\n\nPrix et activité immobilière\nCharge"
+      }
+    ],
+    "alerts": [
+      "Chargement des limites et des données communales…",
+      "9 indicateurs traités sur 21",
+      "Analyse des marchés alimentaires…",
+      "Analyse de l’accessibilité des cinémas…",
+      "Chargement des tendances immobilières…"
+    ],
+    "visibleText": "Revenir aux stations proches\n\nÀ PROXIMITÉ · SYNTHÈSE\n\nScore du quartier\n\nUne synthèse explicable basée uniquement sur les données réellement disponibles.\n\n20 avenue René Coty, 75014 Paris\n\nTemps théoriques GTFS : prochain jour ouvré à 09:00, Noctilien à 03:00. Seule l’attente initiale est retirée de la note. Les détails indiquent la durée totale, la marche et les attentes.\n\nHeures de départ prises en compte\nDépart en journée\nDépart de nuit\nExporter en PDF\nQuartier\nReste de la ville\n\nChargement des limites et des données communales…\n\nSYNTHÈSE DOCUMENTÉE\n\nLes signaux du quartier\n20 avenue René Coty, 75014 Paris\n7\n/10\nAide\n\n9 indicateurs traités sur 21\n\nPratique\n\nDonnées exploitables pour 5 catégorie(s) sur 7.\n\nPOINTS FORTS\n\n+\nSupermarchés de taille moyenne à moins de 10 min à pied : E.Leclerc (≈7 min) · > 1 000 m² (estimé)\n\n+\nRue commerçante riche : fromagerie, boucherie, traiteur et boulangerie à environ 10 min\n\n+\nSupermarchés à moins de 10 min à pied : Franprix (≈2 min) · Ganam Mini Market (≈3 min) · U Express (≈4 min) · Diana exotique (≈5 min) · Carrefour City (≈5 min) · Panier Sympa (≈5 min) · Vel Alimentation (≈5 min) · Les Saisonniers (≈5 min) · NOUS anti-gaspi (≈5 min) · Carrefour Express (≈5 min) · Carrefour City (≈5 min) · Monoprix (≈5 min) · Biocoop (≈6 min) · Marché Saint-Jacques (≈6 min) · Photomaton (≈6 min) · Le Panier d'Alesia (≈6 min) · Franprix (≈6 min) · Carrefour Express (≈6 min) · Carrefour City (≈6 min) · Monoprix (≈6 min) · Franprix (≈7 min) · Naturalia (≈7 min) · E.Leclerc (≈7 min) · G20 (≈7 min) · Magau (≈7 min) · Supermarché (≈8 min) · Franprix (≈8 min) · Lidl (≈8 min) · G20 (≈8 min) · Les Magasins Couche Tard (≈8 min) · Ali Exotique Market (≈8 min) · Speed Market (≈9 min) · Vijith (≈9 min) · Leader Supermarket (≈9 min) · Gowry Alimentation (≈9 mi"
+  },
+  "mobileLayout": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "documentWidth": 387,
+    "bodyWidth": 387,
+    "bodyTextLength": 9056,
+    "overflow": false,
+    "overflowElements": []
+  },
+  "panelButtons": [
+    {
+      "label": "Agrandir la carte des lieux de santé",
+      "title": "Agrandir la carte des lieux de santé",
+      "disabled": false
+    },
+    {
+      "label": "Afficher les détails de Institut de formation en soins infirmiers - hôpital Cochin-La Rochefoucauld — Collèges & lycées",
+      "title": "",
+      "disabled": false
+    }
+  ],
+  "mobileMenu": {
+    "buttonFound": false,
+    "opened": false,
+    "controlsVisible": false,
+    "actionCount": 0,
+    "closed": false
+  },
+  "healthResult": {
+    "expandButton": {
+      "disabled": false,
+      "label": "Agrandir la carte des lieux de santé"
+    },
+    "listCount": 21,
+    "mapStatus": {
+      "status": "ready",
+      "baseUnavailable": "false"
+    },
+    "selectedByTouch": true,
+    "selectedByKeyboard": true,
+    "focusQueryAfterSelect": "health:2.33397,48.82946:node%3A2498267590",
+    "modalClosed": true,
+    "selectedAccesses": [
+      {
+        "key": "node:2498267590:walking",
+        "name": "1\nPharmacie Coty-Issoire\nPharmacie ·\nà pied · ≈ 2 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:536514454:walking",
+        "name": "2\nPharmacie Sarrette\nPharmacie ·\nà pied · ≈ 4 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:2194669104:walking",
+        "name": "3\nDroguerie\nPharmacie ·\nà pied · ≈ 4 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:2194776625:walking",
+        "name": "4\nPharmacie Chouvin\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:3267604878:walking",
+        "name": "5\nPharmacie de l'avenue\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:7292217585:walking",
+        "name": "6\nParashop\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:21001145:walking",
+        "name": "7\nGHU Paris Psychiatrie & neurosciences - site Sainte-Anne\nHôpital ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:431830447:walking",
+        "name": "8\nPharmacie du Lion\nPharmacie ·\nà pied · ≈ 6 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1003045002:walking",
+        "name": "9\nPharmacie\nPharmacie ·\nà pied · ≈ 7 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1579642968:walking",
+        "name": "10\nGrande Pharmacie Alésia\nPharmacie ·\nà pied · ≈ 7 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:361256154:walking",
+        "name": "11\nSarl Pharmacie Place Denfert-Rochereau\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1585524527:walking",
+        "name": "12\nPharmacie de la Mairie\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1867003381:walking",
+        "name": "13\nPharmacie Homéopathique Maine Vally\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:9039022395:walking",
+        "name": "14\nLedos Podologie\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:2597595677:walking",
+        "name": "15\nPharmacie du Parc\nPharmacie ·\nà pied · ≈ 9 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:3267604876:walking",
+        "name": "16\nGrande Pharmacie Daguerre\nPharmacie ·\nà pied · ≈ 9 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:3267824151:walking",
+        "name": "17\nPharmacie Raspail 14e\nPharmacie ·\nà pied · ≈ 9 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:23172825:walking",
+        "name": "18\nInstitut Mutualiste Montsouris\nHôpital ·\nà pied · ≈ 10 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:22996354:walking",
+        "name": "19\nHôpital Cochin\nHôpital ·\nà pied · ≈ 12 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:22996358:walking",
+        "name": "20\nMaternité Port Royal\nHôpital ·\nà pied · ≈ 13 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:26255700:walking",
+        "name": "21\nHôpital Broca\nHôpital ·\nà pied · ≈ 14 min",
+        "pressed": "false"
+      }
+    ],
+    "cameraPins": [
+      {
+        "x": 143,
+        "y": 584,
+        "mapStatus": "ready"
+      },
+      {
+        "x": 143,
+        "y": 584,
+        "mapStatus": "ready"
+      }
+    ]
+  },
+  "natureLinks": [
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    }
+  ],
+  "natureSourceEvidence": null,
+  "browserErrors": [
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    }
+  ],
+  "httpErrors": [
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/walking/matrix"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.292908382045531%3B48.78756698215641"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.27424386095015%3B48.81422563914295"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.3016363682564878%3B48.81072394980951"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/75056.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70278%3A&LineRef=STIF%3ALine%3A%3AC01357%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70310%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A491992%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A486692%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70223%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50185797%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50213656%3A&LineRef=STIF%3ALine%3A%3AC01083%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50114557%3A&LineRef=STIF%3ALine%3A%3AC01083%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50236201%3A&LineRef=STIF%3ALine%3A%3AC01401%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50236201%3A&LineRef=STIF%3ALine%3A%3AC01418%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50114552%3A&LineRef=STIF%3ALine%3A%3AC01083%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50114552%3A&LineRef=STIF%3ALine%3A%3AC01104%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50237050%3A&LineRef=STIF%3ALine%3A%3AC01401%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50237050%3A&LineRef=STIF%3ALine%3A%3AC01418%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50121464%3A&LineRef=STIF%3ALine%3A%3AC02245%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50142683%3A&LineRef=STIF%3ALine%3A%3AC01123%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50144462%3A&LineRef=STIF%3ALine%3A%3AC01123%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50227457%3A&LineRef=STIF%3ALine%3A%3AC01807%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50227459%3A&LineRef=STIF%3ALine%3A%3AC01807%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3277415497259843%3B48.848701310242895"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3155736708238965%3B48.84652781444071"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3522807219833917%3B48.84350347386797&datetime=20261124T120000&datetime_represents=departure"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3048327737714236%3B48.827345244010296&datetime=20261124T120000&datetime_represents=departure"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01744.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C02370.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01744.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C02370.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/75056.json"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/17/66386/45109.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/17/66386/45107.png"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "city": "chatenay",
+    "oldPages": 39,
+    "pages": 42,
+    "score": "9",
+    "additions": [
+      {
+        "page": 26,
+        "title": "Transports · page 2/2"
+      },
+      {
+        "page": 29,
+        "title": "Nature & loisirs · page 2/2"
+      },
+      {
+        "page": 39,
+        "title": "Immobilier · Méthode et indicateurs"
+      }
+    ],
+    "urls": 25,
+    "file": "C:\\Users\\franc\\AndroidStudioProjects\\VibeIDFM\\TransportClockGPT\\output\\pdf\\review\\ssot-2026-11-24\\chatenay\\downloads\\score-quartier-277-avenue-de-la-division-leclerc-chatenay-malabry.pdf",
+    "oldFile": "output\\pdf\\review\\luna6-final-2026-11-24\\chatenay-final\\downloads\\score-quartier-277-avenue-de-la-division-leclerc-chatenay-malabry.pdf",
+    "sourcePage": 41
+  },
+  {
+    "city": "paris",
+    "oldPages": 59,
+    "pages": 62,
+    "score": "9",
+    "additions": [
+      {
+        "page": 35,
+        "title": "Vie quotidienne · page 2/2"
+      },
+      {
+        "page": 38,
+        "title": "Santé · page 2/2"
+      },
+      {
+        "page": 59,
+        "title": "Immobilier · Méthode et indicateurs"
+      }
+    ],
+    "urls": 26,
+    "file": "C:\\Users\\franc\\AndroidStudioProjects\\VibeIDFM\\TransportClockGPT\\output\\pdf\\review\\ssot-2026-11-24\\paris\\downloads\\score-quartier-20-avenue-rene-coty-75014-paris.pdf",
+    "oldFile": "output\\pdf\\review\\luna6-final-2026-11-24\\paris-final\\downloads\\score-quartier-20-avenue-rene-coty-75014-paris.pdf",
+    "sourcePage": 61
+  }
+]

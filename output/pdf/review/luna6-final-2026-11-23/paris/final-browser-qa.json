@@ -1,0 +1,1612 @@
+{
+  "id": "paris",
+  "origin": {
+    "lat": 48.829464,
+    "lon": 2.333974,
+    "address": "20 avenue René Coty, 75014 Paris",
+    "city": "Paris"
+  },
+  "verdictUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.829464&lon=2.333974&address=20+avenue+Ren%C3%A9+Coty,+75014+Paris&city=Paris",
+  "previewUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.829464&lon=2.333974&address=20+avenue+Ren%C3%A9+Coty,+75014+Paris&city=Paris&pdf=1",
+  "previewPageCount": 60,
+  "previewLayout": {
+    "error": null,
+    "pages": [
+      {
+        "page": 1,
+        "id": "contents-1",
+        "title": "Sommaire · 1/4",
+        "bodyHeight": 981,
+        "flowHeight": 719
+      },
+      {
+        "page": 2,
+        "id": "contents-2",
+        "title": "Sommaire · 2/4",
+        "bodyHeight": 981,
+        "flowHeight": 552
+      },
+      {
+        "page": 3,
+        "id": "contents-3",
+        "title": "Sommaire · 3/4",
+        "bodyHeight": 981,
+        "flowHeight": 552
+      },
+      {
+        "page": 4,
+        "id": "contents-4",
+        "title": "Sommaire · 4/4",
+        "bodyHeight": 981,
+        "flowHeight": 433
+      },
+      {
+        "page": 5,
+        "id": "overview",
+        "title": "Verdict global",
+        "bodyHeight": 981,
+        "flowHeight": 496
+      },
+      {
+        "page": 6,
+        "id": "city",
+        "title": "La ville en quelques chiffres",
+        "bodyHeight": 981,
+        "flowHeight": 607
+      },
+      {
+        "page": 7,
+        "id": "commune-commerce-map",
+        "title": "Commerces à proximité de l’adresse",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 8,
+        "id": "nearby-commerce-legend-1",
+        "title": "Légende des commerces · page 1/7",
+        "bodyHeight": 981,
+        "flowHeight": 859
+      },
+      {
+        "page": 9,
+        "id": "nearby-commerce-legend-2",
+        "title": "Légende des commerces · page 2/7",
+        "bodyHeight": 981,
+        "flowHeight": 863
+      },
+      {
+        "page": 10,
+        "id": "nearby-commerce-legend-3",
+        "title": "Légende des commerces · page 3/7",
+        "bodyHeight": 981,
+        "flowHeight": 859
+      },
+      {
+        "page": 11,
+        "id": "nearby-commerce-legend-4",
+        "title": "Légende des commerces · page 4/7",
+        "bodyHeight": 981,
+        "flowHeight": 859
+      },
+      {
+        "page": 12,
+        "id": "nearby-commerce-legend-5",
+        "title": "Légende des commerces · page 5/7",
+        "bodyHeight": 981,
+        "flowHeight": 863
+      },
+      {
+        "page": 13,
+        "id": "nearby-commerce-legend-6",
+        "title": "Légende des commerces · page 6/7",
+        "bodyHeight": 981,
+        "flowHeight": 859
+      },
+      {
+        "page": 14,
+        "id": "nearby-commerce-legend-7",
+        "title": "Légende des commerces · page 7/7",
+        "bodyHeight": 981,
+        "flowHeight": 822
+      },
+      {
+        "page": 15,
+        "id": "commune-commerce-map-overview",
+        "title": "Commerces de la commune",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 16,
+        "id": "commune-commerce-legend-overview-1",
+        "title": "Légende des commerces · page 1/5",
+        "bodyHeight": 981,
+        "flowHeight": 578
+      },
+      {
+        "page": 17,
+        "id": "commune-commerce-legend-overview-2",
+        "title": "Légende des commerces · page 2/5",
+        "bodyHeight": 981,
+        "flowHeight": 578
+      },
+      {
+        "page": 18,
+        "id": "commune-commerce-legend-overview-3",
+        "title": "Légende des commerces · page 3/5",
+        "bodyHeight": 981,
+        "flowHeight": 578
+      },
+      {
+        "page": 19,
+        "id": "commune-commerce-legend-overview-4",
+        "title": "Légende des commerces · page 4/5",
+        "bodyHeight": 981,
+        "flowHeight": 578
+      },
+      {
+        "page": 20,
+        "id": "commune-commerce-legend-overview-5",
+        "title": "Légende des commerces · page 5/5",
+        "bodyHeight": 981,
+        "flowHeight": 578
+      },
+      {
+        "page": 21,
+        "id": "city-transit-rail-map",
+        "title": "Tous les transports de la ville · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 22,
+        "id": "neighborhood-transit-rail-map",
+        "title": "Transports autour de l’adresse · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 23,
+        "id": "neighborhood-transit-bus-map",
+        "title": "Bus à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 24,
+        "id": "neighborhood-transit-bus-legend",
+        "title": "Légende complète des bus",
+        "bodyHeight": 981,
+        "flowHeight": 783
+      },
+      {
+        "page": 25,
+        "id": "neighborhood-transit-night-map",
+        "title": "Noctiliens à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 26,
+        "id": "employment-hubs-map",
+        "title": "Trajets vers les pôles d’emploi",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 27,
+        "id": "employment-access-details-1",
+        "title": "Détail des trajets vers les pôles d’emploi · page 1/3",
+        "bodyHeight": 981,
+        "flowHeight": 514
+      },
+      {
+        "page": 28,
+        "id": "employment-access-details-2",
+        "title": "Détail des trajets vers les pôles d’emploi · page 2/3",
+        "bodyHeight": 981,
+        "flowHeight": 544
+      },
+      {
+        "page": 29,
+        "id": "employment-access-details-3",
+        "title": "Détail des trajets vers les pôles d’emploi · page 3/3",
+        "bodyHeight": 981,
+        "flowHeight": 334
+      },
+      {
+        "page": 30,
+        "id": "greenery-canopy-map",
+        "title": "Couverture des espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 31,
+        "id": "greenery-map",
+        "title": "Parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 32,
+        "id": "green-access-details-1",
+        "title": "Accès aux parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 377
+      },
+      {
+        "page": 33,
+        "id": "noise-map",
+        "title": "Bruit à l’échelle du quartier",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 34,
+        "id": "transport",
+        "title": "Transports",
+        "bodyHeight": 981,
+        "flowHeight": 767
+      },
+      {
+        "page": 35,
+        "id": "daily-life",
+        "title": "Vie quotidienne",
+        "bodyHeight": 981,
+        "flowHeight": 901
+      },
+      {
+        "page": 36,
+        "id": "nature-leisure",
+        "title": "Nature & loisirs",
+        "bodyHeight": 981,
+        "flowHeight": 615
+      },
+      {
+        "page": 37,
+        "id": "health",
+        "title": "Santé",
+        "bodyHeight": 981,
+        "flowHeight": 429
+      },
+      {
+        "page": 38,
+        "id": "health-access-map",
+        "title": "Accès aux lieux de santé",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 39,
+        "id": "health-access-details-1",
+        "title": "Détail des accès aux lieux de santé · page 1/6",
+        "bodyHeight": 981,
+        "flowHeight": 735
+      },
+      {
+        "page": 40,
+        "id": "health-access-details-2",
+        "title": "Détail des accès aux lieux de santé · page 2/6",
+        "bodyHeight": 981,
+        "flowHeight": 735
+      },
+      {
+        "page": 41,
+        "id": "health-access-details-3",
+        "title": "Détail des accès aux lieux de santé · page 3/6",
+        "bodyHeight": 981,
+        "flowHeight": 871
+      },
+      {
+        "page": 42,
+        "id": "health-access-details-4",
+        "title": "Détail des accès aux lieux de santé · page 4/6",
+        "bodyHeight": 981,
+        "flowHeight": 871
+      },
+      {
+        "page": 43,
+        "id": "health-access-details-5",
+        "title": "Détail des accès aux lieux de santé · page 5/6",
+        "bodyHeight": 981,
+        "flowHeight": 854
+      },
+      {
+        "page": 44,
+        "id": "health-access-details-6",
+        "title": "Détail des accès aux lieux de santé · page 6/6",
+        "bodyHeight": 981,
+        "flowHeight": 820
+      },
+      {
+        "page": 45,
+        "id": "education",
+        "title": "Éducation",
+        "bodyHeight": 981,
+        "flowHeight": 660
+      },
+      {
+        "page": 46,
+        "id": "education-details-1",
+        "title": "Établissements scolaires · page 1/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 47,
+        "id": "education-details-2",
+        "title": "Établissements scolaires · page 2/8",
+        "bodyHeight": 981,
+        "flowHeight": 728
+      },
+      {
+        "page": 48,
+        "id": "education-details-3",
+        "title": "Établissements scolaires · page 3/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 49,
+        "id": "education-details-4",
+        "title": "Établissements scolaires · page 4/8",
+        "bodyHeight": 981,
+        "flowHeight": 671
+      },
+      {
+        "page": 50,
+        "id": "education-details-5",
+        "title": "Établissements scolaires · page 5/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 51,
+        "id": "education-details-6",
+        "title": "Établissements scolaires · page 6/8",
+        "bodyHeight": 981,
+        "flowHeight": 671
+      },
+      {
+        "page": 52,
+        "id": "education-details-7",
+        "title": "Établissements scolaires · page 7/8",
+        "bodyHeight": 981,
+        "flowHeight": 613
+      },
+      {
+        "page": 53,
+        "id": "education-details-8",
+        "title": "Établissements scolaires · page 8/8",
+        "bodyHeight": 981,
+        "flowHeight": 356
+      },
+      {
+        "page": 54,
+        "id": "living-environment",
+        "title": "Cadre de vie",
+        "bodyHeight": 981,
+        "flowHeight": 354
+      },
+      {
+        "page": 55,
+        "id": "security",
+        "title": "Sécurité",
+        "bodyHeight": 981,
+        "flowHeight": 449
+      },
+      {
+        "page": 56,
+        "id": "real-estate-map",
+        "title": "Carte des prix immobiliers",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 57,
+        "id": "real-estate-charts",
+        "title": "Prix et activité immobilière",
+        "bodyHeight": 981,
+        "flowHeight": 626
+      },
+      {
+        "page": 58,
+        "id": "comparison",
+        "title": "Comparaison des quartiers",
+        "bodyHeight": 981,
+        "flowHeight": 543
+      },
+      {
+        "page": 59,
+        "id": "sources",
+        "title": "Sources et limites",
+        "bodyHeight": 981,
+        "flowHeight": 917
+      },
+      {
+        "page": 60,
+        "id": "closing",
+        "title": "Mot de la fin",
+        "bodyHeight": 981,
+        "flowHeight": 376
+      }
+    ]
+  },
+  "previewPageTitles": [
+    "Sommaire · 1/4",
+    "Sommaire · 2/4",
+    "Sommaire · 3/4",
+    "Sommaire · 4/4",
+    "Verdict global",
+    "La ville en quelques chiffres",
+    "Commerces à proximité de l’adresse",
+    "Légende des commerces · page 1/7",
+    "Légende des commerces · page 2/7",
+    "Légende des commerces · page 3/7",
+    "Légende des commerces · page 4/7",
+    "Légende des commerces · page 5/7",
+    "Légende des commerces · page 6/7",
+    "Légende des commerces · page 7/7",
+    "Commerces de la commune",
+    "Légende des commerces · page 1/5",
+    "Légende des commerces · page 2/5",
+    "Légende des commerces · page 3/5",
+    "Légende des commerces · page 4/5",
+    "Légende des commerces · page 5/5",
+    "Tous les transports de la ville · Métro, trains, tram et câble",
+    "Transports autour de l’adresse · Métro, trains, tram et câble",
+    "Bus à proximité",
+    "Légende complète des bus",
+    "Noctiliens à proximité",
+    "Trajets vers les pôles d’emploi",
+    "Détail des trajets vers les pôles d’emploi · page 1/3",
+    "Détail des trajets vers les pôles d’emploi · page 2/3",
+    "Détail des trajets vers les pôles d’emploi · page 3/3",
+    "Couverture des espaces verts",
+    "Parcs et espaces verts",
+    "Accès aux parcs et espaces verts",
+    "Bruit à l’échelle du quartier",
+    "Transports",
+    "Vie quotidienne",
+    "Nature & loisirs",
+    "Santé",
+    "Accès aux lieux de santé",
+    "Détail des accès aux lieux de santé · page 1/6",
+    "Détail des accès aux lieux de santé · page 2/6",
+    "Détail des accès aux lieux de santé · page 3/6",
+    "Détail des accès aux lieux de santé · page 4/6",
+    "Détail des accès aux lieux de santé · page 5/6",
+    "Détail des accès aux lieux de santé · page 6/6",
+    "Éducation",
+    "Établissements scolaires · page 1/8",
+    "Établissements scolaires · page 2/8",
+    "Établissements scolaires · page 3/8",
+    "Établissements scolaires · page 4/8",
+    "Établissements scolaires · page 5/8",
+    "Établissements scolaires · page 6/8",
+    "Établissements scolaires · page 7/8",
+    "Établissements scolaires · page 8/8",
+    "Cadre de vie",
+    "Sécurité",
+    "Carte des prix immobiliers",
+    "Prix et activité immobilière",
+    "Comparaison des quartiers",
+    "Sources et limites",
+    "Mot de la fin"
+  ],
+  "previewMobile": {
+    "width": 1100,
+    "documentWidth": 1085,
+    "overflow": false
+  },
+  "exportStartedAt": "2026-11-23T22:48:04.848Z",
+  "downloaded": {
+    "name": "score-quartier-20-avenue-rene-coty-75014-paris.pdf",
+    "path": "C:\\Users\\franc\\AndroidStudioProjects\\VibeIDFM\\TransportClockGPT\\output\\pdf\\review\\luna6-final-2026-11-23\\paris\\downloads\\score-quartier-20-avenue-rene-coty-75014-paris.pdf",
+    "size": 19938376,
+    "mtime": "2026-11-23T22:48:45.991Z"
+  },
+  "exportStatus": "Téléchargement du PDF démarré.",
+  "mobileLayout": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "documentWidth": 387,
+    "bodyWidth": 387,
+    "bodyTextLength": 9056,
+    "overflow": false,
+    "overflowElements": []
+  },
+  "mobileMenu": {
+    "buttonFound": false,
+    "opened": false,
+    "controlsVisible": false,
+    "actionCount": 0,
+    "closed": false
+  },
+  "panelButtons": [
+    {
+      "label": "Agrandir la carte des lieux de santé",
+      "title": "Agrandir la carte des lieux de santé",
+      "disabled": false
+    },
+    {
+      "label": "Afficher les détails de Institut de formation en soins infirmiers - hôpital Cochin-La Rochefoucauld — Collèges & lycées",
+      "title": "",
+      "disabled": false
+    }
+  ],
+  "healthResult": {
+    "expandButton": {
+      "disabled": false,
+      "label": "Agrandir la carte des lieux de santé"
+    },
+    "listCount": 21,
+    "mapStatus": {
+      "status": "ready",
+      "baseUnavailable": "false"
+    },
+    "selectedByTouch": true,
+    "selectedByKeyboard": true,
+    "focusQueryAfterSelect": "health:2.33397,48.82946:node%3A2498267590",
+    "modalClosed": true,
+    "selectedAccesses": [
+      {
+        "key": "node:2498267590:walking",
+        "name": "1\nPharmacie Coty-Issoire\nPharmacie ·\nà pied · ≈ 2 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:536514454:walking",
+        "name": "2\nPharmacie Sarrette\nPharmacie ·\nà pied · ≈ 4 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:2194669104:walking",
+        "name": "3\nDroguerie\nPharmacie ·\nà pied · ≈ 4 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:2194776625:walking",
+        "name": "4\nPharmacie Chouvin\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:3267604878:walking",
+        "name": "5\nPharmacie de l'avenue\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:7292217585:walking",
+        "name": "6\nParashop\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:21001145:walking",
+        "name": "7\nGHU Paris Psychiatrie & neurosciences - site Sainte-Anne\nHôpital ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:431830447:walking",
+        "name": "8\nPharmacie du Lion\nPharmacie ·\nà pied · ≈ 6 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1003045002:walking",
+        "name": "9\nPharmacie\nPharmacie ·\nà pied · ≈ 7 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1579642968:walking",
+        "name": "10\nGrande Pharmacie Alésia\nPharmacie ·\nà pied · ≈ 7 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:361256154:walking",
+        "name": "11\nSarl Pharmacie Place Denfert-Rochereau\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1585524527:walking",
+        "name": "12\nPharmacie de la Mairie\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1867003381:walking",
+        "name": "13\nPharmacie Homéopathique Maine Vally\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:9039022395:walking",
+        "name": "14\nLedos Podologie\nPharmacie ·\nà pied · ≈ 8 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:2597595677:walking",
+        "name": "15\nPharmacie du Parc\nPharmacie ·\nà pied · ≈ 9 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:3267604876:walking",
+        "name": "16\nGrande Pharmacie Daguerre\nPharmacie ·\nà pied · ≈ 9 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:3267824151:walking",
+        "name": "17\nPharmacie Raspail 14e\nPharmacie ·\nà pied · ≈ 9 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:23172825:walking",
+        "name": "18\nInstitut Mutualiste Montsouris\nHôpital ·\nà pied · ≈ 10 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:22996354:walking",
+        "name": "19\nHôpital Cochin\nHôpital ·\nà pied · ≈ 12 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:22996358:walking",
+        "name": "20\nMaternité Port Royal\nHôpital ·\nà pied · ≈ 13 min",
+        "pressed": "false"
+      },
+      {
+        "key": "way:26255700:walking",
+        "name": "21\nHôpital Broca\nHôpital ·\nà pied · ≈ 14 min",
+        "pressed": "false"
+      }
+    ],
+    "cameraPins": [
+      {
+        "x": 143,
+        "y": 584,
+        "mapStatus": "ready"
+      },
+      {
+        "x": 143,
+        "y": 584,
+        "mapStatus": "ready"
+      }
+    ]
+  },
+  "natureLinks": [
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    }
+  ],
+  "natureSourceEvidence": null,
+  "browserErrors": [
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "pdf-preview",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    }
+  ],
+  "httpErrors": [
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/walking/matrix"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.292908382045531%3B48.78756698215641"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.27424386095015%3B48.81422563914295"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.3016363682564878%3B48.81072394980951"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/75056.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70278%3A&LineRef=STIF%3ALine%3A%3AC01357%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70310%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A491992%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A486692%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70223%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50185797%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50213656%3A&LineRef=STIF%3ALine%3A%3AC01083%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50114557%3A&LineRef=STIF%3ALine%3A%3AC01083%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50236201%3A&LineRef=STIF%3ALine%3A%3AC01401%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50236201%3A&LineRef=STIF%3ALine%3A%3AC01418%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50114552%3A&LineRef=STIF%3ALine%3A%3AC01083%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50114552%3A&LineRef=STIF%3ALine%3A%3AC01104%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50237050%3A&LineRef=STIF%3ALine%3A%3AC01401%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50237050%3A&LineRef=STIF%3ALine%3A%3AC01418%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50121464%3A&LineRef=STIF%3ALine%3A%3AC02245%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50142683%3A&LineRef=STIF%3ALine%3A%3AC01123%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50144462%3A&LineRef=STIF%3ALine%3A%3AC01123%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50227457%3A&LineRef=STIF%3ALine%3A%3AC01807%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50227459%3A&LineRef=STIF%3ALine%3A%3AC01807%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3277415497259843%3B48.848701310242895"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3155736708238965%3B48.84652781444071"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3522807219833917%3B48.84350347386797&datetime=20261124T120000&datetime_represents=departure"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.333974%3B48.829464&to=2.3048327737714236%3B48.827345244010296&datetime=20261124T120000&datetime_represents=departure"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01744.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C02370.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01744.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C02370.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/75056.json"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.829464&lon=2.333974"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/17/66386/45109.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/17/66386/45107.png"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01747.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01863.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01746.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC02370.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01744.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-TER.svg"
+    }
+  ]
+}

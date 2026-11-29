@@ -1,0 +1,404 @@
+{
+  "origin": {
+    "lat": 48.764151,
+    "lon": 2.267785,
+    "address": "277 avenue de la division leclerc chatenay malabry",
+    "city": "Châtenay-Malabry"
+  },
+  "readyState": {
+    "exportDisabled": false,
+    "exportTitle": "Télécharger les résultats en PDF",
+    "mainBusy": "false",
+    "loading": [],
+    "alerts": [
+      "Quota ORS épuisé : les parcours piétons manquants sont estimés (≈). Les parcours déjà en cache et les horaires GTFS restent utilisables.\nReessayer"
+    ],
+    "visibleText": "Revenir aux stations proches\n\nÀ PROXIMITÉ · SYNTHÈSE\n\nScore du quartier\n\nUne synthèse explicable basée uniquement sur les données réellement disponibles.\n\n277 avenue de la division leclerc chatenay malabry\n\nTemps théoriques GTFS : prochain jour ouvré à 09:00, Noctilien à 03:00. Seule l’attente initiale est retirée de la note. Les détails indiquent la durée totale, la marche et les attentes.\n\nHeures de départ prises en compte\nDépart en journée\nDépart de nuit\nExporter en PDF\nQuartier\nReste de la ville\n\nPetit Châtenay · 0,5 km²\n\nCommerces\n\n12 recensés · 22,3 / km²\n\nActivité économique\n\n14 recensés · 26 / km²\n\nEspaces verts\n\n19,5 % de couverture arborée IGN\n\n0,4 ha recensés · 0,7 % du périmètre\n\nTransports\n\n5 arrêts et 5 lignes distinctes recensés dans le contour.\n\n9,3 / km²\n\nSYNTHÈSE DOCUMENTÉE\n\nLes signaux du quartier\n277 avenue de la division leclerc chatenay malabry\n9\n/10\nAide\nQuota ORS épuisé : les parcours piétons manquants sont estimés (≈). Les parcours déjà en cache et les horaires GTFS restent utilisables.\nReessayer\n\nTrès pratique\n\nDonnées exploitables pour 7 catégorie(s) sur 7.\n\nPOINTS FORTS\n\n+++\nDomaine de Sceaux accessible en 11 min via Tramway T10 · 163 ha\n\n+++\nDomaine de la Vallée aux Loups accessible en 12 min à pied · 60 ha\n\n+++\nTramway T10 au pied de l’adresse\n\n+\nCambriolages de logements : parmi les 21 % de communes avec le moins de faits enregistrés\n\n+\nVille arborée · 45.7 %\n\n+\nArboretum · Jardin remarquable à 17 min à pied · 13 ha\n\n+\nFuture gare Arcueil - Cachan (ligne 15) et RER B joignables en 29 min via Tramway T10 → RER B\n\n+\nFuture gare Massy - Palaiseau (ligne 18) et Transilien V et RER C et RER B joignables en 23 min via Tramway T10 → RER B\n\n+\nCinéma Le Rex · 12 min à pied · ≈4 min 47 s via T10 en direct · Cinéma de taille moyenne\n\n½+\nHalles (Le Pl"
+  },
+  "mobileReadyState": {
+    "exportDisabled": true,
+    "exportTitle": "L’export sera disponible à la fin des chargements",
+    "mainBusy": "true",
+    "loading": [
+      {
+        "tag": "MAIN",
+        "label": null,
+        "text": "Revenir aux stations proches\n\nÀ PROXIMITÉ · SYNTHÈSE\n\nScore du quartier\n\nUne syn"
+      },
+      {
+        "tag": "DIV",
+        "label": "Chargement des sources du score du quartier",
+        "text": ""
+      },
+      {
+        "tag": "SECTION",
+        "label": null,
+        "text": "Repères descriptifs autour de cette adresse\n\nPrix et activité immobilière\nCharge"
+      }
+    ],
+    "alerts": [
+      "10 indicateurs traités sur 21",
+      "Analyse des marchés alimentaires…",
+      "Analyse de l’accessibilité des cinémas…",
+      "Chargement des tendances immobilières…"
+    ],
+    "visibleText": "Revenir aux stations proches\n\nÀ PROXIMITÉ · SYNTHÈSE\n\nScore du quartier\n\nUne synthèse explicable basée uniquement sur les données réellement disponibles.\n\n277 avenue de la division leclerc chatenay malabry\n\nTemps théoriques GTFS : prochain jour ouvré à 09:00, Noctilien à 03:00. Seule l’attente initiale est retirée de la note. Les détails indiquent la durée totale, la marche et les attentes.\n\nHeures de départ prises en compte\nDépart en journée\nDépart de nuit\nExporter en PDF\nQuartier\nReste de la ville\n\nPetit Châtenay · 0,5 km²\n\nCommerces\n\nChargement…\n\nActivité économique\n\nChargement…\n\nEspaces verts\n\nChargement…\n\nTransports\n\nChargement…\n\nSYNTHÈSE DOCUMENTÉE\n\nLes signaux du quartier\n277 avenue de la division leclerc chatenay malabry\n7\n/10\nAide\n\n10 indicateurs traités sur 21\n\nPratique\n\nDonnées exploitables pour 5 catégorie(s) sur 7.\n\nPOINTS FORTS\n\n+\nSupermarchés de taille moyenne à moins de 10 min à pied : Lidl (≈4 min) · 1 127 m²\n\n+\nSupermarchés à moins de 10 min à pied : RCH Distribution (≈3 min) · Lidl (≈4 min) · Carrefour City (≈6 min) · Ô marché de la butte (≈8 min) · Le Relais Exotique (≈8 min)\n\n+\n62 commerces du quotidien à environ 15 min\n\n+\nPharmacies à moins de 10 min à pied : Pharmacie du Stade (≈5 min) · Pharmacie de la Division Leclerc (≈7 min)\n\n+\nLieu culturel, sportif ou d’intérêt « Conservatoire Musique et Danse » à environ 2 min\n\n+\n19 restaurants ou cafés à environ 15 min\n\nPOINTS FAIBLES\n\n−\nPas de ligne structurante repérée dans le rayon\n\nTransports\n2/10\nChargement des stations et lignes à proximité\nChargement des données des futurs pôles Grand Paris\nAfficher la carte des trajets\nSatisfaction des voyageursÉvaluation en cours0/0 lignes accessibles avec un résultat récent\nTrajets personnalisés\n\nAucun trajet personnalisé. Ajoutez une destination ou renseignez do"
+  },
+  "mobileLayout": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "documentWidth": 387,
+    "bodyWidth": 387,
+    "bodyTextLength": 4917,
+    "overflow": false,
+    "overflowElements": []
+  },
+  "panelButtons": [
+    {
+      "label": "Agrandir la carte des lieux de santé",
+      "title": "Agrandir la carte des lieux de santé",
+      "disabled": false
+    }
+  ],
+  "mobileMenu": {
+    "buttonFound": false,
+    "opened": false,
+    "controlsVisible": false,
+    "actionCount": 0,
+    "closed": false
+  },
+  "healthResult": {
+    "expandButton": {
+      "disabled": false,
+      "label": "Agrandir la carte des lieux de santé"
+    },
+    "listCount": 2,
+    "mapStatus": {
+      "status": "ready",
+      "baseUnavailable": "false"
+    },
+    "selectedByTouch": true,
+    "selectedByKeyboard": true,
+    "focusQueryAfterSelect": "health:2.26778,48.76415:node%3A9204927231",
+    "modalClosed": true,
+    "selectedAccesses": [
+      {
+        "key": "node:9204927231:walking",
+        "name": "1\nPharmacie du Stade\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1826178050:walking",
+        "name": "2\nPharmacie de la Division Leclerc\nPharmacie ·\nà pied · ≈ 7 min",
+        "pressed": "false"
+      }
+    ],
+    "cameraPins": [
+      {
+        "x": 320,
+        "y": 623,
+        "mapStatus": "ready"
+      },
+      {
+        "x": 354,
+        "y": 632,
+        "mapStatus": "ready"
+      }
+    ]
+  },
+  "natureLinks": [
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    }
+  ],
+  "natureSourceEvidence": {
+    "fact": "+\nVille arborée · 45.7 %",
+    "sourceName": "Nature en Ville · IGN",
+    "linkText": "Nature en Ville · IGN",
+    "href": "https://www.data.gouv.fr/datasets/nature-en-ville"
+  },
+  "browserErrors": [
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    }
+  ],
+  "httpErrors": [
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/sources"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/walking/matrix"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.292908382045531%3B48.78756698215641"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.27424386095015%3B48.81422563914295"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/sources"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70278%3A&LineRef=STIF%3ALine%3A%3AC01357%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70310%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A491992%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A486692%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70223%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50185797%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/92019.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/78640.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/94037.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/94038.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/94065.json"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01388.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01388.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/92007.json"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16591/11284.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16589/11284.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16591/11286.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16590/11286.png"
+    }
+  ]
+}

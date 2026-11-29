@@ -1,0 +1,11 @@
+{
+  "selectedLabel": "20 avenue René Coty, 75014 Paris",
+  "verdictUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.829464&lon=2.333974&address=20+avenue+Ren%C3%A9+Coty,+75014+Paris&city=Paris",
+  "origin": {
+    "lat": 48.829464,
+    "lon": 2.333974,
+    "address": "20 avenue René Coty, 75014 Paris",
+    "city": "Paris"
+  },
+  "selectedAt": "2026-11-23T23:30:30.427Z"
+}

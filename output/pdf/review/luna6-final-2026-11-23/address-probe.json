@@ -1,0 +1,31 @@
+{
+  "before": {
+    "expanded": "false",
+    "disabled": false
+  },
+  "after": {
+    "expanded": "true",
+    "disabled": false
+  },
+  "options": [
+    {
+      "text": "9 rue chateaubriand 92320",
+      "html": "<button data-v-69262f1a=\"\" id=\"combobox-v-0-0-0\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"true\" data-combobox-active=\"true\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">9 rue chateaubriand 92320</button>"
+    },
+    {
+      "text": "1 avenue simone de beauvoir cormeilles en parisis",
+      "html": "<button data-v-69262f1a=\"\" id=\"combobox-v-0-0-1\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">1 avenue simone de beauvoir cormeilles en parisis</button>"
+    },
+    {
+      "text": "277 avenue de la division leclerc chatenay malabry",
+      "html": "<button data-v-69262f1a=\"\" id=\"combobox-v-0-0-2\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">277 avenue de la division leclerc chatenay malabry</button>"
+    },
+    {
+      "text": "20 avenue René Coty, 75014 Paris",
+      "html": "<button data-v-69262f1a=\"\" id=\"combobox-v-0-0-3\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">20 avenue René Coty, 75014 Paris</button>"
+    }
+  ],
+  "openList": [
+    "<div data-v-69262f1a=\"\" id=\"combobox-v-0-0\" class=\"material-combobox__menu material-combobox__menu--teleported\" role=\"listbox\" aria-label=\"Adresse de départ\" style=\"min-width: 254.219px; max-width: 640px; z-index: 1000; left: 131.5px; max-height: 320px; top: 283.438px; bottom: auto;\"><button data-v-69262f1a=\"\" id=\"combobox-v-0-0-0\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"true\" data-combobox-active=\"true\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">9 rue chateaubriand 92320</button><button data-v-69262f1a=\"\" id=\"combobox-v-0-0-1\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">1 avenue simone de beauvoir cormeilles en parisis</button><button data-v-69262f1a=\"\" id=\"combobox-v-0-0-2\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">277 avenue de la division leclerc chatenay malabry</button><button data-v-69262f1a=\"\" id=\"combobox-v-0-0-3\" class=\"material-combobox__option\" type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" style=\"--combobox-option-accent: var(--combobox-accent, var(--line-color, var(--idfm-blue)));\">20 avenue René Coty, 75014 Paris</button></div>"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "overflow": {
+    "innerWidth": 390,
+    "documentWidth": 387,
+    "overflow": false
+  },
+  "mobileMenu": {
+    "buttonFound": true,
+    "label": "Ouvrir les pages secondaires",
+    "opened": true,
+    "items": [
+      "Feed quartier",
+      "Stations proches",
+      "Optimizer",
+      "Parametres",
+      "Health"
+    ],
+    "closed": true
+  },
+  "returnNavigation": {
+    "reachedNearbyStations": true,
+    "url": "http://localhost:3000/nearby-stations?lat=48.764151&lon=2.267785&address=277+avenue+de+la+division+leclerc+chatenay+malabry&city=Ch%C3%A2tenay-Malabry",
+    "backToVerdict": true
+  },
+  "natureSource": {
+    "linksCount": 3,
+    "sourceName": "Nature en Ville · IGN",
+    "linkText": "Nature en Ville · IGN",
+    "href": "https://www.data.gouv.fr/datasets/nature-en-ville"
+  }
+}

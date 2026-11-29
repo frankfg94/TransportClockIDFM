@@ -1,0 +1,310 @@
+{
+  "url": "http://localhost:3000/nearby-neighborhood-score?lat=48.829464&lon=2.333974&address=20+avenue+Ren%C3%A9+Coty,+75014+Paris&city=Paris&pdf=1",
+  "evidence": {
+    "componentName": "VerdictPdfMap",
+    "features": [
+      {
+        "id": "employment-la-defense",
+        "marker": 1,
+        "color": "#165D9C",
+        "offset": -2.4,
+        "mode": "walking",
+        "points": 19
+      },
+      {
+        "id": "employment-val-de-fontenay",
+        "marker": 2,
+        "color": "#9D174D",
+        "offset": -1.2,
+        "mode": "walking",
+        "points": 19
+      },
+      {
+        "id": "employment-nanterre",
+        "marker": 3,
+        "color": "#8A4B08",
+        "offset": 0,
+        "mode": "walking",
+        "points": 19
+      },
+      {
+        "id": "employment-plaine-saint-denis",
+        "marker": 4,
+        "color": "#087E6D",
+        "offset": 1.2,
+        "mode": "walking",
+        "points": 19
+      },
+      {
+        "id": "employment-velizy",
+        "marker": 5,
+        "color": "#673AB7",
+        "offset": 2.4,
+        "mode": "walking",
+        "points": 25
+      },
+      {
+        "id": "employment-velizy",
+        "marker": 5,
+        "color": "#673AB7",
+        "offset": 2.4,
+        "mode": "walking",
+        "points": 6
+      }
+    ],
+    "sourceFeatures": null,
+    "hubs": [
+      {
+        "id": "employment-la-defense",
+        "name": "La Défense",
+        "destination": {},
+        "routeGeometryAvailable": true,
+        "source": "gtfs",
+        "sections": [
+          {
+            "mode": "walking",
+            "from": "20 avenue René Coty, 75014 Paris",
+            "to": "Denfert-Rochereau",
+            "geometryPoints": 19,
+            "provider": "ign-bdtopo",
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "B",
+            "lineId": "IDFM:C01743",
+            "from": "Denfert-Rochereau",
+            "to": "Châtelet - Les Halles",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "A",
+            "lineId": "IDFM:C01742",
+            "from": "Châtelet - Les Halles",
+            "to": "La Défense",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          }
+        ]
+      },
+      {
+        "id": "employment-val-de-fontenay",
+        "name": "Val de Fontenay",
+        "destination": {},
+        "routeGeometryAvailable": true,
+        "source": "gtfs",
+        "sections": [
+          {
+            "mode": "walking",
+            "from": "20 avenue René Coty, 75014 Paris",
+            "to": "Denfert-Rochereau",
+            "geometryPoints": 19,
+            "provider": "ign-bdtopo",
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "B",
+            "lineId": "IDFM:C01743",
+            "from": "Denfert-Rochereau",
+            "to": "Châtelet - Les Halles",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "A",
+            "lineId": "IDFM:C01742",
+            "from": "Châtelet - Les Halles",
+            "to": "Val de Fontenay",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          }
+        ]
+      },
+      {
+        "id": "employment-nanterre",
+        "name": "Nanterre La Folie",
+        "destination": {},
+        "routeGeometryAvailable": true,
+        "source": "gtfs",
+        "sections": [
+          {
+            "mode": "walking",
+            "from": "20 avenue René Coty, 75014 Paris",
+            "to": "Denfert-Rochereau",
+            "geometryPoints": 19,
+            "provider": "ign-bdtopo",
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "B",
+            "lineId": "IDFM:C01743",
+            "from": "Denfert-Rochereau",
+            "to": "Châtelet - Les Halles",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "A",
+            "lineId": "IDFM:C01742",
+            "from": "Châtelet - Les Halles",
+            "to": "La Défense",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "E",
+            "lineId": "IDFM:C01729",
+            "from": "La Défense",
+            "to": "Nanterre-La-Folie",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          }
+        ]
+      },
+      {
+        "id": "employment-plaine-saint-denis",
+        "name": "La Plaine Saint-Denis",
+        "destination": {},
+        "routeGeometryAvailable": true,
+        "source": "gtfs",
+        "sections": [
+          {
+            "mode": "walking",
+            "from": "20 avenue René Coty, 75014 Paris",
+            "to": "Denfert-Rochereau",
+            "geometryPoints": 19,
+            "provider": "ign-bdtopo",
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "rer",
+            "lineCode": "B",
+            "lineId": "IDFM:C01743",
+            "from": "Denfert-Rochereau",
+            "to": "Châtelet - Les Halles",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "mode": "walking",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "metro",
+            "lineCode": "14",
+            "lineId": "IDFM:C01384",
+            "from": "Châtelet",
+            "to": "Saint-Denis - Pleyel",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          }
+        ]
+      },
+      {
+        "id": "employment-velizy",
+        "name": "Vélizy",
+        "destination": {},
+        "routeGeometryAvailable": true,
+        "source": "gtfs",
+        "sections": [
+          {
+            "mode": "walking",
+            "from": "20 avenue René Coty, 75014 Paris",
+            "to": "Mouton-Duvernet",
+            "geometryPoints": 25,
+            "provider": "ign-bdtopo",
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "metro",
+            "lineCode": "4",
+            "lineId": "IDFM:C01374",
+            "from": "Mouton-Duvernet",
+            "to": "Porte d'Orléans",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "mode": "walking",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "bus",
+            "lineCode": "194",
+            "lineId": "IDFM:C01214",
+            "from": "Porte d'Orléans",
+            "to": "Châtillon - Montrouge",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "mode": "walking",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "geometryPoints": 0
+          },
+          {
+            "mode": "tram",
+            "lineCode": "T6",
+            "lineId": "IDFM:C01794",
+            "from": "Châtillon - Montrouge",
+            "to": "Vélizy 2",
+            "geometryPoints": 0,
+            "timingSource": "schedule"
+          },
+          {
+            "mode": "walking",
+            "to": "Vélizy",
+            "geometryPoints": 6,
+            "provider": "ign-bdtopo",
+            "timingSource": "schedule"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1581 @@
+{
+  "id": "chatenay",
+  "origin": {
+    "lat": 48.764151,
+    "lon": 2.267785,
+    "address": "277 avenue de la division leclerc chatenay malabry",
+    "city": "Châtenay-Malabry"
+  },
+  "verdictUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.764151&lon=2.267785&address=277+avenue+de+la+division+leclerc+chatenay+malabry&city=Ch%C3%A2tenay-Malabry",
+  "previewUrl": "http://localhost:3000/nearby-neighborhood-score?lat=48.764151&lon=2.267785&address=277+avenue+de+la+division+leclerc+chatenay+malabry&city=Ch%C3%A2tenay-Malabry&pdf=1",
+  "previewPageCount": 39,
+  "previewLayout": {
+    "error": null,
+    "pages": [
+      {
+        "page": 1,
+        "id": "contents-1",
+        "title": "Sommaire · 1/3",
+        "bodyHeight": 981,
+        "flowHeight": 719
+      },
+      {
+        "page": 2,
+        "id": "contents-2",
+        "title": "Sommaire · 2/3",
+        "bodyHeight": 981,
+        "flowHeight": 552
+      },
+      {
+        "page": 3,
+        "id": "contents-3",
+        "title": "Sommaire · 3/3",
+        "bodyHeight": 981,
+        "flowHeight": 284
+      },
+      {
+        "page": 4,
+        "id": "overview",
+        "title": "Verdict global",
+        "bodyHeight": 981,
+        "flowHeight": 522
+      },
+      {
+        "page": 5,
+        "id": "city",
+        "title": "La ville en quelques chiffres",
+        "bodyHeight": 981,
+        "flowHeight": 607
+      },
+      {
+        "page": 6,
+        "id": "commune-commerce-map",
+        "title": "Commerces à proximité de l’adresse",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 7,
+        "id": "nearby-commerce-legend-1",
+        "title": "Légende des commerces · page 1/2",
+        "bodyHeight": 981,
+        "flowHeight": 830
+      },
+      {
+        "page": 8,
+        "id": "nearby-commerce-legend-2",
+        "title": "Légende des commerces · page 2/2",
+        "bodyHeight": 981,
+        "flowHeight": 793
+      },
+      {
+        "page": 9,
+        "id": "commune-commerce-map-overview",
+        "title": "Commerces de la commune",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 10,
+        "id": "commune-commerce-legend-overview-1",
+        "title": "Légende des commerces · page 1/2",
+        "bodyHeight": 981,
+        "flowHeight": 510
+      },
+      {
+        "page": 11,
+        "id": "commune-commerce-legend-overview-2",
+        "title": "Légende des commerces · page 2/2",
+        "bodyHeight": 981,
+        "flowHeight": 510
+      },
+      {
+        "page": 12,
+        "id": "city-transit-rail-map",
+        "title": "Tous les transports de la ville · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 13,
+        "id": "neighborhood-transit-rail-map",
+        "title": "Transports autour de l’adresse · Métro, trains, tram et câble",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 14,
+        "id": "neighborhood-transit-bus-map",
+        "title": "Bus à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 15,
+        "id": "neighborhood-transit-bus-legend",
+        "title": "Légende complète des bus",
+        "bodyHeight": 981,
+        "flowHeight": 503
+      },
+      {
+        "page": 16,
+        "id": "neighborhood-transit-night-map",
+        "title": "Noctiliens à proximité",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 17,
+        "id": "employment-hubs-map",
+        "title": "Trajets vers les pôles d’emploi",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 18,
+        "id": "employment-access-details-1",
+        "title": "Détail des trajets vers les pôles d’emploi · page 1/3",
+        "bodyHeight": 981,
+        "flowHeight": 546
+      },
+      {
+        "page": 19,
+        "id": "employment-access-details-2",
+        "title": "Détail des trajets vers les pôles d’emploi · page 2/3",
+        "bodyHeight": 981,
+        "flowHeight": 578
+      },
+      {
+        "page": 20,
+        "id": "employment-access-details-3",
+        "title": "Détail des trajets vers les pôles d’emploi · page 3/3",
+        "bodyHeight": 981,
+        "flowHeight": 351
+      },
+      {
+        "page": 21,
+        "id": "greenery-canopy-map",
+        "title": "Couverture des espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 22,
+        "id": "greenery-map",
+        "title": "Parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 23,
+        "id": "green-access-details-1",
+        "title": "Accès aux parcs et espaces verts",
+        "bodyHeight": 981,
+        "flowHeight": 540
+      },
+      {
+        "page": 24,
+        "id": "noise-map",
+        "title": "Bruit à l’échelle du quartier",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 25,
+        "id": "transport",
+        "title": "Transports",
+        "bodyHeight": 981,
+        "flowHeight": 749
+      },
+      {
+        "page": 26,
+        "id": "daily-life",
+        "title": "Vie quotidienne",
+        "bodyHeight": 981,
+        "flowHeight": 453
+      },
+      {
+        "page": 27,
+        "id": "nature-leisure",
+        "title": "Nature & loisirs",
+        "bodyHeight": 981,
+        "flowHeight": 640
+      },
+      {
+        "page": 28,
+        "id": "health",
+        "title": "Santé",
+        "bodyHeight": 981,
+        "flowHeight": 370
+      },
+      {
+        "page": 29,
+        "id": "health-access-map",
+        "title": "Accès aux lieux de santé",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 30,
+        "id": "health-access-details-1",
+        "title": "Détail des accès aux lieux de santé",
+        "bodyHeight": 981,
+        "flowHeight": 610
+      },
+      {
+        "page": 31,
+        "id": "education",
+        "title": "Éducation",
+        "bodyHeight": 981,
+        "flowHeight": 660
+      },
+      {
+        "page": 32,
+        "id": "education-details-1",
+        "title": "Établissements scolaires · page 1/1",
+        "bodyHeight": 981,
+        "flowHeight": 900
+      },
+      {
+        "page": 33,
+        "id": "living-environment",
+        "title": "Cadre de vie",
+        "bodyHeight": 981,
+        "flowHeight": 296
+      },
+      {
+        "page": 34,
+        "id": "security",
+        "title": "Sécurité",
+        "bodyHeight": 981,
+        "flowHeight": 553
+      },
+      {
+        "page": 35,
+        "id": "real-estate-map",
+        "title": "Carte des prix immobiliers",
+        "bodyHeight": 981,
+        "flowHeight": 981
+      },
+      {
+        "page": 36,
+        "id": "real-estate-charts",
+        "title": "Prix et activité immobilière",
+        "bodyHeight": 981,
+        "flowHeight": 673
+      },
+      {
+        "page": 37,
+        "id": "comparison",
+        "title": "Comparaison des quartiers",
+        "bodyHeight": 981,
+        "flowHeight": 543
+      },
+      {
+        "page": 38,
+        "id": "sources",
+        "title": "Sources et limites",
+        "bodyHeight": 981,
+        "flowHeight": 879
+      },
+      {
+        "page": 39,
+        "id": "closing",
+        "title": "Mot de la fin",
+        "bodyHeight": 981,
+        "flowHeight": 354
+      }
+    ]
+  },
+  "employmentMapEvidence": [
+    {
+      "componentName": "VerdictPdfMap",
+      "featureCount": 21,
+      "features": [
+        {
+          "id": "employment-velizy",
+          "marker": 1,
+          "color": "#165D9C",
+          "offset": -2.4,
+          "mode": "walking",
+          "geometryKind": "indicative",
+          "sectionIndex": 0,
+          "points": 2
+        },
+        {
+          "id": "employment-velizy",
+          "marker": 1,
+          "color": "#165D9C",
+          "offset": -2.4,
+          "mode": "transit",
+          "geometryKind": "calculated",
+          "sectionIndex": 2,
+          "points": 59
+        },
+        {
+          "id": "employment-velizy",
+          "marker": 1,
+          "color": "#165D9C",
+          "offset": -2.4,
+          "mode": "transit",
+          "geometryKind": "calculated",
+          "sectionIndex": 5,
+          "points": 13
+        },
+        {
+          "id": "employment-velizy",
+          "marker": 1,
+          "color": "#165D9C",
+          "offset": -2.4,
+          "mode": "walking",
+          "geometryKind": "calculated",
+          "sectionIndex": 6,
+          "points": 6
+        },
+        {
+          "id": "employment-la-defense",
+          "marker": 2,
+          "color": "#9D174D",
+          "offset": -1.2,
+          "mode": "walking",
+          "geometryKind": "indicative",
+          "sectionIndex": 0,
+          "points": 2
+        },
+        {
+          "id": "employment-la-defense",
+          "marker": 2,
+          "color": "#9D174D",
+          "offset": -1.2,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 2,
+          "points": 2
+        },
+        {
+          "id": "employment-la-defense",
+          "marker": 2,
+          "color": "#9D174D",
+          "offset": -1.2,
+          "mode": "transit",
+          "geometryKind": "calculated",
+          "sectionIndex": 5,
+          "points": 239
+        },
+        {
+          "id": "employment-la-defense",
+          "marker": 2,
+          "color": "#9D174D",
+          "offset": -1.2,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 7,
+          "points": 2
+        },
+        {
+          "id": "employment-nanterre",
+          "marker": 3,
+          "color": "#8A4B08",
+          "offset": 0,
+          "mode": "walking",
+          "geometryKind": "indicative",
+          "sectionIndex": 0,
+          "points": 2
+        },
+        {
+          "id": "employment-nanterre",
+          "marker": 3,
+          "color": "#8A4B08",
+          "offset": 0,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 2,
+          "points": 2
+        },
+        {
+          "id": "employment-nanterre",
+          "marker": 3,
+          "color": "#8A4B08",
+          "offset": 0,
+          "mode": "transit",
+          "geometryKind": "calculated",
+          "sectionIndex": 5,
+          "points": 239
+        },
+        {
+          "id": "employment-nanterre",
+          "marker": 3,
+          "color": "#8A4B08",
+          "offset": 0,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 7,
+          "points": 2
+        },
+        {
+          "id": "employment-nanterre",
+          "marker": 3,
+          "color": "#8A4B08",
+          "offset": 0,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 9,
+          "points": 2
+        },
+        {
+          "id": "employment-val-de-fontenay",
+          "marker": 4,
+          "color": "#087E6D",
+          "offset": 1.2,
+          "mode": "walking",
+          "geometryKind": "indicative",
+          "sectionIndex": 0,
+          "points": 2
+        },
+        {
+          "id": "employment-val-de-fontenay",
+          "marker": 4,
+          "color": "#087E6D",
+          "offset": 1.2,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 2,
+          "points": 2
+        },
+        {
+          "id": "employment-val-de-fontenay",
+          "marker": 4,
+          "color": "#087E6D",
+          "offset": 1.2,
+          "mode": "transit",
+          "geometryKind": "calculated",
+          "sectionIndex": 5,
+          "points": 239
+        },
+        {
+          "id": "employment-val-de-fontenay",
+          "marker": 4,
+          "color": "#087E6D",
+          "offset": 1.2,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 7,
+          "points": 2
+        },
+        {
+          "id": "employment-plaine-saint-denis",
+          "marker": 5,
+          "color": "#673AB7",
+          "offset": 2.4,
+          "mode": "walking",
+          "geometryKind": "indicative",
+          "sectionIndex": 0,
+          "points": 2
+        },
+        {
+          "id": "employment-plaine-saint-denis",
+          "marker": 5,
+          "color": "#673AB7",
+          "offset": 2.4,
+          "mode": "transit",
+          "geometryKind": "indicative",
+          "sectionIndex": 2,
+          "points": 2
+        },
+        {
+          "id": "employment-plaine-saint-denis",
+          "marker": 5,
+          "color": "#673AB7",
+          "offset": 2.4,
+          "mode": "transit",
+          "geometryKind": "calculated",
+          "sectionIndex": 5,
+          "points": 239
+        },
+        {
+          "id": "employment-plaine-saint-denis",
+          "marker": 5,
+          "color": "#673AB7",
+          "offset": 2.4,
+          "mode": "transit",
+          "geometryKind": "calculated",
+          "sectionIndex": 8,
+          "points": 112
+        }
+      ],
+      "hubs": [
+        {
+          "id": "employment-velizy",
+          "name": "Vélizy",
+          "routeGeometryAvailable": true,
+          "journeySource": "gtfs",
+          "geometrySections": 1
+        },
+        {
+          "id": "employment-la-defense",
+          "name": "La Défense",
+          "routeGeometryAvailable": false,
+          "journeySource": "gtfs",
+          "geometrySections": 0
+        },
+        {
+          "id": "employment-nanterre",
+          "name": "Nanterre La Folie",
+          "routeGeometryAvailable": false,
+          "journeySource": "gtfs",
+          "geometrySections": 0
+        },
+        {
+          "id": "employment-val-de-fontenay",
+          "name": "Val de Fontenay",
+          "routeGeometryAvailable": false,
+          "journeySource": "gtfs",
+          "geometrySections": 0
+        },
+        {
+          "id": "employment-plaine-saint-denis",
+          "name": "La Plaine Saint-Denis",
+          "routeGeometryAvailable": false,
+          "journeySource": "gtfs",
+          "geometrySections": 0
+        }
+      ]
+    }
+  ],
+  "previewPageTitles": [
+    "Sommaire · 1/3",
+    "Sommaire · 2/3",
+    "Sommaire · 3/3",
+    "Verdict global",
+    "La ville en quelques chiffres",
+    "Commerces à proximité de l’adresse",
+    "Légende des commerces · page 1/2",
+    "Légende des commerces · page 2/2",
+    "Commerces de la commune",
+    "Légende des commerces · page 1/2",
+    "Légende des commerces · page 2/2",
+    "Tous les transports de la ville · Métro, trains, tram et câble",
+    "Transports autour de l’adresse · Métro, trains, tram et câble",
+    "Bus à proximité",
+    "Légende complète des bus",
+    "Noctiliens à proximité",
+    "Trajets vers les pôles d’emploi",
+    "Détail des trajets vers les pôles d’emploi · page 1/3",
+    "Détail des trajets vers les pôles d’emploi · page 2/3",
+    "Détail des trajets vers les pôles d’emploi · page 3/3",
+    "Couverture des espaces verts",
+    "Parcs et espaces verts",
+    "Accès aux parcs et espaces verts",
+    "Bruit à l’échelle du quartier",
+    "Transports",
+    "Vie quotidienne",
+    "Nature & loisirs",
+    "Santé",
+    "Accès aux lieux de santé",
+    "Détail des accès aux lieux de santé",
+    "Éducation",
+    "Établissements scolaires · page 1/1",
+    "Cadre de vie",
+    "Sécurité",
+    "Carte des prix immobiliers",
+    "Prix et activité immobilière",
+    "Comparaison des quartiers",
+    "Sources et limites",
+    "Mot de la fin"
+  ],
+  "previewMobile": {
+    "width": 1100,
+    "documentWidth": 1085,
+    "overflow": false
+  },
+  "exportStartedAt": "2026-11-24T00:01:12.195Z",
+  "downloaded": {
+    "name": "score-quartier-277-avenue-de-la-division-leclerc-chatenay-malabry.pdf",
+    "path": "C:\\Users\\franc\\AndroidStudioProjects\\VibeIDFM\\TransportClockGPT\\output\\pdf\\review\\luna6-final-2026-11-24\\chatenay-final\\downloads\\score-quartier-277-avenue-de-la-division-leclerc-chatenay-malabry.pdf",
+    "size": 12066181,
+    "mtime": "2026-11-24T00:01:35.466Z"
+  },
+  "exportStatus": "Téléchargement du PDF démarré.",
+  "mobileLayout": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "documentWidth": 387,
+    "bodyWidth": 387,
+    "bodyTextLength": 4917,
+    "overflow": false,
+    "overflowElements": []
+  },
+  "mobileMenu": {
+    "buttonFound": false,
+    "opened": false,
+    "controlsVisible": false,
+    "actionCount": 0,
+    "closed": false
+  },
+  "panelButtons": [
+    {
+      "label": "Agrandir la carte des lieux de santé",
+      "title": "Agrandir la carte des lieux de santé",
+      "disabled": false
+    }
+  ],
+  "healthResult": {
+    "expandButton": {
+      "disabled": false,
+      "label": "Agrandir la carte des lieux de santé"
+    },
+    "listCount": 2,
+    "mapStatus": {
+      "status": "ready",
+      "baseUnavailable": "false"
+    },
+    "selectedByTouch": true,
+    "selectedByKeyboard": true,
+    "focusQueryAfterSelect": "health:2.26778,48.76415:node%3A9204927231",
+    "modalClosed": true,
+    "selectedAccesses": [
+      {
+        "key": "node:9204927231:walking",
+        "name": "1\nPharmacie du Stade\nPharmacie ·\nà pied · ≈ 5 min",
+        "pressed": "false"
+      },
+      {
+        "key": "node:1826178050:walking",
+        "name": "2\nPharmacie de la Division Leclerc\nPharmacie ·\nà pied · ≈ 7 min",
+        "pressed": "false"
+      }
+    ],
+    "cameraPins": [
+      {
+        "x": 320,
+        "y": 623,
+        "mapStatus": "ready"
+      },
+      {
+        "x": 354,
+        "y": 632,
+        "mapStatus": "ready"
+      }
+    ]
+  },
+  "natureLinks": [
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://www.data.gouv.fr/datasets/nature-en-ville",
+      "visible": true
+    },
+    {
+      "text": "",
+      "label": "",
+      "href": "https://opendata.paris.fr/explore/dataset/espaces_verts/",
+      "visible": true
+    }
+  ],
+  "natureSourceEvidence": {
+    "fact": "+\nVille arborée · 45.7 %",
+    "sourceName": "Nature en Ville · IGN",
+    "linkText": "Nature en Ville · IGN",
+    "href": "https://www.data.gouv.fr/datasets/nature-en-ville"
+  },
+  "browserErrors": [
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "nearby-stations",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "page": "pdf-preview",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "page": "pdf-preview",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    },
+    {
+      "page": "verdict",
+      "kind": "console",
+      "message": "Failed to load resource: the server responded with a status of 502 (Line pictogram unavailable)"
+    }
+  ],
+  "httpErrors": [
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/sources"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/walking/matrix"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.292908382045531%3B48.78756698215641"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/idfm/v2/navitia/journeys?count=16&data_freshness=base_schedule&disable_disruption=true&disable_geojson=true&from=2.279473%3B48.798965&to=2.27424386095015%3B48.81422563914295"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/transport-news/sources"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70278%3A&LineRef=STIF%3ALine%3A%3AC01357%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70310%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A491992%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A486692%3A&LineRef=STIF%3ALine%3A%3AC01366%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A70223%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "nearby-stations",
+      "status": 400,
+      "url": "http://localhost:3000/api/idfm/stop-monitoring?MonitoringRef=STIF%3AStopPoint%3AQ%3A50185797%3A&LineRef=STIF%3ALine%3A%3AC01368%3A"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/92019.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/78640.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/94037.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/94038.json"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/94065.json"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01388.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-C01388.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "nearby-stations",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/data/places/92007.json"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/supermarket-footprints?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16591/11284.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16589/11284.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16591/11286.png"
+    },
+    {
+      "page": "verdict-mobile",
+      "failed": "net::ERR_ABORTED",
+      "url": "https://tile.openstreetmap.org/15/16590/11286.png"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_ABORTED",
+      "url": "http://localhost:3000/api/places/shopping-centres?lat=48.764151&lon=2.267785"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "pdf-preview",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "pdf-preview",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 404,
+      "url": "https://tiles.openfreemap.org/fonts/Open%20Sans%20Semibold,Arial%20Unicode%20MS%20Regular/0-255.pbf"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-LIGIDFM18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/metro/picto-ligne-18.svg"
+    },
+    {
+      "page": "verdict",
+      "failed": "net::ERR_BLOCKED_BY_ORB",
+      "url": "https://www.ratp.fr/sites/default/files/lines-assets/picto-v2/train/picto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Ftrain%2Fpicto-ligne-LIGIDFMC01388.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-15.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-18.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Ftrain%2Fpicto-ligne-LIGIDFMC01388.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-LIGIDFM18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-LIGIDFM15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-18.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Ftrain%2Fpicto-ligne-ORLYVAL.1787972732.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-15.1787972729.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Ftrain%2Fpicto-ligne-ORLYVAL.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-LIGIDFM15.svg"
+    },
+    {
+      "page": "verdict",
+      "status": 502,
+      "url": "http://localhost:3000/api/verdict-line-icon?url=https%3A%2F%2Fwww.ratp.fr%2Fsites%2Fdefault%2Ffiles%2Flines-assets%2Fpicto-v2%2Fmetro%2Fpicto-ligne-LIGIDFM18.svg"
+    }
+  ]
+}
