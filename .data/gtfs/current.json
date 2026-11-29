@@ -1,30 +1,31 @@
 {
   "schemaVersion": 1,
-  "sha256": "a7029b23bada51c35b4c39e29a2796c62e5648acdb4b7ea43c87ea56228d3448",
-  "datasetVersion": "2026-11-17",
-  "sourceUpdatedAt": "2026-11-17T15:24:10.000Z",
-  "installedAt": "2026-11-17T20:11:28.459Z",
-  "sourceEtag": "\"6afc719a-6c34475\"",
-  "sourceLastModified": "Tue, 17 Nov 2026 15:24:10 GMT",
-  "cacheGeneration": 10,
-  "lineCount": 2018,
+  "sha256": "581dde71434f086396b6f820f4a6c3d8e61e0470c22c7a1a90d38425cf6f341c",
+  "datasetVersion": "2026-11-28",
+  "sourceUpdatedAt": "2026-11-28T06:24:25.000Z",
+  "installedAt": "2026-11-29T05:18:54.829Z",
+  "sourceEtag": "\"6b0a7399-89bf19e\"",
+  "sourceLastModified": "Sat, 28 Nov 2026 06:24:25 GMT",
+  "cacheGeneration": 11,
+  "lineCount": 2015,
   "timetable": {
     "schemaVersion": 1,
-    "startDate": "20261114",
-    "endDate": "20261216",
-    "lineCount": 2026,
-    "tripCount": 387056,
-    "fileCount": 9959,
-    "bytes": 263589681,
-    "path": "timetables/v1/a7029b23bada51c35b4c39e29a2796c62e5648acdb4b7ea43c87ea56228d3448/eb6d4ae7-7a55-43ee-8f52-26563a3e2207"
+    "startDate": "20261125",
+    "endDate": "20261227",
+    "lineCount": 2025,
+    "tripCount": 526091,
+    "fileCount": 12050,
+    "bytes": 364993404,
+    "path": "timetables/v1/581dde71434f086396b6f820f4a6c3d8e61e0470c22c7a1a90d38425cf6f341c/d278bd6a-9034-4eb2-beb9-827e35316f44"
   },
   "routing": {
     "schemaVersion": 1,
-    "startDate": "20261114",
-    "endDate": "20261216",
-    "connectionCount": 8018268,
-    "fileCount": 144,
-    "bytes": 248957990,
-    "path": "routing/v1/a7029b23bada51c35b4c39e29a2796c62e5648acdb4b7ea43c87ea56228d3448/ad734fb4-5e28-4088-8581-858de8cda3fa"
+    "startDate": "20261125",
+    "endDate": "20261227",
+    "maxTimeSeconds": 115200,
+    "connectionCount": 11376674,
+    "fileCount": 193,
+    "bytes": 387227048,
+    "path": "routing/v1/581dde71434f086396b6f820f4a6c3d8e61e0470c22c7a1a90d38425cf6f341c/27e83ba6-89f7-4931-a1a4-9e9365da9866"
   }
 }
