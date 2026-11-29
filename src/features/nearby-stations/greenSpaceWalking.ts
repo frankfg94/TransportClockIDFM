@@ -5,6 +5,7 @@ import type { GreenMapReference, GreenPoint, GreeneryMapData } from "../../../sh
 import { toServerApiUrl } from "../../services/serverApi";
 import { getNearbyWalkingRoute } from "../../services/nearbyWalkingRoutes";
 import { haversineMeters, type NearbyWalkingRoute } from "./nearbyWalkingRoutes";
+import { mappedGardenEntrances } from "./remarkableGardens";
 
 export type GreenSpaceWalk = { access: "inside" | "entrance" | "edge" | "main" | "unavailable"; route?: NearbyWalkingRoute };
 
@@ -43,6 +44,9 @@ export async function routeToGreenSpace(next: GreeneryMapData, reference: GreenM
   let entrances = next.entrances;
   if (!entrances && reference.scope === "park" && /^(?:way|relation):\d+$/u.test(reference.id) && label) {
     entrances = await getFootprintEntrances(edge, label, next.boundary, signal);
+  }
+  if (!entrances?.length && reference.scope === "park" && reference.version && label) {
+    entrances = await mappedGardenEntrances(label, next.boundary, signal).catch(() => []);
   }
   if (next.mainBoundary) {
     const boundary = next.mainBoundary;

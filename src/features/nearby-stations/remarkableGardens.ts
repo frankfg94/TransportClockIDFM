@@ -67,7 +67,8 @@ export async function mappedGardenEntrances(name: string, boundary: GreenBoundar
   const site = normalizeGreenSpaceName(name);
   return gates.filter(gate => {
     const distance = locateAtGreenBoundary(gate, boundary).distanceMeters;
-    if (gate.name) return site.length >= rules.minimumNamedGateMatchLength && normalizeGreenSpaceName(gate.name).includes(site) && distance <= rules.namedGateToleranceMeters;
-    return gate.publicGate && distance <= rules.genericGateToleranceMeters;
+    if (gate.publicGate && distance <= rules.genericGateToleranceMeters) return true;
+    return Boolean(gate.name && site.length >= rules.minimumNamedGateMatchLength
+      && normalizeGreenSpaceName(gate.name).includes(site) && distance <= rules.namedGateToleranceMeters);
   }).map(({ lat, lon }) => ({ lat, lon }));
 }

@@ -174,7 +174,8 @@ export function buildNatureLeisureCategory(input: NeighborhoodScoreInput): Neigh
 }
 
 function buildParkSubsiteFacts(input: NeighborhoodScoreInput, parks: readonly PublicGreenSpaceAccess[]): NeighborhoodFact[] {
-  return parks.flatMap(park => (input.greenSpaceSubsites?.get(park.id) ?? []).map(site => {
+  return parks.flatMap(park => (input.greenSpaceSubsites?.get(park.id)
+    ?? park.parkSubsites?.map(name => ({ name, surfaceM2: undefined })) ?? []).map(site => {
     const id = greenParkSubsiteId(park.id, site.name);
     const area = formatGreenSpaceAreaLabel(site.surfaceM2);
     return makeFact({
@@ -218,7 +219,10 @@ function buildWoodlandFacts(input: NeighborhoodScoreInput): NeighborhoodFact[] {
         && findExceptionalGreenSpaceRule(space.mainSurfaceM2 ?? space.surfaceM2, space.walkingMinutes, "walking")))) return [];
     if (space.parkMap) return [makeFact({
       id: space.id, family: space.id, kind: "greenSpaceFootprint", category: "nature-leisure",
-      polarity: "neutral", priority: 12, greenMap: space.parkMap,
+      polarity: "neutral",
+      priority: findExceptionalGreenSpaceRule(space.mainSurfaceM2 ?? space.surfaceM2,
+        space.estimatedWalkingMinutes, "walking") ? 14 : 12,
+      greenMap: space.parkMap,
       values: { name: regionalParkLabel(space, input.places), meters: space.distanceMeters },
       sourceKey: "nearbyStations.neighborhoodScore.datasets.ipr-public-parks", proof: "derived",
       ruleKey: "nearbyStations.neighborhoodScore.facts.greenSpaceFootprint.tooltip", ruleValues: {},

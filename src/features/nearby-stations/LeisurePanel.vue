@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, createVNode, nextTick, onBeforeUnmount, ref, render, watch } from "vue";
-import { LngLatBounds, Map as MapLibreMap, Marker, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
+import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { LngLatBounds, Map as MapLibreMap, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { ChevronLeft, ChevronRight, Gamepad2 } from "lucide-vue-next";
 import type { GreenPoint } from "../../../shared/natureInCity";
 import { useI18n, type TranslationKey } from "../../i18n";
-import { resolveGlobalMapMarkerIcon } from "../line-map/globalMapMarkerIcons";
 import type { GlobalMapPath } from "../transport-map/contracts/manifest";
 import type { TransportMapNetwork } from "../transport-map/contracts/network";
 import MiniTravelDisplay from "./MiniTravelDisplay.vue";
@@ -58,7 +57,7 @@ const mapPlaces = computed(() => props.places.filter(place => {
   if ((place.hub.area?.m2 ?? 0) > 3_000) return true;
   const seconds = place.transit.status === "ready" ? place.transit.elapsedSeconds : undefined;
   return seconds === undefined || !Number.isFinite(seconds) || seconds <= travelTimeLimitSeconds.value
-    || place.hub.id === selectedId.value || place.hub.id === hoveredId.value;
+    || place.hub.id === selectedId.value;
 }));
 const visiblePlaces = computed(() => {
   const terms = normalize(search.value).trim().split(/\s+/u).filter(Boolean);
@@ -220,14 +219,13 @@ const pointData = computed(() => ({
         marker: String(index + 1),
         color: colors[index % colors.length]!,
         selected: place.hub.id === selectedId.value,
-        hovered: place.hub.id === hoveredId.value,
       },
       geometry: { type: "Point" as const, coordinates: [place.hub.lon, place.hub.lat] },
     }];
   }),
 }));
 const hoverData = computed(() => {
-  const place = mapPlaces.value.find(entry => entry.hub.id === hoveredId.value);
+  const place = props.places.find(entry => entry.hub.id === hoveredId.value);
   return {
     type: "FeatureCollection" as const,
     features: place && validPoint(place.hub) ? [{
@@ -266,8 +264,6 @@ let map: MapLibreMap | undefined;
 let resizeObserver: ResizeObserver | undefined;
 let manuallyMoved = false;
 let mapGeneration = 0;
-let originMarker: Marker | undefined;
-let originMarkerElement: HTMLElement | undefined;
 let hoverPulseAnimationFrame: number | undefined;
 let hoverPulseStartedAt = 0;
 let hoverPulseLastPaintAt = 0;
@@ -320,30 +316,50 @@ function focusSelectedPlace(durationMs = 420): void {
   });
 }
 
+function originData() {
+  const point = props.origin;
+  return {
+    type: "FeatureCollection" as const,
+    features: validPoint(point) ? [{
+      type: "Feature" as const,
+      properties: {},
+      geometry: { type: "Point" as const, coordinates: [point.lon, point.lat] },
+    }] : [],
+  };
+}
+
 function updateOriginMarker(): void {
-  if (!map || !validPoint(props.origin)) {
-    originMarker?.remove();
-    originMarker = undefined;
-    if (originMarkerElement) render(null, originMarkerElement);
-    originMarkerElement = undefined;
-    return;
-  }
-  if (!originMarkerElement) {
-    originMarkerElement = document.createElement("div");
-    originMarkerElement.className = "leisure-panel__origin-marker";
-    originMarkerElement.setAttribute("role", "img");
-    originMarker = new Marker({ element: originMarkerElement, anchor: "center" }).addTo(map);
-  }
-  originMarker?.setLngLat([props.origin.lon, props.origin.lat]);
-  originMarkerElement.setAttribute("aria-label", props.originLabel || t(message("originMarker")));
-  originMarkerElement.style.color = props.originColor || "#5146ff";
-  render(createVNode(resolveGlobalMapMarkerIcon(props.originIcon || "pin"), { size: 20, strokeWidth: 2.4 }), originMarkerElement);
+  const source = map?.getSource("leisure-origin") as GeoJSONSource | undefined;
+  if (!source || !map) return;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 72;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = "#fff";
+  ctx.beginPath();
+  ctx.arc(36, 36, 33, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = props.originColor || "#5146ff";
+  const icon = (props.originIcon ?? "").toLowerCase();
+  const glyphs: Record<string, string> = {
+    home: "⌂", house: "⌂", building: "▦", building2: "▦", work: "▣",
+    briefcase: "▣", star: "★", parking: "P", school: "▥", hospital: "+",
+    coffee: "☕", shopping: "▤", restaurant: "♨",
+  };
+  ctx.font = "bold 44px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(glyphs[icon] ?? "●", 36, 38);
+  const image = ctx.getImageData(0, 0, 72, 72);
+  if (map.hasImage("leisure-origin-icon")) map.updateImage("leisure-origin-icon", image);
+  else map.addImage("leisure-origin-icon", image, { pixelRatio: 2 });
+  source.setData(originData());
 }
 
 function pointDataKey(data: typeof pointData.value): string {
   return data.features.map(feature => {
     const [lon, lat] = feature.geometry.coordinates;
-    return [feature.properties.id, lon, lat, feature.properties.selected, feature.properties.hovered].join(":");
+    return [feature.properties.id, lon, lat, feature.properties.selected].join(":");
   }).join("|");
 }
 
@@ -360,11 +376,7 @@ function updateHoverPulse(): void {
   if (!source) return;
   stopHoverPulse(false);
   source.setData(hoverData.value);
-  if (!hoverData.value.features.length) {
-    stopHoverPulse(false);
-    source.setData({ type: "FeatureCollection", features: [] });
-    return;
-  }
+  if (!hoverData.value.features.length) return;
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
     map?.setPaintProperty("leisure-hover-pulse", "circle-radius", 15);
     map?.setPaintProperty("leisure-hover-pulse", "circle-stroke-opacity", 0.82);
@@ -420,8 +432,8 @@ function addLayers(instance: MapLibreMap): void {
     filter: ["!", ["has", "point_count"]],
     paint: {
       "circle-color": ["case", ["get", "selected"], "#0f766e", ["get", "color"]],
-      "circle-radius": ["case", ["get", "selected"], 12, ["get", "hovered"], 11, 9],
-      "circle-stroke-width": ["case", ["get", "selected"], 4, ["get", "hovered"], 3, 2],
+      "circle-radius": ["case", ["get", "selected"], 12, 9],
+      "circle-stroke-width": ["case", ["get", "selected"], 4, 2],
       "circle-stroke-color": "#fff",
     },
   });
@@ -447,6 +459,13 @@ function addLayers(instance: MapLibreMap): void {
     },
   });
   instance.moveLayer("leisure-hover-pulse", "leisure-place-labels");
+  instance.addSource("leisure-origin", { type: "geojson", data: originData() });
+  instance.addLayer({
+    id: "leisure-origin-icon",
+    type: "symbol",
+    source: "leisure-origin",
+    layout: { "icon-image": "leisure-origin-icon", "icon-allow-overlap": true, "icon-ignore-placement": true },
+  });
   instance.addSource("leisure-routes", { type: "geojson", data: routeData.value });
   instance.addLayer({
     id: "leisure-route-casing",
@@ -517,10 +536,6 @@ function destroyMap(): void {
   stopHoverPulse();
   resizeObserver?.disconnect();
   resizeObserver = undefined;
-  originMarker?.remove();
-  originMarker = undefined;
-  if (originMarkerElement) render(null, originMarkerElement);
-  originMarkerElement = undefined;
   map?.remove();
   map = undefined;
   appliedPointDataKey = "";
@@ -563,7 +578,7 @@ async function createMap(): Promise<void> {
       pitchWithRotate: false,
       touchPitch: false,
       attributionControl: { compact: true },
-      canvasContextAttributes: { contextType: "webgl2", antialias: true },
+      canvasContextAttributes: { contextType: "webgl2", antialias: false, powerPreference: "high-performance" },
     });
     map = instance;
     instance.touchZoomRotate.disableRotation();
@@ -805,8 +820,6 @@ onBeforeUnmount(() => {
 .leisure-panel__map-note:not(.leisure-panel__map-note--routes) { inset-block-end: 44px; }
 .leisure-panel__distance-toggle { position: absolute; inset: 10px 10px auto auto; z-index: 3; display: flex; align-items: center; gap: 7px; max-width: min(19rem, calc(100% - 20px)); padding: 8px 10px; border: 1px solid #d8e0e7; border-radius: 9px; color: #202240; background: #ffffffed; box-shadow: 0 1px 5px #10233d33; font-size: .74rem; line-height: 1.3; cursor: pointer; }
 .leisure-panel__distance-toggle input { flex: 0 0 auto; width: 17px; height: 17px; margin: 0; accent-color: #0f766e; }
-:global(.leisure-panel__origin-marker) { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid #fff; border-radius: 50%; color: #5146ff; background: #fff; box-shadow: 0 1px 6px #10233d77; }
-:global(.leisure-panel__origin-marker svg) { display: block; }
 @media (max-width: 680px) {
   .leisure-panel__controls { padding: 8px; }
   .leisure-panel__list { max-height: 24vh; }
