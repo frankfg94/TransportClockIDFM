@@ -9,6 +9,10 @@ const mocks = vi.hoisted(() => ({
   stations: vi.fn(), directions: vi.fn(), departures: vi.fn(),
 }));
 const coordinates = ref<UserGeolocationCoordinates>();
+const heading = ref<number>();
+vi.mock("../src/composables/useMapHeading", () => ({
+  useMapHeading: () => ({ heading, requestPermission: vi.fn() }),
+}));
 const authorized = ref(false);
 const permission = ref("prompt");
 const locating = ref(false);
@@ -32,6 +36,7 @@ vi.mock("../src/services/idfm", () => ({
   fetchBoardDepartures: mocks.departures,
 }));
 vi.mock("../src/i18n", () => ({ useI18n: () => ({
+  locale: ref("fr"),
   t: (key: string, params?: { meters?: string; minutes?: string }) => params?.minutes
     ? `${key} ${params.meters}m ${params.minutes}min` : key,
   n: (value: number) => String(value),
@@ -63,9 +68,10 @@ async function settle() {
   await nextTick();
 }
 let wrapper: VueWrapper | undefined;
-function dashboard() {
-  const mounted = mount(AutoDashboard, { global: { stubs: {
-    TransitBoard: { name: "TransitBoard", props: ["board"], template: '<article><slot name="station-details" /></article>' },
+function dashboard(ultraCompact = false) {
+  const mounted = mount(AutoDashboard, { props: { ultraCompact }, attachTo: document.body, global: { stubs: {
+    LineTrafficIcon: true,
+    TransitBoard: { name: "TransitBoard", props: ["board", "collapsedDirectionIds"], template: '<article><slot name="station-details" /></article>' },
   } } });
   wrapper = mounted;
   return mounted;
@@ -79,6 +85,7 @@ beforeEach(() => {
   vi.setSystemTime(new Date("2026-11-15T12:00:00Z"));
   vi.resetAllMocks();
   coordinates.value = undefined;
+  heading.value = undefined;
   authorized.value = false;
   permission.value = "granted";
   locating.value = false;
@@ -105,12 +112,58 @@ beforeEach(() => {
   mocks.departures.mockResolvedValue({ departures: [], directionGroups: [] });
 });
 afterEach(() => {
+  vi.unstubAllGlobals();
   wrapper?.unmount();
   wrapper = undefined;
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
 describe("AUTO dashboard", () => {
+  it("points toward the stop as the phone turns, including in the detail dialog", async () => {
+    const fetchTraffic = vi.fn().mockResolvedValue({
+      ok: true, json: async () => ({ lines: [{ lineRef: "line-a", status: "disrupted", disruptions: [] }] }),
+    });
+    vi.stubGlobal("fetch", fetchTraffic);
+    const mounted = dashboard(true);
+    heading.value = 270;
+    await settle();
+    const tile = mounted.get(".auto-dashboard__tile");
+    const angle = () => Number.parseFloat((tile.get(".auto-dashboard__arrow").element as SVGElement).style.rotate);
+    expect(((angle() % 360) + 360) % 360).toBeCloseTo(90);
+    heading.value = 0;
+    await nextTick();
+    expect(angle()).toBeCloseTo(0);
+    await tile.trigger("click");
+    expect(mounted.get("dialog").element.open).toBe(true);
+    expect(mounted.get("dialog").find(".auto-dashboard__arrow").exists()).toBe(true);
+    expect(mocks.scan).toHaveBeenCalledOnce();
+    expect(fetchTraffic).toHaveBeenCalledWith(expect.stringContaining("/api/traffic?"), expect.anything());
+  });
+  it("starts with directions collapsed and preserves an opened direction when departures refresh", async () => {
+    mocks.departures.mockResolvedValue({ departures: [], directionGroups: [{ id: "out" }, { id: "back" }] });
+    const mounted = dashboard();
+    await settle();
+    const board = mounted.findComponent({ name: "TransitBoard" });
+    expect(board.props("collapsedDirectionIds")).toEqual(["out", "back"]);
+    board.vm.$emit("toggle-direction", "out");
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(board.props("collapsedDirectionIds")).toEqual(["back"]);
+  });
+
+  it("shows a nearby tram even when faster bus cards could fill the dashboard", async () => {
+    stations.value = [
+      ...Array.from({ length: 15 }, (_, index) => entry(`bus-${index}`, position(10 + index).latitude)),
+      entry("T6", position(80).latitude, "TRAM"),
+    ];
+    mocks.routes.mockImplementation(async (_origin, destinations) =>
+      destinations.map(({ id }: { id: string }) => route(id, id === "T6" ? 120 : 60)));
+    const mounted = dashboard();
+    await vi.advanceTimersByTimeAsync(0);
+    await settle();
+    expect(titles(mounted)).toHaveLength(12);
+    expect(titles(mounted)).toContain("T6");
+  });
+
   it("starts as soon as a recent accurate fix is available and uses official references", async () => {
     const mounted = dashboard();
     await settle();

@@ -25,6 +25,10 @@ import {
 import { GLOBAL_TRANSPORT_PLAN_CONFIG } from "../src/features/transport-map/config/globalTransportPlanConfig";
 
 describe("app settings", () => {
+  it("restores the AUTO compact view preference from stored settings", () => {
+    expect(normalizeAppSettings({}).autoDashboardUltraCompact).toBe(false);
+    expect(normalizeAppSettings({ autoDashboardUltraCompact: true }).autoDashboardUltraCompact).toBe(true);
+  });
   it("defaults and persists the AUTO dashboard radius and individual walking limits", () => {
     const defaults = createDefaultAppSettings().autoDashboardDetection;
     expect(defaults).toEqual({ radiusMeters: 1500, walkingMinutes: { BUS: 5, NOCTILIEN: 5, TRAM: 10, RER: 15 } });

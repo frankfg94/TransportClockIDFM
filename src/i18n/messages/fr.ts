@@ -1957,6 +1957,9 @@ export const fr = {
     },
   },
   autoDashboard: {
+    ultraCompact: "Mode ultra compact",
+    enableCompass: "Activer la boussole",
+    closeDetails: "Fermer",
     title: "AUTO Dashboard",
     permissionLoading: "Vérification de l’autorisation de géolocalisation…",
     positionLoading: "Recherche de votre position GPS…",

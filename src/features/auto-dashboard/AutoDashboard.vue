@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from "vue";
-import { RefreshCw, SlidersHorizontal } from "lucide-vue-next";
+import { LayoutGrid, List, Navigation2, RefreshCw, SlidersHorizontal } from "lucide-vue-next";
+import LineTrafficIcon from "../traffic/LineTrafficIcon.vue";
+import { resolveBoardTrafficLineRef } from "../traffic/dashboardTrafficBranches";
+import { getTrafficAlertPresentation } from "../traffic/trafficPresentation";
+import type { TrafficLineReport, TrafficResponse } from "../traffic/types";
+import { toServerApiUrl } from "../../services/serverApi";
+import { useMapHeading } from "../../composables/useMapHeading";
 import TransitBoard from "../../components/TransitBoard.vue";
 import { useUserGeolocation } from "../../composables/useUserGeolocation";
 import { getCoordinatesDistanceMeters } from "../../services/distance";
@@ -25,10 +31,12 @@ import {
 
 const emit = defineEmits<{
   back: [];
+  "update:ultra-compact": [enabled: boolean];
   "update:detection": [detection: AutoDashboardDetection];
   "show-pattern": [payload: { board: TransitBoardConfig; directionGroup: DirectionDepartureGroup; departure: Departure }];
 }>();
 const props = withDefaults(defineProps<{
+  ultraCompact?: boolean;
   displayMode?: "grid" | "list";
   closedSummaryMode?: "last" | "next";
   terminalDirectionsOnly?: boolean;
@@ -38,7 +46,7 @@ const props = withDefaults(defineProps<{
   displayMode: "grid", closedSummaryMode: "last", terminalDirectionsOnly: false,
   maxDeparturesPerDirection: "default", detection: () => DEFAULT_AUTO_DASHBOARD_DETECTION,
 });
-const { t, n } = useI18n();
+const { t, n, locale } = useI18n();
 const location = useUserGeolocation({ autoStart: false });
 const nearby = useNearbyStations({ stationCatalog: "full", maxRadiusMeters: AUTO_DASHBOARD_MAX_RADIUS_METERS, rescanOnFilterChange: false });
 nearby.clusterGroupingDistanceMeters.value = 0;
@@ -56,12 +64,80 @@ interface Card {
   loading: boolean;
   error?: string;
   updatedAt?: Date;
-  collapsed: string[];
+  expandedDirectionIds: string[];
 }
 
 const cards = ref<Card[]>([]);
 const validPosition = ref<AutoDashboardFix>();
+const { heading, requestPermission } = useMapHeading(computed(() => !!validPosition.value));
+const needsHeadingPermission = ref(false);
+const dialog = ref<HTMLDialogElement>();
+const detailId = useId();
+const selectedCardId = ref<string>();
+const selectedCard = computed(() => cards.value.find((card) => card.board.id === selectedCardId.value));
+const displayedCards = computed(() => props.ultraCompact ? (selectedCard.value ? [selectedCard.value] : []) : cards.value);
+const traffic = ref(new Map<string, TrafficLineReport>());
+const trafficLineRefs = computed(() => props.ultraCompact
+  ? [...new Set(cards.value.map((card) => resolveBoardTrafficLineRef(card.board)))].sort().join(",") : "");
+let trafficRequest: AbortController | undefined;
+
+async function refreshCompactTraffic(): Promise<void> {
+  trafficRequest?.abort();
+  if (!trafficLineRefs.value || document.hidden || loading.value) return;
+  const controller = new AbortController();
+  trafficRequest = controller;
+  try {
+    const params = new URLSearchParams({ lineRefs: trafficLineRefs.value, locale: locale.value });
+    const response = await fetch(toServerApiUrl(`/api/traffic?${params}`), { signal: controller.signal });
+    if (!response.ok) throw new Error();
+    const payload = await response.json() as TrafficResponse;
+    if (!controller.signal.aborted) {
+      traffic.value = new Map(payload.lines.map((report) => [report.lineRef, report]));
+    }
+  } catch {
+    if (!controller.signal.aborted) traffic.value = new Map();
+  }
+}
+
+function trafficReport(card: Card) {
+  return traffic.value.get(resolveBoardTrafficLineRef(card.board));
+}
+
+function trafficPresentation(card: Card) {
+  return getTrafficAlertPresentation(trafficReport(card)?.disruptions ?? []);
+}
+
+function compactDistance(card: Card): string {
+  const fix = validPosition.value;
+  if (!fix) return "—";
+  const { meters, estimated } = walkingMetrics(card.route, card.origin, fix, card.candidate.station);
+  return t("autoDashboard.meters", { meters: `${estimated ? "≈ " : ""}${n(meters)}` });
+}
+
+function compassAngle(card: Card): number | undefined {
+  const fix = validPosition.value;
+  const cap = heading.value;
+  const stop = card.candidate.station;
+  if (!fix || cap === undefined ||
+      getCoordinatesDistanceMeters(fix.lat, fix.lon, stop.lat, stop.lon) <= Math.max(10, fix.accuracy ?? 0)) return;
+  const radians = Math.PI / 180;
+  const from = fix.lat * radians;
+  const to = stop.lat * radians;
+  const longitudeDelta = (stop.lon - fix.lon) * radians;
+  const east = Math.sin(longitudeDelta) * Math.cos(to);
+  const north = Math.cos(from) * Math.sin(to) - Math.sin(from) * Math.cos(to) * Math.cos(longitudeDelta);
+  return Math.atan2(east, north) / radians - cap;
+}
+
+function openDetails(card: Card): void {
+  selectedCardId.value = card.board.id;
+  dialog.value?.showModal();
+  void requestPermission();
+}
+
+watch(selectedCard, (card) => { if (!card) dialog.value?.close?.(); });
 const loading = ref(false);
+watch([trafficLineRefs, locale, loading], () => { void refreshCompactTraffic(); });
 const scanComplete = ref(false);
 const scanError = ref(false);
 const partial = ref(false);
@@ -170,6 +246,18 @@ async function scan(origin: AutoDashboardFix, detection: AutoDashboardDetection,
       a.candidate.straightLineMeters - b.candidate.straightLineMeters ||
       a.candidate.key.localeCompare(b.candidate.key));
 
+    // Reserve a card for the closest eligible stop on each rail line before
+    // busy bus stops can fill the card budget.
+    const closestRailStops = new Map<string, (typeof eligible)[number]>();
+    for (const entry of eligible) {
+      const { line } = entry.candidate;
+      if ((line.mode === "TRAM" || line.mode === "RER") && !closestRailStops.has(line.id)) {
+        closestRailStops.set(line.id, entry);
+      }
+    }
+    const railStops = new Set(closestRailStops.values());
+    const ranked = [...railStops, ...eligible.filter((entry) => !railStops.has(entry))];
+
     const previous = new Map(cards.value.map((card) => [card.board.id, card]));
     const previousByCandidate = new Map(cards.value.map((card) => [card.candidate.key, card]));
     const resolved = new Map<string, { card: Card; rank: number }>();
@@ -193,7 +281,7 @@ async function scan(origin: AutoDashboardFix, detection: AutoDashboardDetection,
     await Promise.all(Array.from({ length: Math.min(3, eligible.length) }, async () => {
       while (current() && index < Math.min(MAX_BOARD_CANDIDATES, eligible.length) && resolved.size < MAX_CARDS) {
         const rank = index++;
-        const { candidate, route } = eligible[rank]!;
+        const { candidate, route } = ranked[rank]!;
         const freshBoard = await resolveBoard(candidate, matchesByLine, signal, current);
         if (!current()) return;
         if (!freshBoard) partial.value = true;
@@ -202,7 +290,7 @@ async function scan(origin: AutoDashboardFix, detection: AutoDashboardDetection,
         const existing = resolved.get(board.id);
         if (existing && existing.rank < rank) continue;
         const card = existing?.card ?? previous.get(board.id) ?? reactive<Card>({
-          candidate, board, route, origin, collapsed: [], loading: false,
+          candidate, board, route, origin, expandedDirectionIds: [], loading: false,
         });
         Object.assign(card, { candidate, board, route, origin });
         resolved.set(board.id, { card, rank });
@@ -305,14 +393,15 @@ function walkingLabel(card: Card): string {
 }
 
 function toggle(card: Card, id: string): void {
-  card.collapsed = card.collapsed.includes(id)
-    ? card.collapsed.filter((value) => value !== id) : [...card.collapsed, id];
+  card.expandedDirectionIds = card.expandedDirectionIds.includes(id)
+    ? card.expandedDirectionIds.filter((value) => value !== id) : [...card.expandedDirectionIds, id];
 }
 
 function onVisibility(): void {
   if (document.hidden) return;
   requestScan();
   void refreshDepartures();
+  void refreshCompactTraffic();
 }
 
 function activate(): void {
@@ -387,8 +476,10 @@ watch(() => [props.detection.radiusMeters, ...AUTO_DASHBOARD_MODES.map((mode) =>
 
 onMounted(() => {
   document.addEventListener("visibilitychange", onVisibility);
+  needsHeadingPermission.value = typeof DeviceOrientationEvent !== "undefined" &&
+    "requestPermission" in DeviceOrientationEvent;
   activate();
-  refreshTimer = setInterval(() => { void refreshDepartures(); }, 60_000);
+  refreshTimer = setInterval(() => { void refreshDepartures(); void refreshCompactTraffic(); }, 60_000);
   positionTimer = setInterval(() => {
     if (document.hidden || !location.isAuthorized.value || location.isLoading.value) return;
     if (!validPosition.value || Date.now() - validPosition.value.timestamp >= 30_000) void location.refresh();
@@ -400,6 +491,7 @@ onBeforeUnmount(() => {
   if (refreshTimer !== undefined) clearInterval(refreshTimer);
   if (positionTimer !== undefined) clearInterval(positionTimer);
   if (fixExpiry !== undefined) clearTimeout(fixExpiry);
+  trafficRequest?.abort();
   document.removeEventListener("visibilitychange", onVisibility);
 });
 </script>
@@ -410,6 +502,16 @@ onBeforeUnmount(() => {
       <header class="auto-dashboard__header">
         <strong>{{ t("autoDashboard.title") }}</strong>
         <div class="auto-dashboard__actions">
+          <button type="button" class="icon-button" :aria-pressed="ultraCompact"
+            :aria-label="t('autoDashboard.ultraCompact')" :title="t('autoDashboard.ultraCompact')"
+            @click="emit('update:ultra-compact', !ultraCompact)">
+            <component :is="ultraCompact ? List : LayoutGrid" :size="19" aria-hidden="true" />
+          </button>
+          <button v-if="needsHeadingPermission && validPosition && heading === undefined" type="button"
+            class="icon-button" :aria-label="t('autoDashboard.enableCompass')"
+            :title="t('autoDashboard.enableCompass')" @click="requestPermission">
+            <Navigation2 :size="19" aria-hidden="true" />
+          </button>
           <button
             type="button" class="icon-button" :aria-label="t('autoDashboard.refresh')"
             :title="t('autoDashboard.refresh')" :disabled="searching || permission === 'checking' || permission === 'unsupported'"
@@ -471,27 +573,73 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <div v-if="ultraCompact" class="auto-dashboard__compact">
+      <button v-for="card in cards" :key="card.board.id" type="button" class="auto-dashboard__tile"
+        aria-haspopup="dialog" :aria-label="`${card.board.line.shortName} · ${card.board.title} · ${compactDistance(card)}`"
+        @click="openDetails(card)">
+        <LineTrafficIcon :line="card.board.line" :status="trafficReport(card)?.status ?? 'unknown'"
+          :ready="!!trafficReport(card)" :symbol="trafficPresentation(card)?.symbol" :tone="trafficPresentation(card)?.tone" />
+        <span>{{ compactDistance(card) }}</span>
+        <Navigation2 v-if="compassAngle(card) !== undefined" class="auto-dashboard__arrow" aria-hidden="true"
+          :style="{ rotate: `${compassAngle(card)}deg` }" />
+      </button>
+    </div>
+
+    <component :is="ultraCompact ? 'dialog' : 'div'" ref="dialog"
+      :class="{ 'auto-dashboard__dialog': ultraCompact }" :aria-labelledby="ultraCompact ? detailId : undefined"
+      @close="selectedCardId = undefined">
+      <div v-if="ultraCompact" class="auto-dashboard__dialog-header">
+        <strong :id="detailId">{{ selectedCard?.board.title }}</strong>
+        <form method="dialog"><button class="button-secondary" autofocus>{{ t("autoDashboard.closeDetails") }}</button></form>
+      </div>
     <TransitionGroup
       tag="div" name="auto-card" class="boards-grid" :class="{ 'boards-grid--list': displayMode === 'list' }"
       @before-leave="prepareLeavingCard"
     >
-      <div v-for="card in cards" :key="card.board.id" class="board-drag-item">
+      <div v-for="card in displayedCards" :key="card.board.id" class="board-drag-item">
         <TransitBoard
           :board="card.board" :departures="card.result?.departures ?? []"
           :direction-groups="filterTerminalOnly(card.result?.directionGroups ?? [], terminalDirectionsOnly)"
-          :collapsed-direction-ids="card.collapsed" :loading="card.loading" :error="card.error" :updated-at="card.updatedAt"
+          :collapsed-direction-ids="(card.result?.directionGroups ?? []).map(({ id }) => id).filter((id) => !card.expandedDirectionIds.includes(id))"
+          :loading="card.loading" :error="card.error" :updated-at="card.updatedAt"
           :display-mode="displayMode" :closed-summary-mode="closedSummaryMode" :show-actions="false"
           :show-alarm-action="false" :show-station-change-action="false"
-          @toggle-direction="toggle(card, $event)" @show-pattern="emit('show-pattern', $event)"
+          @toggle-direction="toggle(card, $event)" @show-pattern="dialog?.close?.(); emit('show-pattern', $event)"
         >
-          <template #station-details><p class="auto-dashboard__distance">{{ walkingLabel(card) }}</p></template>
+          <template #station-details>
+            <p class="auto-dashboard__distance">
+              {{ walkingLabel(card) }}
+              <Navigation2 v-if="compassAngle(card) !== undefined" class="auto-dashboard__arrow" aria-hidden="true"
+                :style="{ rotate: `${compassAngle(card)}deg` }" />
+            </p>
+          </template>
         </TransitBoard>
       </div>
     </TransitionGroup>
+    </component>
   </section>
 </template>
 
 <style scoped>
+.auto-dashboard__compact { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .5rem; }
+.auto-dashboard__tile {
+  display: grid; justify-items: center; align-content: center; gap: .35rem; min-height: 6rem;
+  padding: .5rem; border: 1px solid var(--border); border-radius: var(--radius-md);
+  color: var(--ink); background: var(--surface); cursor: pointer; font-weight: 600;
+}
+.auto-dashboard__arrow {
+  display: inline-block; vertical-align: middle; width: 1.15rem; height: 1.15rem;
+  color: var(--idfm-blue); fill: currentColor; filter: drop-shadow(0 2px 1px #0005);
+}
+.auto-dashboard__dialog {
+  width: min(96vw, 40rem); max-height: 90dvh; overflow: auto;
+  padding: .75rem; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+.auto-dashboard__dialog::backdrop { background: #0008; }
+.auto-dashboard__dialog .boards-grid { padding-bottom: 0; }
+.auto-dashboard__dialog-header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+
 .auto-dashboard { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .auto-dashboard .boards-grid { position: relative; min-width: 0; width: 100%; }
 .auto-dashboard__status { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; }

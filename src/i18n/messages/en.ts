@@ -1933,6 +1933,9 @@ export const en = {
     },
   },
   autoDashboard: {
+    ultraCompact: "Ultra-compact mode",
+    enableCompass: "Enable compass",
+    closeDetails: "Close",
     title: "AUTO Dashboard",
     permissionLoading: "Checking location permission…",
     positionLoading: "Getting your GPS location…",

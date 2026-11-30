@@ -73,6 +73,7 @@ export interface AppSettings {
   showPatternCityZones: boolean;
   terminalDirectionsOnly: boolean;
   autoDashboardDetection: AutoDashboardDetection;
+  autoDashboardUltraCompact?: boolean;
   hiddenDirectionIdsByBoardId: Record<string, string[]>;
   wakeLockDuration: WakeLockDuration;
   wakeDeviceOnAlarm: boolean;
@@ -298,6 +299,7 @@ export function createDefaultAppSettings(): AppSettings {
     showPatternCityZones: true,
     terminalDirectionsOnly: false,
     autoDashboardDetection: normalizeAutoDashboardDetection(undefined),
+    autoDashboardUltraCompact: false,
     wakeLockDuration: "none",
     wakeDeviceOnAlarm: true,
     travelAlarmSafetyMinutes: TRAVEL_ALARM_SAFETY_MINUTES_DEFAULT,
@@ -402,6 +404,7 @@ export function normalizeAppSettings(value: unknown): AppSettings {
       defaults.terminalDirectionsOnly,
     ),
     autoDashboardDetection: normalizeAutoDashboardDetection(value.autoDashboardDetection),
+    autoDashboardUltraCompact: value.autoDashboardUltraCompact === true,
     wakeLockDuration: isWakeLockDuration(value.wakeLockDuration)
       ? value.wakeLockDuration
       : defaults.wakeLockDuration,
