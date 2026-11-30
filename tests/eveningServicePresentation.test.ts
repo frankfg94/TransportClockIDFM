@@ -29,8 +29,8 @@ describe("evening service presentation groups", () => {
 
     const groups = buildEveningServiceDisplayGroups(service);
     expect(groups).toHaveLength(2);
-    expect(groups.map(group => group.nights.map(night => night.weekday))).toEqual([[1, 2, 3, 4], [5, 6]]);
-    expect(groups.map(group => group.nightCount)).toEqual([4, 2]);
+    expect(groups.map(group => group.weekdays)).toEqual([[1, 2, 3, 4], [5, 6]]);
+    expect(groups.map(group => group.nightCount)).toEqual([8, 4]);
     expect(groups.map(group => group.departures.map(entry => entry.seconds))).toEqual([
       [90_363, 88_518], [93_963, 92_118],
     ]);
@@ -45,32 +45,35 @@ describe("evening service presentation groups", () => {
     expect(groups.map(group => group.thresholdSeconds)).toEqual([88_200, 91_500]);
   });
 
-  it("keeps one-second weekly differences and their dates visible", () => {
+  it("summarizes repeat weekdays using the observed time range and marks occasional destinations", () => {
+    const [group] = buildEveningServiceDisplayGroups({ days: [
+      day("20261128", 6, [departure("0", "CDG", 84_600), departure("1", "Orsay", 89_520)]),
+      day("20261205", 6, [departure("0", "CDG", 85_860)]),
+    ] });
+    expect(group).toMatchObject({ weekdays: [6], nightCount: 2, varies: true, departures: [
+      { destination: "CDG", seconds: 84_600, latestSeconds: 85_860, occasional: false },
+      { destination: "Orsay", occasional: true },
+    ] });
+  });
+
+  it("keeps weekday differences of one minute in the same block", () => {
     const groups = buildEveningServiceDisplayGroups({ days: [
       day("20261123", 1, [departure("0", "Terminus", 90_360)]),
-      day("20261130", 1, [departure("0", "Terminus", 90_361)]),
-    ] } as EveningService);
-    expect(groups).toHaveLength(2);
-    expect(groups.map(group => group.nights[0]?.date)).toEqual(["20261123", "20261130"]);
-    expect(groups.map(group => group.departures[0]?.seconds)).toEqual([90_360, 90_361]);
+      day("20261124", 2, [departure("0", "Terminus", 90_420)]),
+      day("20261130", 1, [departure("0", "Terminus", 90_420)]),
+    ] });
+    expect(groups).toHaveLength(1);
+    expect(groups[0]).toMatchObject({ weekdays: [1, 2], nightCount: 3, departures: [
+      { seconds: 90_360, latestSeconds: 90_420 },
+    ] });
   });
 
-  it("dates a weekday that has only one sample when other weekdays span multiple weeks", () => {
-    const same = [departure("0", "Terminus", 90_360)];
-    const groups = buildEveningServiceDisplayGroups({ days: [
-      day("20261123", 1, same), day("20261130", 1, same), day("20261124", 2, same),
-    ] } as EveningService);
-    expect(groups).toHaveLength(2);
-    expect(groups.find(group => group.nights[0]?.weekday === 1)?.nights[0]?.date).toBeUndefined();
-    expect(groups.find(group => group.nights[0]?.weekday === 2)?.nights[0]?.date).toBe("20261124");
-  });
-
-  it("keeps a confirmed no-departure night distinct from unavailable timetable data", () => {
+  it("summarizes incomplete coverage without claiming there were no departures", () => {
     const groups = buildEveningServiceDisplayGroups({ days: [
       day("20261123", 1, [], "no-departures"),
       day("20261130", 1, [], "unavailable"),
-    ] } as EveningService);
-    expect(groups.map(group => group.status)).toEqual(["no-departures", "unavailable"]);
+    ] });
+    expect(groups.map(group => group.status)).toEqual(["unavailable"]);
   });
 
   it("groups nonconsecutive matching weekdays without adding the intervening day", () => {
@@ -81,6 +84,6 @@ describe("evening service presentation groups", () => {
       day("20261125", 3, trips),
       day("20261126", 4, trips),
     ] } as EveningService);
-    expect(groups.find(group => group.departures[0]?.destination === "Terminus")?.nights.map(night => night.weekday)).toEqual([1, 3, 4]);
+    expect(groups.find(group => group.departures[0]?.destination === "Terminus")?.weekdays).toEqual([1, 3, 4]);
   });
 });

@@ -13,6 +13,7 @@ import { isNearbyJourneyWalkingSection } from "./nearbyJourneyTiming";
 import type { DvfYearlyPrice } from "../../services/real-estate/compiledRealEstate";
 import MiniTravelDisplay from "./MiniTravelDisplay.vue";
 import VerdictPdfMap from "./VerdictPdfMap.vue";
+import HealthCareMap from "./HealthCareMap.vue";
 
 const props = defineProps<{ report: VerdictPdfReport; preview?: boolean }>();
 const root = ref<HTMLElement>();
@@ -246,7 +247,10 @@ defineExpose({ fitPages });
               :class="{ 'vr-map-flow--legend': page.kind === 'legend' }">
               <h2>{{ page.title }}</h2>
               <p class="vr-map-subtitle">{{ page.subtitle }}</p>
-              <VerdictPdfMap :ref="instance => setMapPageRef(page.id, instance)" :kind="page.mapType"
+              <HealthCareMap v-if="page.kind === 'map' && page.mapType === 'health-access'"
+                :ref="instance => setMapPageRef(page.id, instance)" :origin="report.mapContext.origin"
+                :origin-icon="report.mapContext.originIcon" :accesses="report.mapContext.healthAccesses" :options="report.options" />
+              <VerdictPdfMap v-else :ref="instance => setMapPageRef(page.id, instance)" :kind="page.mapType"
                 :page="page" :context="report.mapContext" :options="report.options" />
             </div>
 

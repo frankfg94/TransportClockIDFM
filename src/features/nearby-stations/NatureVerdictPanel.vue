@@ -32,6 +32,17 @@ const { n, t } = useI18n();
 const messages = "nearbyStations.neighborhoodScore.natureMap" as const;
 const NeighborhoodGreeneryMap = defineAsyncComponent(() => import("./NeighborhoodGreeneryMap.vue"));
 const open = ref(false);
+const overview = ref(false);
+const transitMode = ref(false);
+const walkingLimit = ref(60);
+const transitLimit = ref(60);
+const travelLimit = computed({
+  get: () => transitMode.value ? transitLimit.value : walkingLimit.value,
+  set: value => { if (transitMode.value) transitLimit.value = value; else walkingLimit.value = value; },
+});
+const measuredWalk = ref(new Map<string, number>());
+const measuredTransit = ref(new Map<string, number>());
+const estimatedWalk = computed(() => new Map(props.transit?.spaces?.map(space => [space.id, space.estimatedWalkingMinutes])));
 const preferred = ref<string>();
 const expandedFact = ref<string>();
 const controls = ref<HTMLElement>();
@@ -77,7 +88,7 @@ const choices = computed(() => {
     const journey = ("id" in reference ? props.transit?.journeys?.get(reference.id) : undefined) ?? fact.travel?.journey;
     const elapsed = journey && (journey.transferCount ?? 0) === 0 && journey.sections.filter(isNearbyJourneyTransitSection).length === 1
       ? Math.ceil(analyzeNearbyJourneyTiming(journey).elapsedSeconds / 60) : Infinity;
-    const best = Math.min(elapsed, previous?.transitMinutes ?? Infinity);
+    const best = Math.min(elapsed, previous?.transitMinutes ?? Infinity, measuredTransit.value.get(key) ?? Infinity);
     const existing = previous?.fact;
     const comparison = existing && (compareFactStrength(existing, fact) || -compareFacts(fact, existing));
     const representative = existing && comparison !== undefined && comparison <= 0 ? existing : fact;
@@ -88,8 +99,13 @@ const choices = computed(() => {
 });
 
 function displayedWalk(choice: MapChoice): GreenSpaceMapAccess | undefined {
-  const minutes = "id" in choice.reference ? props.transit?.walkingMinutes?.get(choice.reference.id) : undefined;
-  return minutes === undefined ? choice.walk : { name: choice.label, walkingMinutes: minutes, estimated: false };
+  const minutes = measuredWalk.value.get(choice.key)
+    ?? ("id" in choice.reference ? props.transit?.walkingMinutes?.get(choice.reference.id) : undefined);
+  if (minutes !== undefined) return { name: choice.label, walkingMinutes: minutes, estimated: false };
+  if (choice.walk) return choice.walk;
+  const estimate = "id" in choice.reference ? estimatedWalk.value.get(choice.reference.id) : undefined;
+  return estimate !== undefined && Number.isFinite(estimate)
+    ? { name: choice.label, walkingMinutes: estimate, estimated: true } : undefined;
 }
 
 function preferTransit(choice: MapChoice) {
@@ -98,18 +114,26 @@ function preferTransit(choice: MapChoice) {
 
 const groups = computed(() => {
   const spaces = choices.value.filter(({ reference }) => reference.scope === "park" || reference.scope === "woodland")
+    .filter(choice => {
+      const minutes = transitMode.value ? choice.transitMinutes : displayedWalk(choice)?.walkingMinutes;
+      return minutes !== undefined && minutes <= travelLimit.value;
+    })
     .sort((a, b) => compareFactStrength(a.fact, b.fact)
       || (a.walk?.walkingMinutes ?? Infinity) - (b.walk?.walkingMinutes ?? Infinity)
       || a.label.localeCompare(b.label));
   const canopy = choices.value.filter(({ reference }) => reference.scope === "address" || reference.scope === "commune")
     .sort((a, b) => compareFactStrength(a.fact, b.fact)
       || Number(b.reference.scope === "address") - Number(a.reference.scope === "address"));
-  return [{ title: t(`${messages}.greenSpaces`), options: spaces }, { title: t(`${messages}.canopy`), options: canopy }]
-    .filter(({ options }) => options.length);
+  return [{ id: "spaces", title: t(`${messages}.greenSpaces`), options: spaces },
+    ...(canopy.length ? [{ id: "canopy", title: t(`${messages}.canopy`), options: canopy }] : [])];
 });
+const overviewReferences = computed(() => overview.value
+  ? groups.value[0]!.options.map(choice => choice.reference) : undefined);
 
 const selected = computed(() => choices.value.find(({ key }) => key === preferred.value)
-  ?? groups.value[0]?.options[0]);
+  ?? groups.value.find(group => group.options.length)?.options[0] ?? choices.value[0]);
+
+watch(() => props.origin, () => { measuredWalk.value = new Map(); measuredTransit.value = new Map(); overview.value = false; });
 
 function revealSelection() {
   void nextTick(() => controls.value?.querySelector("input:checked")?.closest("label")?.scrollIntoView?.({ block: "nearest" }));
@@ -127,6 +151,7 @@ watch([() => props.focus, choices, () => props.transit?.spaces], ([focus, option
   const choice = options.find(option => option.key === focus || (alias && option.key === `nature:park:${alias.id}`));
   if (!choice) return;
   appliedFocus = focus;
+  overview.value = false;
   if (!open.value || preferred.value !== choice.key) {
     preferred.value = choice.key;
     open.value = true;
@@ -145,11 +170,13 @@ function setOpen(next: boolean) {
 }
 
 function selectChoice(choice: MapChoice) {
+  overview.value = false;
   preferred.value = choice.key;
   emit("update:focus", choice.key);
 }
 
 function show(reference: GreenMapReference) {
+  overview.value = false;
   preferred.value = keyFor(reference);
   setOpen(true);
 }
@@ -158,15 +185,18 @@ defineExpose({ show });
 
 <template>
   <VerdictPanel :model-value="open" @update:model-value="setOpen" :title="t(`${messages}.title`)"
+    v-model:transit="transitMode" v-model:travel-limit="travelLimit" show-travel-toggle
+    :transit-disabled="!transit" :travel-limit-max="60"
     :expand-label="t(`${messages}.expand`)" :disabled="!choices.length">
     <template #controls>
       <div ref="controls" class="nature-map-choices" role="radiogroup" :aria-label="t(`${messages}.layer`)">
-        <section v-for="(group, index) in groups" :key="group.title" class="nature-map-choices__group"
+        <section v-for="(group, index) in groups" :key="group.id" class="nature-map-choices__group"
           role="group" :aria-labelledby="`${groupId}-group-${index}`">
           <h3 :id="`${groupId}-group-${index}`">{{ group.title }}</h3>
+          <TransitionGroup name="nature-filter">
           <div v-for="choice in group.options" :key="choice.key" class="nature-map-row">
           <label class="nature-map-choice">
-            <input type="radio" :name="groupId" :checked="selected?.key === choice.key"
+            <input type="radio" :name="groupId" :checked="!overview && selected?.key === choice.key"
               @change="selectChoice(choice)">
             <Check class="nature-map-choice__check" :size="16" aria-hidden="true" />
             <span class="nature-map-choice__name">
@@ -203,17 +233,28 @@ defineExpose({ show });
             </p>
           </div>
           </div>
+          </TransitionGroup>
         </section>
+        <button type="button" class="nature-overview" :aria-pressed="overview"
+          :disabled="!groups[0]?.options.length" @click="overview = true">{{ t(`${messages}.allGreenSpaces`) }}</button>
       </div>
     </template>
     <NeighborhoodGreeneryMap v-if="selected" :reference="selected.reference" :origin="origin"
       :map-label="selected.label" :places="places" :transit="transit"
- expanded />
+      :transit-mode-override="transitMode" :overview-references="overviewReferences"
+      @walk-duration="(reference, minutes) => measuredWalk.set(keyFor(reference), minutes)"
+      @transit-duration="(reference, minutes) => measuredTransit.set(keyFor(reference), minutes)" expanded />
     <p v-else role="status">{{ t('nearbyStations.neighborhoodScore.canopyLevels.mapUnavailable') }}</p>
   </VerdictPanel>
 </template>
 
 <style scoped>
+.nature-overview { margin: 8px; width: calc(100% - 16px); }
+.nature-filter-enter-active, .nature-filter-leave-active { transition: opacity 140ms ease; }
+.nature-filter-enter-from, .nature-filter-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .nature-filter-enter-active, .nature-filter-leave-active { transition: none; }
+}
 .nature-map-choices {
   display: grid;
   gap: .85rem;

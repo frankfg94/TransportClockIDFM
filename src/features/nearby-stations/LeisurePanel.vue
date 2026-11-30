@@ -187,6 +187,11 @@ function selectPlace(id: string): void {
 }
 
 function showAll(): void {
+  if (!selectedId.value) {
+    userCameraChanged = false;
+    manuallyMoved = false;
+    fitAll(260);
+  }
   selectedId.value = undefined;
   emit("update:focus", focusKey());
 }
@@ -263,6 +268,7 @@ const routeData = computed(() => ({
 let map: MapLibreMap | undefined;
 let resizeObserver: ResizeObserver | undefined;
 let manuallyMoved = false;
+let userCameraChanged = false;
 let mapGeneration = 0;
 let hoverPulseAnimationFrame: number | undefined;
 let hoverPulseStartedAt = 0;
@@ -511,6 +517,8 @@ function addLayers(instance: MapLibreMap): void {
   instance.on("click", "leisure-cluster-circles", event => {
     const feature = event.features?.[0];
     if (!feature || feature.geometry.type !== "Point") return;
+    userCameraChanged = true;
+    manuallyMoved = true;
     map?.easeTo({ center: feature.geometry.coordinates as [number, number], zoom: Math.min((map?.getZoom() ?? 10) + 2, 15) });
   });
   instance.on("click", "leisure-place-circles", event => {
@@ -530,6 +538,8 @@ function addLayers(instance: MapLibreMap): void {
 
 function destroyMap(): void {
   mapGeneration += 1;
+  userCameraChanged = false;
+  manuallyMoved = false;
   hoveredId.value = undefined;
   if (mapReadyFallbackTimer !== undefined) window.clearTimeout(mapReadyFallbackTimer);
   mapReadyFallbackTimer = undefined;
@@ -584,7 +594,14 @@ async function createMap(): Promise<void> {
     instance.touchZoomRotate.disableRotation();
     instance.on("style.load", () => finishMapSetup(instance, generation));
     instance.on("load", () => finishMapSetup(instance, generation));
-    instance.on("move", event => { if (event.originalEvent) manuallyMoved = true; });
+    const preserveUserCamera = (event: { originalEvent?: unknown }) => {
+      if (!event.originalEvent) return;
+      userCameraChanged = true;
+      manuallyMoved = true;
+    };
+    instance.on("movestart", preserveUserCamera);
+    instance.on("zoomstart", preserveUserCamera);
+    instance.on("move", preserveUserCamera);
     instance.on("error", event => {
       if ("sourceId" in event && event.sourceId === "streets") baseUnavailable.value = true;
     });
@@ -661,9 +678,10 @@ watch(pointData, data => {
 watch(hoveredId, updateHoverPulse);
 watch(routeData, data => {
   (map?.getSource("leisure-routes") as GeoJSONSource | undefined)?.setData(data);
-  if (selected.value && (selectedJourneyPreview.value?.paths.length ?? 0) > 0) focusSelectedPlace(360);
+  if (!userCameraChanged && selected.value && (selectedJourneyPreview.value?.paths.length ?? 0) > 0) focusSelectedPlace(360);
 });
-watch([selectedId, () => props.network], ([id]) => {
+watch(selectedId, id => {
+  userCameraChanged = false;
   if (id) {
     emit("prepare", id);
     if (map) focusSelectedPlace();
@@ -673,16 +691,18 @@ watch([selectedId, () => props.network], ([id]) => {
     if (map) fitAll(260);
   }
 });
-watch(() => selected.value?.transit.status === "ready" ? selected.value.transit.journey : undefined, journey => {
+watch([() => selected.value?.transit.status === "ready" ? selected.value.transit.journey : undefined, () => props.network], ([journey]) => {
   if (journey && selectedId.value) emit("prepare", selectedId.value);
 }, { flush: "post" });
 watch(showFurtherAwayPlacesExceptImportantOnes, () => {
+  if (userCameraChanged) return;
   if (selected.value) { focusSelectedPlace(220); return; }
   manuallyMoved = false;
   if (map) fitAll(260);
 });
 watch(() => [props.origin?.lon, props.origin?.lat, props.originIcon, props.originColor, props.originLabel], () => {
   updateOriginMarker();
+  if (userCameraChanged) return;
   if (selected.value) focusSelectedPlace(220);
   else {
     manuallyMoved = false;
@@ -690,9 +710,10 @@ watch(() => [props.origin?.lon, props.origin?.lat, props.originIcon, props.origi
   }
 });
 watch(() => props.places.map(place => place.hub.id).join("|"), () => {
+  noCoordinates.value = missingCoordinates.value;
+  if (userCameraChanged) return;
   if (selected.value) focusSelectedPlace(220);
   else { manuallyMoved = false; if (map) fitAll(220); }
-  noCoordinates.value = missingCoordinates.value;
 });
 
 onBeforeUnmount(() => {

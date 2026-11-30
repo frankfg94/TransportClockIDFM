@@ -7,7 +7,7 @@ import { formatServiceTime } from "./neighborhood/journeys";
 import { getEveningServiceDisplayDepartures } from "../../../shared/gtfs/eveningService";
 import type { NeighborhoodFactKind, NeighborhoodFactPolarity } from "./neighborhood/contracts";
 import type { EveningServiceObservation } from "./neighborhood/verdict-transport-facts/eveningServices";
-import { buildEveningServiceDisplayGroups, type EveningServiceDisplayGroup } from "./neighborhood/verdict-transport-facts/eveningServicePresentation";
+import { buildEveningServiceDisplayGroups, EVENING_SERVICE_DISPLAY_TOLERANCE, type EveningServiceDisplayGroup } from "./neighborhood/verdict-transport-facts/eveningServicePresentation";
 import type { TransitFamily } from "../../types/transit";
 
 type LineIcon = {
@@ -28,8 +28,8 @@ const props = defineProps<{
 const { d, t } = useI18n();
 const service = computed(() => props.observation.service);
 const groups = computed(() => buildEveningServiceDisplayGroups(service.value));
-const hasAfterMidnight = computed(() => groups.value.some(group => group.departures.some(departure => departure.seconds >= 86_400)));
-const hasLaterOffset = computed(() => groups.value.some(group => group.departures.some(departure => departure.seconds >= 172_800)));
+const hasAfterMidnight = computed(() => groups.value.some(group => group.departures.some(departure => departure.latestSeconds >= 86_400)));
+const hasLaterOffset = computed(() => groups.value.some(group => group.departures.some(departure => departure.latestSeconds >= 172_800)));
 
 function dayOrder(weekday: number): number {
   return weekday === 0 ? 7 : weekday;
@@ -54,10 +54,7 @@ function joinLabels(labels: string[]): string {
 }
 
 function groupLabel(group: EveningServiceDisplayGroup): string {
-  if (group.nights.some(night => night.date)) {
-    return joinLabels(group.nights.map(night => dateLabel(night.date ?? night.observedDates[0]!, true)));
-  }
-  const weekdays = group.nights.map(night => night.weekday).sort((left, right) => dayOrder(left) - dayOrder(right));
+  const weekdays = group.weekdays;
   const consecutive = weekdays.every((weekday, index) => index === 0 || dayOrder(weekday) === dayOrder(weekdays[index - 1]!) + 1);
   if (weekdays.length > 1 && consecutive) return `${weekdayName(weekdays[0]!)} – ${weekdayName(weekdays.at(-1)!)}`;
   return joinLabels(weekdays.map(weekdayName));
@@ -67,8 +64,15 @@ function dayOffset(seconds: number): number {
   return Math.floor(seconds / 86_400);
 }
 
-function qualifies(group: EveningServiceDisplayGroup, seconds: number): boolean {
-  return group.thresholdSeconds !== undefined && seconds > group.thresholdSeconds;
+function qualifies(group: EveningServiceDisplayGroup, departure: EveningServiceDisplayGroup["departures"][number]): boolean {
+  return !departure.occasional && group.thresholdSeconds !== undefined && departure.seconds > group.thresholdSeconds;
+}
+
+function summaryTime(departure: EveningServiceDisplayGroup["departures"][number]): string {
+  const earliest = formatServiceTime(departure.seconds);
+  return departure.latestSeconds - departure.seconds > EVENING_SERVICE_DISPLAY_TOLERANCE
+    ? `${earliest}–${formatServiceTime(departure.latestSeconds)}`
+    : earliest;
 }
 
 function thresholdText(group: EveningServiceDisplayGroup): string | undefined {
@@ -78,7 +82,10 @@ function thresholdText(group: EveningServiceDisplayGroup): string | undefined {
   if (group.status !== "ready") return t("nearbyStations.neighborhoodScore.eveningService.unavailable");
   if (!group.departures.length) return t("nearbyStations.neighborhoodScore.eveningService.unknown");
 
-  const qualifying = group.departures.filter(departure => qualifies(group, departure.seconds));
+  const qualifying = group.departures.filter(departure => qualifies(group, departure));
+  if (!qualifying.length && group.departures.some(departure => departure.latestSeconds > group.thresholdSeconds!)) {
+    return t("nearbyStations.neighborhoodScore.eveningService.thresholdVaries", { threshold });
+  }
   if (!qualifying.length) return t("nearbyStations.neighborhoodScore.eveningService.thresholdNotPassed", { threshold });
   const directions = new Set(group.departures.map(departure => departure.direction));
   if (qualifying.length === group.departures.length && directions.size > 1) {
@@ -100,14 +107,7 @@ const flatDays = computed(() => (service.value?.days ?? []).slice().sort((left, 
 function displayDepartures(day: (typeof flatDays.value)[number]) {
   return getEveningServiceDisplayDepartures(day);
 }
-const hasScheduleVariations = computed(() => groups.value.some(group => group.nights.some(night => night.isVariation)));
-const comparedWeekCount = computed(() => {
-  const nights = groups.value.flatMap(group => group.nights);
-  if (!nights.length || nights.some(night => night.date)) return 0;
-  const counts = new Set(nights.map(night => night.observedDates.length));
-  const count = [...counts][0] ?? 0;
-  return counts.size === 1 && count > 1 ? count : 0;
-});
+const hasScheduleVariations = computed(() => groups.value.some(group => group.varies));
 </script>
 
 <template>
@@ -121,12 +121,8 @@ const comparedWeekCount = computed(() => {
       </span>
     </header>
 
-    <p v-if="comparedWeekCount > 1 && !groups.some(group => group.nights.some(night => night.isVariation))"
-      class="nearby-evening-service__context">
-      {{ t("nearbyStations.neighborhoodScore.eveningService.weeksCompared", { count: comparedWeekCount }) }}
-    </p>
-    <p v-else-if="hasScheduleVariations" class="nearby-evening-service__context">
-      {{ t("nearbyStations.neighborhoodScore.eveningService.dateVariationsShown") }}
+    <p v-if="hasScheduleVariations" class="nearby-evening-service__context">
+      {{ t("nearbyStations.neighborhoodScore.eveningService.summaryVariations") }}
     </p>
 
     <div v-if="groups.length" class="nearby-evening-service__groups">
@@ -140,16 +136,19 @@ const comparedWeekCount = computed(() => {
         <ul v-if="group.status === 'ready' && group.departures.length" class="nearby-evening-service__departures">
           <li v-for="departure in group.departures" :key="`${departure.direction}:${departure.destination}`">
             <span class="nearby-evening-service__destination">{{ departure.destination || t("nearbyStations.neighborhoodScore.eveningService.unknownDirection") }}</span>
-            <time :aria-label="t('nearbyStations.neighborhoodScore.eveningService.timeAccessible', { time: formatServiceTime(departure.seconds) })"
-              :class="{ 'nearby-evening-service__time--qualifies': qualifies(group, departure.seconds) }">
-              {{ formatServiceTime(departure.seconds) }}
+            <small v-if="departure.occasional" class="nearby-evening-service__context">
+              {{ t("nearbyStations.neighborhoodScore.eveningService.dependsOnDate") }}
+            </small>
+            <time v-else :aria-label="t('nearbyStations.neighborhoodScore.eveningService.timeAccessible', { time: summaryTime(departure) })"
+              :class="{ 'nearby-evening-service__time--qualifies': qualifies(group, departure) }">
+              {{ summaryTime(departure) }}
             </time>
           </li>
         </ul>
         <p v-else class="nearby-evening-service__status">{{ nightStatusText(group.status) }}</p>
         <p v-if="thresholdText(group)" class="nearby-evening-service__assessment"
-          :class="{ 'nearby-evening-service__assessment--positive': group.status === 'ready' && group.departures.some(entry => qualifies(group, entry.seconds)) }">
-          <Check v-if="group.status === 'ready' && group.departures.some(entry => qualifies(group, entry.seconds))" :size="14" aria-hidden="true" />
+          :class="{ 'nearby-evening-service__assessment--positive': group.status === 'ready' && group.departures.some(entry => qualifies(group, entry)) }">
+          <Check v-if="group.status === 'ready' && group.departures.some(entry => qualifies(group, entry))" :size="14" aria-hidden="true" />
           {{ thresholdText(group) }}
         </p>
       </article>

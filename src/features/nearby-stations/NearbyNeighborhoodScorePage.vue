@@ -780,13 +780,17 @@ function localPdfCommerce() {
   });
 }
 
-function enrichPdfMapContext(report: VerdictPdfReport, commerce: NonNullable<VerdictPdfMapContext["commerce"]>, result = cardResult.value): VerdictPdfReport {
+const verdictOriginIcon = computed(() => {
   const origin = comparisonOrigin.value;
   const savedPlace = addressBook.entries.value.find(entry => origin
     && Math.abs(entry.lat - origin.lat) < 0.0001 && Math.abs(entry.lon - origin.lon) < 0.0001);
+  return savedPlace?.icon ?? "pin";
+});
+
+function enrichPdfMapContext(report: VerdictPdfReport, commerce: NonNullable<VerdictPdfMapContext["commerce"]>, result = cardResult.value): VerdictPdfReport {
   const transport = result.categories.find(category => category.id === "transport");
   const facts = transport?.positiveFacts ?? [];
-  report.mapContext.originIcon = savedPlace?.icon ?? "pin";
+  report.mapContext.originIcon = verdictOriginIcon.value;
   if (commerce) report.mapContext.commerce = commerce;
   report.mapContext.heavyAccess = collectVerdictHeavyAccess(facts);
   report.mapContext.nightAccess = facts.filter(fact => fact.kind === "noctilienAtNight")
@@ -1230,6 +1234,7 @@ function selectWalkingPlaces(places: readonly NearbyPlace[]): NearbyPlace[] {
       :nature-transit="natureTransit"
       :nature-focus="natureFocus"
       :health-origin="nearby.selectedPlace.value"
+      :health-origin-icon="verdictOriginIcon"
       :health-focus="healthFocus"
       :leisure-focus="leisureFocus"
       :health-walking-routes="nearbyWalking.placeRoutes.value"

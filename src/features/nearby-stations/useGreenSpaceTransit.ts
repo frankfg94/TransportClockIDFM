@@ -14,7 +14,7 @@ export interface GreenSpaceTransitOptions extends TravelRouteProbe {
   datetime: string;
   version: string;
   spaces?: readonly { id: string; woodlandMap?: { id: string }; transitPoints?: readonly GreenPoint[];
-    parkAliases?: readonly string[]; parkSubsites?: readonly string[] }[];
+    parkAliases?: readonly string[]; parkSubsites?: readonly string[]; estimatedWalkingMinutes?: number }[];
   network?: TransportMapNetwork;
   subsites?: ReadonlyMap<string, readonly string[]>;
   journeys?: ReadonlyMap<string, NearbyJourney | undefined>;

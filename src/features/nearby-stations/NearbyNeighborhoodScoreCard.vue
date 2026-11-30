@@ -42,6 +42,7 @@ const props = defineProps<{
   natureTransit?: GreenSpaceTransitOptions;
   natureFocus?: string;
   healthOrigin?: GreenPoint;
+  healthOriginIcon?: string;
   healthFocus?: string;
   leisureFocus?: string;
   healthWalkingRoutes?: Readonly<Record<string, NearbyWalkingRoute | undefined>>;
@@ -491,6 +492,7 @@ onBeforeUnmount(() => {
               :facts="natureMapFacts" :origin="natureOrigin" :places="educationPlaces" :transit="natureTransit"
               :focus="natureFocus" @prepare="emit('prepare-nature', $event)" @update:focus="emit('update:natureFocus', $event)" />
             <HealthCarePanel v-if="category.id === 'health'" :facts="category.positiveFacts" :origin="healthOrigin"
+              :origin-icon="healthOriginIcon"
               :focus="healthFocus" :walking-routes="healthWalkingRoutes" @update:focus="emit('update:healthFocus', $event)" />
             <TransportVerdictPanel v-if="category.id === 'transport'"
               :model-value="transportFocusOpen ?? false" :selected-id="transportFocusId"

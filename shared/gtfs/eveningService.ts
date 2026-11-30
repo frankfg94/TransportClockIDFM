@@ -6,6 +6,8 @@ import { GTFS_FREQUENCY_WINDOWS } from "./frequencyComputation";
 import { shiftGtfsDate } from "./timetableCalendar";
 
 const DAY = 24 * 3600;
+// IDFM can place overnight trips on the next calendar date with 00:xx times.
+const OVERNIGHT_CUTOFF = 3 * 3600;
 export const EVENING_SERVICE_RULES = {
   weekdayLate: DAY + 30 * 60,
   weekendLate: DAY + 85 * 60,
@@ -57,6 +59,31 @@ function usableBoarding(call: GtfsLineTimetableCall) {
 function emptyDay(date: string, status: EveningServiceDay["status"]): RawDay {
   const weekday = new Date(Date.UTC(+date.slice(0, 4), +date.slice(4, 6) - 1, +date.slice(6))).getUTCDay();
   return { date, weekday, status, departures: [], returns: [], parisCalls: new Map() };
+}
+
+function startsAfterMidnight(trip: Timetable["trips"][number]) {
+  const start = trip.calls[0]?.departure ?? trip.calls[0]?.arrival;
+  return start != null && start >= 0 && start < OVERNIGHT_CUTOFF;
+}
+
+function timetableForNight(date: string, evening: Timetable, morning?: Timetable): Timetable {
+  const trips = evening.trips.filter(trip => trip.serviceDate === date && !startsAfterMidnight(trip));
+  if (morning?.status !== "ready" || morning.datasetVersion !== evening.datasetVersion) return { ...evening, trips };
+
+  const morningDate = shiftGtfsDate(date, 1);
+  for (const trip of morning.trips) {
+    if (trip.serviceDate !== morningDate || !startsAfterMidnight(trip)) continue;
+    trips.push({
+      ...trip,
+      serviceDate: date,
+      calls: trip.calls.map(call => ({
+        ...call,
+        arrival: call.arrival === null ? null : call.arrival + DAY,
+        departure: call.departure === null ? null : call.departure + DAY,
+      })),
+    });
+  }
+  return { ...evening, trips };
 }
 
 function measureDay(date: string, timetable: Timetable, station: EveningStation, parisStops: ReadonlyMap<string, string>): RawDay {
@@ -149,14 +176,21 @@ export async function loadEveningService(options: {
     .map(station => [station.id, station.name]));
   const topologyId = options.topology && mapFrequencyStops([options.station], options.topology).get(options.station.id);
   const station = topologyId ? { ...options.station, id: topologyId } : options.station;
+  let nextDate: string | undefined;
+  let nextDay: Timetable | undefined;
+  const loadDay = (date: string) => options.loadDay(date).catch(() => undefined);
   for (const date of options.dates) {
     options.assertCurrent?.();
-    const day = await options.loadDay(date).catch(() => undefined);
+    const evening = date === nextDate ? nextDay : await loadDay(date);
     options.assertCurrent?.();
-    if (!day) {
+    nextDate = evening?.status === "ready" ? shiftGtfsDate(date, 1) : undefined;
+    nextDay = nextDate ? await loadDay(nextDate) : undefined;
+    options.assertCurrent?.();
+    if (!evening) {
       raw.push(emptyDay(date, "unavailable"));
       continue;
     }
+    const day = timetableForNight(date, evening, nextDay);
     datasetVersion ??= day.datasetVersion;
     if (!mappedStops && day.status === "ready") {
       mappedStops = new Map(day.stops.flatMap(stop => {

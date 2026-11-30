@@ -1,128 +1,74 @@
-import { EVENING_SERVICE_RULES, getEveningServiceDisplayDepartures, type EveningService, type EveningServiceDay } from "../../../../../shared/gtfs/eveningService";
+import { EVENING_SERVICE_RULES, getEveningServiceDisplayDepartures, type EveningService, type EveningServiceDay, type EveningServiceDeparture } from "../../../../../shared/gtfs/eveningService";
 
-export interface EveningServiceDisplayNight {
-  weekday: number;
-  /** Dates are exposed when a weekday varies or has only one sample in a multiweek set. */
-  date?: string;
-  observedDates: readonly string[];
-  isVariation: boolean;
-  weekBucket?: string;
-  day: EveningServiceDay;
+interface SummaryDeparture extends EveningServiceDeparture {
+  latestSeconds: number;
+  occasional: boolean;
 }
 
 export interface EveningServiceDisplayGroup {
   key: string;
-  nights: readonly EveningServiceDisplayNight[];
+  weekdays: number[];
   status: EveningServiceDay["status"];
-  departures: EveningServiceDay["departures"];
+  departures: SummaryDeparture[];
   thresholdSeconds?: number;
   nightCount: number;
+  varies: boolean;
 }
 
 const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
+export const EVENING_SERVICE_DISPLAY_TOLERANCE = 5 * 60;
 
-function orderOfWeekday(weekday: number): number {
-  return weekday === 0 ? 7 : weekday;
-}
-
-function scheduleSignature(day: EveningServiceDay): string {
-  const departures = [...getEveningServiceDisplayDepartures(day)]
-    .sort((left, right) => left.direction.localeCompare(right.direction)
-      || left.destination.localeCompare(right.destination)
-      || left.seconds - right.seconds)
-    .map(({ direction, destination, seconds }) => [direction, destination, seconds]);
-  return JSON.stringify([day.status, departures]);
-}
-
-function serviceWeek(date: string): string {
-  const year = Number(date.slice(0, 4));
-  const month = Number(date.slice(4, 6)) - 1;
-  const day = Number(date.slice(6, 8));
-  const value = new Date(Date.UTC(year, month, day));
-  const daysSinceMonday = (value.getUTCDay() + 6) % 7;
-  value.setUTCDate(value.getUTCDate() - daysSinceMonday);
-  return value.toISOString().slice(0, 10);
-}
-
-function thresholdFor(weekday: number): number | undefined {
-  if (weekday >= 1 && weekday <= 4) return EVENING_SERVICE_RULES.weekdayLate;
-  if (weekday === 5 || weekday === 6) return EVENING_SERVICE_RULES.weekendLate;
-  return undefined;
-}
-
-/**
- * Compresses repeat observations without hiding a date-specific timetable change.
- * A weekday is collapsed only when every sampled service date has the exact same
- * status, directions, destinations and departure seconds.
- */
 export function buildEveningServiceDisplayGroups(service?: Pick<EveningService, "days">): EveningServiceDisplayGroup[] {
-  if (!service?.days.length) return [];
-
-  const byWeekday = new Map<number, EveningServiceDay[]>();
-  for (const day of service.days) {
-    const nights = byWeekday.get(day.weekday) ?? [];
-    nights.push(day);
-    byWeekday.set(day.weekday, nights);
-  }
-  const hasRepeatedWeekdays = [...byWeekday.values()].some(nights => nights.length > 1);
-
-  const displayNights: EveningServiceDisplayNight[] = [];
+  const groups: EveningServiceDisplayGroup[] = [];
   for (const weekday of WEEKDAY_ORDER) {
-    const samples = (byWeekday.get(weekday) ?? []).slice().sort((left, right) => left.date.localeCompare(right.date));
-    if (!samples.length) continue;
-    const signatures = new Set(samples.map(scheduleSignature));
-    if (signatures.size === 1) {
-      displayNights.push({
-        weekday,
-        date: samples.length === 1 && hasRepeatedWeekdays ? samples[0]!.date : undefined,
-        observedDates: samples.map(sample => sample.date),
-        isVariation: false,
-        weekBucket: samples.length === 1 && hasRepeatedWeekdays ? serviceWeek(samples[0]!.date) : undefined,
-        day: samples[0]!,
-      });
+    const days = service?.days.filter(day => day.weekday === weekday) ?? [];
+    if (!days.length) continue;
+
+    const observed = days.filter(day => day.status === "ready" || day.status === "no-departures");
+    const departuresByKey = new Map<string, SummaryDeparture & { nightCount: number }>();
+    for (const day of observed) {
+      for (const departure of getEveningServiceDisplayDepartures(day)) {
+        const key = JSON.stringify([departure.direction, departure.destination]);
+        const previous = departuresByKey.get(key);
+        departuresByKey.set(key, {
+          ...departure,
+          seconds: Math.min(previous?.seconds ?? departure.seconds, departure.seconds),
+          latestSeconds: Math.max(previous?.latestSeconds ?? departure.seconds, departure.seconds),
+          nightCount: (previous?.nightCount ?? 0) + 1,
+          occasional: false,
+        });
+      }
+    }
+    const departures = [...departuresByKey.values()]
+      .map(({ nightCount, ...departure }) => ({ ...departure, occasional: nightCount < observed.length }))
+      .sort((a, b) => a.direction.localeCompare(b.direction) || a.destination.localeCompare(b.destination));
+
+    const status = departures.length ? "ready" : observed.length === days.length ? "no-departures" : "unavailable";
+    const thresholdSeconds = weekday === 0 ? undefined
+      : weekday >= 5 ? EVENING_SERVICE_RULES.weekendLate : EVENING_SERVICE_RULES.weekdayLate;
+    const varies = observed.length !== days.length || departures.some(entry => entry.occasional || entry.latestSeconds !== entry.seconds);
+
+    const match = groups.find(group => group.status === status && group.thresholdSeconds === thresholdSeconds
+      && group.departures.length === departures.length && departures.every((entry, index) => {
+        const other = group.departures[index]!;
+        return entry.direction === other.direction && entry.destination === other.destination && entry.occasional === other.occasional
+          && (Math.max(entry.latestSeconds, other.latestSeconds) - Math.min(entry.seconds, other.seconds) <= EVENING_SERVICE_DISPLAY_TOLERANCE
+            || (entry.seconds === other.seconds && entry.latestSeconds === other.latestSeconds))
+          && (thresholdSeconds === undefined || (entry.seconds > thresholdSeconds) === (other.seconds > thresholdSeconds));
+      }));
+    if (!match) {
+      groups.push({ key: String(weekday), weekdays: [weekday], status, departures, thresholdSeconds, nightCount: days.length, varies });
       continue;
     }
-    for (const day of samples) {
-      displayNights.push({
-        weekday,
-        date: day.date,
-        observedDates: [day.date],
-        isVariation: true,
-        weekBucket: serviceWeek(day.date),
-        day,
-      });
-    }
+    match.weekdays.push(weekday);
+    match.nightCount += days.length;
+    match.varies ||= varies;
+    departures.forEach((entry, index) => {
+      const previous = match.departures[index]!;
+      previous.seconds = Math.min(previous.seconds, entry.seconds);
+      previous.latestSeconds = Math.max(previous.latestSeconds, entry.latestSeconds);
+      match.varies ||= previous.seconds !== previous.latestSeconds;
+    });
   }
-
-  const grouped = new Map<string, EveningServiceDisplayNight[]>();
-  for (const night of displayNights) {
-    const context = night.date
-      ? `dated:${night.weekBucket}`
-      : `stable:${night.observedDates.length}`;
-    const key = JSON.stringify([
-      thresholdFor(night.weekday) ?? "no-threshold",
-      scheduleSignature(night.day),
-      context,
-    ]);
-    const nights = grouped.get(key) ?? [];
-    nights.push(night);
-    grouped.set(key, nights);
-  }
-
-  return [...grouped.entries()].map(([key, nights]) => {
-    const ordered = nights.slice().sort((left, right) => orderOfWeekday(left.weekday) - orderOfWeekday(right.weekday)
-      || (left.date ?? "").localeCompare(right.date ?? ""));
-    return {
-      key,
-      nights: ordered,
-      status: ordered[0]!.day.status,
-      departures: getEveningServiceDisplayDepartures(ordered[0]!.day),
-      thresholdSeconds: thresholdFor(ordered[0]!.weekday),
-      nightCount: ordered.length,
-    };
-  }).sort((left, right) => {
-    const weekdayDelta = orderOfWeekday(left.nights[0]!.weekday) - orderOfWeekday(right.nights[0]!.weekday);
-    if (weekdayDelta) return weekdayDelta;
-    return (left.nights[0]!.date ?? "").localeCompare(right.nights[0]!.date ?? "");
-  });
+  return groups;
 }

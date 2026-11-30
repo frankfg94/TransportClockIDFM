@@ -12,6 +12,7 @@ import type { NearbyWalkingRoute } from "./nearbyWalkingRoutes";
 import { healthAccessRouteSegments } from "./accessRouteGeometry";
 
 const props = defineProps<{ facts: readonly NeighborhoodFact[]; origin?: GreenPoint; focus?: string;
+  originIcon?: string;
   walkingRoutes?: Readonly<Record<string, NearbyWalkingRoute | undefined>> }>();
 const emit = defineEmits<{ "update:focus": [focus: string | undefined] }>();
 const { n, t } = useI18n();
@@ -19,7 +20,12 @@ const prefix = "nearbyStations.neighborhoodScore.healthMap" as const;
 const open = ref(false);
 const selectedKey = ref<string>();
 const list = ref<HTMLElement>();
-const accesses = computed(() => collectHealthCareAccesses(props.facts, props.walkingRoutes));
+const allAccesses = computed(() => collectHealthCareAccesses(props.facts, props.walkingRoutes));
+const transit = ref(false);
+const hasWalking = computed(() => allAccesses.value.some(access => access.mode === "walking"));
+const hasTransit = computed(() => allAccesses.value.some(access => access.mode === "transit"));
+const mode = computed(() => (hasTransit.value && (transit.value || !hasWalking.value)) ? "transit" : "walking");
+const accesses = computed(() => allAccesses.value.filter(access => access.mode === mode.value));
 const selected = computed(() => accesses.value.find(access => `${access.id}:${access.mode}` === selectedKey.value));
 const position = computed(() => accesses.value.findIndex(access => `${access.id}:${access.mode}` === selectedKey.value));
 
@@ -37,7 +43,7 @@ function parseFocus(focus: string | undefined): string | undefined {
   try { return decodeURIComponent(suffix); } catch { return; }
 }
 
-watch([() => props.focus, accesses, () => addressKey(props.origin)], ([focus], [previousFocus]) => {
+watch([() => props.focus, allAccesses, () => addressKey(props.origin)], ([focus], [previousFocus]) => {
   if (!focus) {
     if (previousFocus?.startsWith("health:")) open.value = false;
     return;
@@ -47,13 +53,24 @@ watch([() => props.focus, accesses, () => addressKey(props.origin)], ([focus], [
   if (placeId === undefined) { open.value = false; selectedKey.value = undefined; return; }
   if (placeId === "all") selectedKey.value = undefined;
   else {
-    const access = accesses.value.find(entry => entry.id + ":" + entry.mode === placeId)
-      ?? accesses.value.find(entry => entry.id === placeId);
+    const access = allAccesses.value.find(entry => entry.id + ":" + entry.mode === placeId)
+      ?? allAccesses.value.find(entry => entry.id === placeId);
     if (!access) { open.value = false; selectedKey.value = undefined; return; }
     selectedKey.value = `${access.id}:${access.mode}`;
+    transit.value = access.mode === "transit";
   }
   open.value = true;
 }, { immediate: true });
+
+const transitToggle = computed({
+  get: () => mode.value === "transit",
+  set: (value: boolean) => {
+    if (value === transitToggle.value) return;
+    transit.value = value;
+    selectedKey.value = undefined;
+    emit("update:focus", healthFocusKey(props.origin));
+  },
+});
 
 function setOpen(next: boolean): void {
   open.value = next;
@@ -96,7 +113,9 @@ function handleChoiceKeydown(event: KeyboardEvent): void {
 </script>
 
 <template>
-  <VerdictPanel v-model="open" :title="t(`${prefix}.title`)" :expand-label="t(`${prefix}.expand`)" :disabled="!accesses.length"
+  <VerdictPanel v-model="open" v-model:transit="transitToggle" show-travel-toggle
+    :walking-disabled="!hasWalking" :transit-disabled="!hasTransit"
+    :title="t(`${prefix}.title`)" :expand-label="t(`${prefix}.expand`)" :disabled="!allAccesses.length"
     @update:model-value="setOpen">
     <template #controls>
       <section ref="list" class="health-care-panel__controls" :aria-label="t(`${prefix}.places`)">
@@ -138,7 +157,8 @@ function handleChoiceKeydown(event: KeyboardEvent): void {
         </p>
       </section>
     </template>
-    <HealthCareMap :origin="origin" :accesses="accesses" :selected-key="selectedKey" @select="select" />
+    <HealthCareMap expanded :origin="origin" :origin-icon="originIcon" :accesses="allAccesses"
+      :access-mode="mode" :selected-key="selectedKey" @select="select" />
   </VerdictPanel>
 </template>
 
@@ -153,7 +173,7 @@ function handleChoiceKeydown(event: KeyboardEvent): void {
 .health-care-panel__list li { display: grid; gap: 2px; padding: 3px 0 5px; border-bottom: 1px solid var(--border); }
 .health-care-panel__place { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; width: 100%; min-height: 48px; padding: 5px; border: 1px solid transparent; border-radius: 8px; color: inherit; background: transparent; text-align: start; cursor: pointer; }
 .health-care-panel__place[aria-pressed="true"] { border-color: #0f766e; background: #e8f5f1; }
-.health-care-panel__marker { display: grid; place-items: center; align-self: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: #2563eb; font-size: .8rem; font-weight: 800; }
+.health-care-panel__marker { display: grid; place-items: center; place-self: center; box-sizing: border-box; inline-size: 28px; block-size: 28px; border-radius: 50%; color: #fff; background: #2563eb; font-size: .8rem; font-weight: 800; line-height: 1; }
 .health-care-panel__summary { display: grid; gap: 3px; min-width: 0; align-self: center; }
 .health-care-panel__summary strong { overflow-wrap: anywhere; font-size: .86rem; }
 .health-care-panel__summary small { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; color: var(--muted); font-size: .73rem; }

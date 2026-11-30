@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { LngLatBounds, Map as MapLibreMap, setWorkerUrl } from "maplibre-gl";
+import { LngLatBounds, Map as MapLibreMap, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from "vue";
+import { healthAccessRouteSegments } from "./accessRouteGeometry";
 import type { Feature, FeatureCollection, Geometry, LineString, MultiPolygon, Polygon } from "geojson";
 import type { GreeneryMapData } from "../../../shared/natureInCity";
 import { resolveGlobalMapMarkerIcon } from "../line-map/globalMapMarkerIcons";
@@ -37,7 +38,10 @@ import type { GlobalMapBounds, GlobalMapLine, GlobalMapMode, GlobalMapPath, Glob
 import { groupGlobalMapStations } from "../transport-map/search/globalMapSearch";
 import type { VerdictPdfOptions, VerdictPdfPage } from "./verdictPdfReport";
 
-const props = defineProps<{ kind: VerdictPdfMapKind; page: Extract<VerdictPdfPage, { kind: "map" | "legend" }>; context: VerdictPdfMapContext; options: VerdictPdfOptions }>();
+const props = defineProps<{ kind: VerdictPdfMapKind; page: Extract<VerdictPdfPage, { kind: "map" | "legend" }>; context: VerdictPdfMapContext; options: VerdictPdfOptions;
+  expandedHealth?: boolean; selectedAccessKey?: string; healthAccessMode?: "walking" | "transit" }>();
+const emit = defineEmits<{ selectAccess: [key: string] }>();
+const healthPinNames = computed(() => new Map(props.context.healthAccesses.map(access => [`${access.id}:${access.mode}`, access.name])));
 const { t, n } = useI18n();
 const host = ref<HTMLElement>();
 const captionContent = ref<HTMLElement>();
@@ -69,6 +73,13 @@ const parkPositions = ref<(MapLabelPosition & { name: string })[]>([]);
 const commercePositions = ref<{ key: string; x: number; y: number; count: number; icons: { id: CityCommercePoint["iconId"]; color: string }[] }[]>([]);
 const accessPositions = ref<{ key: string; marker: number; x: number; y: number; color: string }[]>([]);
 const healthRouteFeatures = computed(() => createVerdictPdfHealthAccessFeatures(props.context.healthAccesses));
+const visibleHealthMarkers = computed(() => new Set(props.context.healthAccesses
+  .filter(access => !props.healthAccessMode || access.mode === props.healthAccessMode)
+  .map(access => access.marker)));
+const visibleHealthRoutes = computed(() => ({
+  ...healthRouteFeatures.value,
+  features: healthRouteFeatures.value.features.filter(feature => visibleHealthMarkers.value.has(feature.properties?.marker)),
+}));
 const greenAccessRouteFeatures = computed(() => createVerdictPdfGreenAccessFeatures(props.context.greenAccesses));
 const employmentTransitPaths = computed<readonly GlobalMapPath[]>(() => [
   ...(props.context.transit?.["city-transit"]?.paths ?? []),
@@ -610,7 +621,7 @@ function addSourceAndLayers(instance: MapLibreMap, greenSpaces: readonly Greener
   } : undefined) });
   instance.addSource("verdict-radius", { type: "geojson", data: geojson(radius) });
   if (props.kind === "greenery") instance.addSource("verdict-green-access", { type: "geojson", data: greenAccessRouteFeatures.value });
-  if (props.kind === "health-access") instance.addSource("verdict-health-access", { type: "geojson", data: healthRouteFeatures.value });
+  if (props.kind === "health-access") instance.addSource("verdict-health-access", { type: "geojson", data: visibleHealthRoutes.value });
   if (props.kind === "employment-hubs") instance.addSource("verdict-employment-routes", { type: "geojson", data: employmentRouteFeatures.value });
   if (props.kind === "real-estate") {
     instance.addSource("verdict-real-estate-cells", { type: "geojson", data: realEstateCellFeatures.value });
@@ -792,6 +803,7 @@ async function waitForPaint(instance: MapLibreMap): Promise<void> {
 
 async function renderMap(): Promise<void> {
   if (!host.value) return finishReady();
+  let keepLiveMap = false;
   readyTimer = setTimeout(() => {
     unavailableMessage.value ||= t("nearbyStations.neighborhoodScore.pdfReport.mapUnavailable");
     localAbort.abort();
@@ -804,7 +816,7 @@ async function renderMap(): Promise<void> {
       container: host.value,
       center: originPoint.value ? [originPoint.value.lon, originPoint.value.lat] : [2.35, 48.86],
       zoom: 12,
-      interactive: false,
+      interactive: props.expandedHealth === true,
       attributionControl: false,
       canvasContextAttributes: { contextType: "webgl2", antialias: true, preserveDrawingBuffer: true },
     });
@@ -878,16 +890,28 @@ async function renderMap(): Promise<void> {
     }
     await waitForPaint(instance);
     if (localAbort.signal.aborted) return;
-    imageUrl.value = instance.getCanvas().toDataURL("image/png");
+    if (!props.expandedHealth) imageUrl.value = instance.getCanvas().toDataURL("image/png");
     positionRadiusArc(instance);
     if (props.kind === "health-access" || props.kind === "employment-hubs" || props.kind === "greenery") positionAccessMarkers(instance);
     positionMapLabels(instance, props.kind === "greenery" ? greenSpaces : []);
     if (props.kind === "commerce") positionCommerceMarkers(instance);
+    if (props.expandedHealth) {
+      const updateMarkers = () => {
+        positionAccessMarkers(instance);
+        positionMapLabels(instance, []);
+      };
+      instance.on("move", updateMarkers);
+      instance.on("resize", updateMarkers);
+      keepLiveMap = true;
+      focusHealthAccess();
+    }
   } catch {
     if (!localAbort.signal.aborted) unavailableMessage.value = t("nearbyStations.neighborhoodScore.pdfReport.mapUnavailable");
   } finally {
-    map.value?.remove();
-    map.value = undefined;
+    if (!keepLiveMap) {
+      map.value?.remove();
+      map.value = undefined;
+    }
     finishReady();
   }
 }
@@ -1049,7 +1073,8 @@ function positionAccessMarkers(instance: MapLibreMap): void {
   const { clientWidth: width, clientHeight: height } = instance.getCanvas();
   if (!width || !height) { accessPositions.value = []; return; }
   const entries = props.kind === "health-access"
-    ? props.context.healthAccesses.flatMap((access, index) => Number.isFinite(access.lon) && Number.isFinite(access.lat)
+    ? props.context.healthAccesses.flatMap((access, index) => visibleHealthMarkers.value.has(access.marker)
+      && Number.isFinite(access.lon) && Number.isFinite(access.lat)
       ? [{ key: `${access.id}:${access.mode}`, marker: access.marker, point: { lon: access.lon!, lat: access.lat! },
         color: healthAccessRouteColors[index % healthAccessRouteColors.length]! }]
       : [])
@@ -1074,6 +1099,34 @@ function positionAccessMarkers(instance: MapLibreMap): void {
   });
 }
 
+function focusHealthAccess(): void {
+  const instance = map.value;
+  if (!props.expandedHealth || !instance) return;
+  const access = props.context.healthAccesses.find(item => `${item.id}:${item.mode}` === props.selectedAccessKey);
+  if (!access) return;
+  const points = healthAccessRouteSegments(access).flatMap(segment => segment.points);
+  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+  if (points.length > 1) {
+    const bounds = new LngLatBounds();
+    for (const point of points) bounds.extend([point.lon, point.lat]);
+    const padding = Math.min(70, instance.getCanvas().clientHeight / 4, instance.getCanvas().clientWidth / 4);
+    instance.fitBounds(bounds, { padding, maxZoom: 15.8, duration });
+  } else if (access.lon !== undefined && access.lat !== undefined && Number.isFinite(access.lon) && Number.isFinite(access.lat)) {
+    instance.easeTo({ center: [access.lon, access.lat], zoom: 15.8, duration });
+  }
+}
+
+watch(() => props.selectedAccessKey, () => { if (ready.value) focusHealthAccess(); });
+watch(visibleHealthRoutes, routes => {
+  const instance = map.value;
+  if (!props.expandedHealth || !instance) return;
+  (instance.getSource("verdict-health-access") as GeoJSONSource | undefined)?.setData(routes);
+  if (ready.value) {
+    positionAccessMarkers(instance);
+    positionMapLabels(instance, []);
+  }
+});
+
 onMounted(() => {
   if (legendOnly.value) {
     if (isLocalBus.value) void loadBusDirections().finally(finishReady);
@@ -1094,12 +1147,14 @@ defineExpose({ waitUntilReady });
 
 <template>
   <figure class="vr-map-figure" :class="{ 'vr-map-figure--legend': legendOnly, 'vr-map-figure--full-map': separateLegend,
-    'vr-map-figure--local-commerce': !legendOnly && kind === 'commerce' && page.localCommerceFocus }"
-    role="img" :aria-label="ariaLabel" :data-verdict-map="kind"
+    'vr-map-figure--local-commerce': !legendOnly && kind === 'commerce' && page.localCommerceFocus,
+    'vr-map-figure--expanded-health': expandedHealth }"
+    :role="expandedHealth ? 'group' : 'img'" :aria-label="ariaLabel" :data-verdict-map="kind"
     :style="{ '--caption-height': `${captionHeight}px`, '--legend-columns': legendColumns }">
-    <div v-if="!legendOnly" ref="host" class="vr-map-canvas" aria-hidden="true" />
+    <div v-if="!legendOnly" ref="host" class="vr-map-canvas"
+      :aria-hidden="!expandedHealth" />
     <img v-if="imageUrl && !legendOnly" class="vr-map-image" :src="imageUrl" alt="" />
-    <div v-if="imageUrl && !legendOnly" class="vr-map-marker-area" aria-hidden="true">
+    <div v-if="(imageUrl || (expandedHealth && ready && map)) && !legendOnly" class="vr-map-marker-area" :aria-hidden="!expandedHealth">
       <svg v-if="radiusArc" class="vr-map-radius-arc" :viewBox="radiusArc.viewBox" width="100%" height="100%">
         <defs><path :id="radiusPathId" :d="radiusArc.path" /></defs>
         <text fill="#35269b" stroke="#fff" stroke-width="3" paint-order="stroke" font-size="12" font-weight="800">
@@ -1149,8 +1204,12 @@ defineExpose({ waitUntilReady });
           width: `${park.leaderLength}px`, transform: `rotate(${park.leaderAngle}deg)` }" />
         <span class="vr-map-park-name" :style="{ left: `${park.label.x}%`, top: `${park.label.y}%` }">{{ park.name }}</span>
       </template>
-      <span v-for="pin in accessPositions" :key="pin.key" class="vr-map-access-pin"
-        :style="{ left: `${pin.x}px`, top: `${pin.y}px`, background: pin.color }">{{ pin.marker }}</span>
+      <component :is="expandedHealth ? 'button' : 'span'" v-for="pin in accessPositions" :key="pin.key" class="vr-map-access-pin"
+        :type="expandedHealth ? 'button' : undefined"
+        :aria-label="expandedHealth ? healthPinNames.get(pin.key) : undefined"
+        :aria-pressed="expandedHealth ? selectedAccessKey === pin.key : undefined"
+        :style="{ left: `${pin.x}px`, top: `${pin.y}px`, background: pin.color }"
+        @click="expandedHealth && emit('selectAccess', pin.key)">{{ pin.marker }}</component>
       <span v-if="context.origin" class="vr-map-origin" :style="{ left: `${markerPosition.x}%`, top: `${markerPosition.y}%` }"><component :is="originIcon" :size="22" /></span>
     </div>
     <div v-else-if="!legendOnly && !ready" class="vr-map-loading">{{ t("nearbyStations.neighborhoodScore.pdfReport.mapPreparing") }}</div>
@@ -1300,6 +1359,24 @@ defineExpose({ waitUntilReady });
 
 <style scoped>
 .vr-map-figure { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; min-height: 280px; margin: 0; overflow: hidden; border: 1px solid #d6dbe3; border-radius: 10px; background: #edf0f3; }
+.vr-map-figure--expanded-health { height: 100%; min-height: 0; border-radius: 0; }
+.vr-map-figure--expanded-health button.vr-map-access-pin {
+  box-sizing: border-box;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  line-height: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: none;
+  translate: -50% -50%;
+  transition: none;
+}
+.vr-map-figure--expanded-health button.vr-map-access-pin:hover:not(:disabled) {
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 1px 5px #14203399;
+}
+.vr-map-figure--expanded-health button.vr-map-access-pin[aria-pressed="true"] { z-index: 4; outline: 2px solid #16294d; outline-offset: 2px; }
 .vr-map-figure--full-map .vr-map-caption { justify-content: space-between; height: var(--caption-height); }
 .vr-map-figure.vr-map-figure--local-commerce { flex: 0 1 auto; }
 .vr-map-figure--local-commerce .vr-map-canvas { position: relative; inset: auto; height: auto; aspect-ratio: 1; }
@@ -1309,6 +1386,7 @@ defineExpose({ waitUntilReady });
 .vr-map-figure--legend .vr-map-caption-content { display: grid; flex: 1 1 auto; grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: 10px; min-height: 0; }
 .vr-map-canvas, .vr-map-image { position: absolute; inset: 0 0 var(--caption-height); width: 100%; height: calc(100% - var(--caption-height)); }
 .vr-map-canvas { visibility: hidden; pointer-events: none; }
+.vr-map-figure--expanded-health .vr-map-canvas { visibility: visible; pointer-events: auto; }
 .vr-map-image { display: block; object-fit: cover; }
 .vr-map-loading { position: absolute; inset: 0 0 var(--caption-height); display: grid; place-items: center; color: #4f5573; font-size: 12px; font-weight: 700; }
 .vr-map-caption { position: absolute; right: 0; bottom: 0; left: 0; display: flex; height: var(--caption-height); flex-wrap: wrap; align-content: center; align-items: center; justify-content: flex-start; gap: 3px 8px; padding: 8px 12px; border-top: 1px solid #e1e4e9; background: #fff; color: #4f5573; font-size: 9px; line-height: 1.2; }

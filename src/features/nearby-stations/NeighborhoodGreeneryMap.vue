@@ -6,7 +6,7 @@ import { createCompiledPlacesProvider } from "../../services/places/compiledPlac
 import { createParkEquipmentLayer, indexParkEquipmentBoundary } from "./parkEquipmentLayer";
 import { useNearbyPlacePresenter } from "./useNearbyPlacePresenter";
 import { haversineMeters } from "./nearbyWalkingRoutes";
-import { Footprints, TrainFront } from "lucide-vue-next";
+import VerdictTravelToggle from "./VerdictTravelToggle.vue";
 import { computed, onMounted, onBeforeUnmount, ref, shallowRef, watch } from "vue";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { locateAtGreenBoundary, normalizeGreenSpaceName } from "../../../shared/greenSpaceBoundary";
@@ -20,14 +20,16 @@ import type { NearbyPlace } from "./nearbyPlaces";
 import type { NearbyWalkingRoute } from "./nearbyWalkingRoutes";
 import { useGreenSpaceTransit, type GreenSpaceTransitOptions } from "./useGreenSpaceTransit";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   reference: GreenMapReference;
   expanded?: boolean;
   mapLabel?: string;
   origin?: GreenPoint;
   places?: readonly NearbyPlace[];
   transit?: GreenSpaceTransitOptions;
-}>();
+  transitModeOverride?: boolean;
+  overviewReferences?: readonly GreenMapReference[];
+}>(), { transitModeOverride: undefined });
 const emit = defineEmits<{ "transit-duration": [reference: GreenMapReference, minutes: number]; "walk-duration": [reference: GreenMapReference, minutes: number] }>();
 const { n, t } = useI18n();
 const messages = "nearbyStations.neighborhoodScore.natureMap" as const;
@@ -39,7 +41,7 @@ const styleReady = ref(false);
 const route = shallowRef<NearbyWalkingRoute>();
 const access = ref<GreenSpaceWalk["access"]>();
 const gardenWalk = computed(() => props.reference.scope === "park" ? props.transit?.gardenWalks?.get(props.reference.id) : undefined);
-const park = computed(() => props.reference.scope === "park" || props.reference.scope === "woodland");
+const park = computed(() => !props.overviewReferences && (props.reference.scope === "park" || props.reference.scope === "woodland"));
 const origin = computed(() => {
   if (props.origin) return props.origin;
   const reference = props.reference;
@@ -52,11 +54,11 @@ const transitTarget = computed(() => {
   const reference = props.reference;
   const point = origin.value;
   const selection = data.value;
-  if (!props.expanded || !hasTransit.value || (reference.scope !== "park" && reference.scope !== "woodland")
+  if (!park.value || !props.expanded || !hasTransit.value || (reference.scope !== "park" && reference.scope !== "woodland")
     || state.value !== "ready" || !point || !selection) return;
   return greenSpaceTransitTarget(reference, point, selection);
 });
-const showTransit = computed(() => transitMode.value && Boolean(transitTarget.value));
+const showTransit = computed(() => (props.transitModeOverride ?? transitMode.value) && Boolean(transitTarget.value));
 const { status: transitStatus, row: transitRow } = useGreenSpaceTransit(
   () => showTransit.value ? transitTarget.value : undefined, () => props.transit,
   () => props.transit?.journeys?.get(transitTarget.value?.id ?? ""),
@@ -262,7 +264,7 @@ function fitSelection() {
     for (const polygon of polygons) for (const point of polygon[0] ?? []) next.extend([point[0]!, point[1]!]);
   }
   if (next.isEmpty()) return;
-  if (!subsite && props.expanded && park.value && origin.value) next.extend([origin.value.lon, origin.value.lat]);
+  if (!subsite && props.expanded && (park.value || props.overviewReferences) && origin.value) next.extend([origin.value.lon, origin.value.lat]);
   if (!subsite && showTransit.value && transitRow.value) {
     for (const path of transitRow.value.paths) for (const point of path.coordinates) next.extend([point.lon, point.lat]);
     for (const point of transitRow.value.points) next.extend([point.lon, point.lat]);
@@ -313,7 +315,9 @@ async function selectLayer() {
   drawRoute();
   updateHome();
   try {
-    const next = await getGreenSpaceMapData(reference, props.expanded ? from : undefined, signal);
+    const next = props.overviewReferences
+      ? await loadOverview(props.overviewReferences, from, signal)
+      : await getGreenSpaceMapData(reference, props.expanded ? from : undefined, signal);
     if (signal.aborted) return;
     data.value = next;
     if (!next || (next.boundary.type !== "Polygon" && next.boundary.type !== "MultiPolygon")) throw new Error("Missing boundary");
@@ -344,6 +348,15 @@ async function selectLayer() {
     currentParkPlaces.value = [];
     cameraReady.value = true;
   }
+}
+
+async function loadOverview(references: readonly GreenMapReference[], from: GreenPoint | undefined, signal: AbortSignal): Promise<GreeneryMapData | undefined> {
+  const results = await Promise.allSettled(references.map(reference => getGreenSpaceMapData(reference, from, signal)));
+  const coordinates = results.flatMap(result => {
+    const boundary = result.status === "fulfilled" ? result.value?.boundary : undefined;
+    return boundary?.type === "Polygon" ? [boundary.coordinates] : boundary?.coordinates ?? [];
+  });
+  return coordinates.length ? { boundary: { type: "MultiPolygon", coordinates } } : undefined;
 }
 
 onMounted(() => {
@@ -406,7 +419,8 @@ const selectionKey = computed(() => {
     "lon" in reference ? reference.lon : undefined, "lat" in reference ? reference.lat : undefined,
     reference.scope === "woodland" ? reference.mainAccess : undefined, props.origin?.lon, props.origin?.lat]);
 });
-watch(selectionKey, selectLayer);
+const overviewKey = computed(() => props.overviewReferences ? JSON.stringify(props.overviewReferences) : undefined);
+watch([selectionKey, overviewKey], selectLayer);
 watch(gardenWalk, walk => {
   if (walk && state.value === "ready" && props.expanded) {
     access.value = "entrance";
@@ -445,16 +459,7 @@ onBeforeUnmount(() => { request?.abort(); dispose(); });
       class="greenery-preview__details" :aria-label="mapLabel">
       <div class="greenery-preview__heading">
         <strong v-if="mapLabel">{{ mapLabel }}</strong>
-        <div v-if="transitTarget" class="greenery-preview__mode" role="group" :aria-label="t(`${messages}.travelMode`)">
-          <button type="button" :aria-label="t(`${messages}.walk`)" :title="t(`${messages}.walk`)"
-            :aria-pressed="!showTransit" @click="transitMode = false">
-            <Footprints :size="17" aria-hidden="true" />
-          </button>
-          <button type="button" :aria-label="t(`${messages}.transitToggle`)" :title="t(`${messages}.transitToggle`)"
-            :aria-pressed="showTransit" @click="transitMode = true">
-            <TrainFront :size="17" aria-hidden="true" />
-          </button>
-        </div>
+        <VerdictTravelToggle v-if="transitTarget && transitModeOverride === undefined" v-model="transitMode" />
       </div>
       <dl v-if="area || openingHours">
         <div v-if="area"><dt>{{ t(`${messages}.area`) }}</dt><dd>{{ area }}</dd></div>
@@ -541,25 +546,6 @@ onBeforeUnmount(() => { request?.abort(); dispose(); });
 .greenery-preview__subsites button { border: 0; padding: .3rem; background: transparent; color: inherit; cursor: pointer; text-align: left; }
 .greenery-preview__subsites button[aria-pressed="true"] { font-weight: 750; text-decoration: underline; }
 .greenery-preview__heading { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
-.greenery-preview__mode {
-  display: flex;
-  flex: 0 0 auto;
-  border-radius: var(--radius-md);
-  background: var(--surface-muted);
-}
-.greenery-preview__mode button {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  min-height: 2.75rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-.greenery-preview__mode button[aria-pressed="true"] { background: #174ac2; color: #fff; }
-.greenery-preview__mode button:focus-visible { outline: 2px solid #174ac2; outline-offset: 2px; }
 .greenery-preview__transit-metrics { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .greenery-preview__transit-result small { display: block; margin-top: .2rem; color: var(--muted); }
 .greenery-preview__route { display: flex; align-items: center; gap: .4rem; }
