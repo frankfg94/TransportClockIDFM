@@ -49,6 +49,14 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
   const destinationQuery = ref(config.defaultDestination);
   const originPoint = shallowRef<GeocoderPoint>();
   const destinationPoint = shallowRef<GeocoderPoint>();
+  const reversed = ref(false);
+  const corridor = computed(() => reversed.value ? {
+    ...config,
+    mode: config.connectingMode,
+    lineCode: config.connectingLineCode,
+    connectingMode: config.mode,
+    connectingLineCode: config.lineCode,
+  } : config);
   const settings = ref({ ...DEFAULT_OPTIMIZER_SETTINGS, ...(config.destinationOptimizer ? { walkSeconds: undefined, transferSeconds: undefined, preferSemiDirect: false, minimizeBusTransfers: true, limitConnections: true } : {}) });
   const result = shallowRef<LineOptimizerResult>();
   const status = ref<"idle" | "loading" | "ready" | "partial" | "empty" | "error">("idle");
@@ -66,6 +74,7 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
   let clockTimer: ReturnType<typeof setInterval> | undefined;
   let active = false;
   let enabled = false;
+  let resolveOriginAsStation = false;
 
   function stop() {
     generation++;
@@ -82,6 +91,7 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
     originQuery,
     () => {
       originPoint.value = undefined;
+      resolveOriginAsStation = false;
       settings.value.walkSeconds = undefined;
       invalidate();
     },
@@ -116,8 +126,22 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
     selectPoint({ ...toAddressBookPoint(entry), label: entry.address || entry.name }, side);
   }
 
-  async function resolveDestination(signal: AbortSignal): Promise<GeocoderPoint | undefined> {
-    const query = destinationQuery.value.trim();
+  function swapEndpoints() {
+    const origin = originPoint.value;
+    const destination = destinationPoint.value;
+    const previousOriginQuery = originQuery.value;
+    originQuery.value = destinationQuery.value;
+    destinationQuery.value = previousOriginQuery;
+    originPoint.value = destination;
+    destinationPoint.value = origin;
+    reversed.value = !reversed.value;
+    resolveOriginAsStation = !destination;
+    settings.value.walkSeconds = undefined;
+    invalidate();
+    if (originQuery.value.trim() && destinationQuery.value.trim()) void refresh();
+  }
+
+  async function resolveDestination(query: string, signal: AbortSignal): Promise<GeocoderPoint | undefined> {
     const stations = await searchNavitiaDestinationPoints(
       query,
       { includeStations: true, count: 8 },
@@ -146,12 +170,15 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
       let start = resolveOptimizerStart(simulationTime.value, actualNow);
       now.value = start;
       errorPhase.value = "locations";
-      if (!originQuery.value.trim() || !destinationQuery.value.trim())
+      const originText = originQuery.value.trim();
+      const destinationText = destinationQuery.value.trim();
+      if (!originText || !destinationText)
         throw new Error("optimizer-location-required");
       const [origin, destination] = await Promise.all([
-        originPoint.value ??
-          geocoder.geocode(originQuery.value.trim(), signal).then((points) => matchingAddress(originQuery.value.trim(), points)),
-        destinationPoint.value ?? resolveDestination(signal),
+        originPoint.value ?? (resolveOriginAsStation
+          ? resolveDestination(originText, signal)
+          : geocoder.geocode(originText, signal).then((points) => matchingAddress(originText, points))),
+        destinationPoint.value ?? resolveDestination(destinationText, signal),
       ]);
       signal.throwIfAborted();
       if (!origin || !destination) throw new Error("optimizer-location-unresolved");
@@ -161,7 +188,7 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
       errorPhase.value = "journeys";
       if (!simulationTime.value) start = now.value = Date.now();
       const next = await provider.analyze({
-        config,
+        config: corridor.value,
         origin,
         destination,
         settings: { ...settings.value },
@@ -208,6 +235,7 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
     destinationQuery,
     originPoint,
     destinationPoint,
+    reversed,
     settings,
     result,
     status,
@@ -218,6 +246,7 @@ export function useLineOptimizer(config: LineOptimizerConfig) {
     now,
     selectAddress,
     selectPoint,
+    swapEndpoints,
     refresh,
   };
 }

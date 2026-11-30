@@ -14,6 +14,7 @@ import { translate } from "../src/i18n/i18n";
 const mocks = vi.hoisted(() => ({
   refresh: vi.fn(),
   selectAddress: vi.fn(),
+  swapEndpoints: vi.fn(),
   winner: undefined as LineOptimizerCandidate | undefined,
 }));
 vi.mock("../src/features/line-optimizer/useLineOptimizer", () => ({
@@ -22,6 +23,7 @@ vi.mock("../src/features/line-optimizer/useLineOptimizer", () => ({
     destinationQuery: ref("Châtelet les Halles"),
     originPoint: ref(),
     destinationPoint: ref(),
+    reversed: ref(false),
     settings: ref({ ...DEFAULT_OPTIMIZER_SETTINGS }),
     result: ref(),
     status: ref("idle"),
@@ -32,6 +34,7 @@ vi.mock("../src/features/line-optimizer/useLineOptimizer", () => ({
     now: ref(Date.now()),
     refresh: mocks.refresh,
     selectAddress: mocks.selectAddress,
+    swapEndpoints: mocks.swapEndpoints,
   }),
 }));
 vi.mock("../src/i18n", () => ({
@@ -49,6 +52,25 @@ afterEach(() => {
   mocks.winner = undefined;
 });
 describe("standalone optimizer page", () => {
+  it("puts the swap control between the departure and destination inputs", async () => {
+    const wrapper = mount(LineOptimizerPage, {
+      props: { config: resolveLineOptimizerConfig("tram", "T10")!, allowEndpointSwap: true },
+      global: { stubs: { AdressBook: true } },
+    });
+    const swap = wrapper.get('button[aria-label="Inverser le départ et la destination"]');
+    const addressControls = wrapper.findAll("#optimizer-origin, .line-optimizer__swap, #optimizer-destination");
+    expect(addressControls.map(({ element }) => element)).toEqual([
+      wrapper.get("#optimizer-origin").element,
+      swap.element,
+      wrapper.get("#optimizer-destination").element,
+    ]);
+    expect(swap.attributes("type")).toBe("button");
+    await swap.trigger("click");
+    expect(mocks.swapEndpoints).toHaveBeenCalledOnce();
+    expect(mocks.refresh).not.toHaveBeenCalled();
+    wrapper.unmount();
+  });
+
   it.each([0, 120])(
     "renders separate T10 platform steps with %i seconds waiting",
     (waitSeconds) => {

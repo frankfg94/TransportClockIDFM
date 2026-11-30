@@ -62,6 +62,30 @@ afterEach(() => {
 });
 
 describe("optimizer origin and request lifecycle", () => {
+  it("swaps the selected points and recalculates with walking time for the new origin", async () => {
+    wrapper = makePage();
+    await flushPromises();
+    const origin = optimizer.originPoint.value;
+    const destination = optimizer.destinationPoint.value;
+    expect(origin).toBeDefined();
+    expect(destination).toBeDefined();
+
+    optimizer.swapEndpoints();
+    await flushPromises();
+
+    expect(optimizer.originQuery.value).toBe(config.defaultDestination);
+    expect(optimizer.destinationQuery.value).toBe(config.defaultOrigin);
+    expect(mocks.analyze).toHaveBeenCalledTimes(2);
+    expect(mocks.analyze.mock.lastCall?.[0]).toMatchObject({
+      origin: destination,
+      destination: origin,
+      config: { mode: "RER", lineCode: "B", connectingMode: "TRAM", connectingLineCode: "T10" },
+      settings: { walkSeconds: undefined },
+    });
+    expect(mocks.geocode).toHaveBeenCalledOnce();
+    expect(mocks.station).toHaveBeenCalledOnce();
+  });
+
   it("keeps the configured default origin even when a primary Home address exists", async () => {
     mocks.home = {
       id: "home",

@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import { computed, reactive, watch } from "vue";
+import { computed, reactive, ref, shallowRef, watch } from "vue";
 import { useI18n, type TranslationKey } from "../../../i18n";
 import { NATURE_IN_CITY_URL, type GreenMapReference } from "../../../../shared/natureInCity";
 import type { TransportMapNetwork } from "../../transport-map/contracts/network";
-import { NEARBY_PLACE_GROUPS, type NearbyPlaceGroupId } from "../nearbyPlacePresentation";
+import { GLOBAL_MAP_MODE_ORDER, type GlobalMapLine, type GlobalMapMode, type GlobalMapPath } from "../../transport-map/contracts/manifest";
+import LineIconBadge from "../../../components/LineIconBadge.vue";
+import { createLinePresentation, transitFamilyToMode } from "../../../services/linePresentation";
+import { boundsForGeometries, createVerdictPdfTransitFeatures, transportLineCode } from "../verdictPdfMaps";
+import { nearbyPlaceDisplayName, nearbyPlaceMarkerIconId, NEARBY_PLACE_GROUPS, type NearbyPlaceGroupId } from "../nearbyPlacePresentation";
 import {
   aggregateComparisonScopeTransport,
   aggregateComparisonTransport,
   perSquareKilometer,
   type ComparisonMeasure,
   type ComparisonPlaceAggregation,
+  type CityPlaceInventory,
   type ComparisonPlaceCounts,
   type ComparisonTheme,
   type EconomyGroup,
@@ -23,6 +28,7 @@ const props = defineProps<{
   origin?: { lat: number; lon: number; code?: string };
   geography: NeighborhoodComparisonGeography;
   places?: ComparisonPlaceAggregation;
+  economicPlaces?: CityPlaceInventory["economicPlacesByNeighborhood"];
   placesDate?: string;
   placesStatus: "loading" | "ready" | "error";
   green?: Readonly<Record<string, ComparisonGreen>>;
@@ -33,9 +39,41 @@ const props = defineProps<{
   transportReady: boolean;
   transportError?: boolean;
   transportDate?: { generatedAt: string; gtfs?: string };
+  loadRailPaths?: (lineId: string) => Promise<GlobalMapPath[]>;
 }>();
 
 const { t, n, d } = useI18n();
+const mapShare = ref(50);
+let splitDrag: { id: number; startX: number; startShare: number; width: number } | undefined;
+
+function setMapShare(value: number) {
+  mapShare.value = Math.max(50, Math.min(75, Math.round(value)));
+}
+
+function beginSplitDrag(event: PointerEvent) {
+  const handle = event.currentTarget as HTMLElement;
+  const width = handle.parentElement?.clientWidth ?? 0;
+  if (event.button !== 0 || !width || splitDrag) return;
+  handle.setPointerCapture(event.pointerId);
+  splitDrag = { id: event.pointerId, startX: event.clientX, startShare: mapShare.value, width };
+}
+
+function moveSplitDrag(event: PointerEvent) {
+  if (splitDrag?.id !== event.pointerId) return;
+  setMapShare(splitDrag.startShare + 100 * (event.clientX - splitDrag.startX) / splitDrag.width);
+}
+
+function endSplitDrag(event: PointerEvent) {
+  if (splitDrag?.id === event.pointerId) splitDrag = undefined;
+}
+
+function resizeSplitWithKeyboard(event: KeyboardEvent) {
+  const values: Partial<Record<string, number>> = { ArrowLeft: mapShare.value - 5, ArrowRight: mapShare.value + 5, Home: 50, End: 75 };
+  const next = values[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  setMapShare(next);
+}
 const themes: ComparisonTheme[] = ["commerce", "economic", "green", "transport"];
 const themeKeys: Record<ComparisonTheme, TranslationKey> = {
   commerce: "nearbyStations.comparison.commerce",
@@ -64,6 +102,10 @@ const measures = reactive<Record<ComparisonTheme, ComparisonMeasure>>({
   commerce: "count", economic: "count", green: "canopy", transport: "lines",
 });
 const categoryFilters = reactive<Record<"commerce" | "economic", string>>({ commerce: "all", economic: "all" });
+const economicMapPoints = computed(() => [...props.economicPlaces ?? []].flatMap(([code, activities]) =>
+  activities.filter(({ group }) => categoryFilters.economic === "all" || group === categoryFilters.economic)
+    .map(({ place }) => ({ code, id: `${code}:${place.id}`, name: nearbyPlaceDisplayName(place, key => t(key)),
+      lon: place.lon, lat: place.lat, category: place.category, icon: nearbyPlaceMarkerIconId(place) }))));
 const selectedCodes = reactive<Record<ComparisonTheme, string | undefined>>({ commerce: undefined, economic: undefined, green: undefined, transport: undefined });
 const pages = reactive<Record<ComparisonTheme, number>>({ commerce: 0, economic: 0, green: 0, transport: 0 });
 const greenMeasureTouched = { value: false };
@@ -80,6 +122,69 @@ const neighborhoods = computed(() => props.geography.neighborhoods.map(item => (
 })));
 const transport = computed(() => props.network && props.transportReady && !props.transportError
   ? aggregateComparisonTransport(neighborhoods.value, props.network) : undefined);
+const modeKeys = {
+  BUS: "bus", METRO: "metro", RER: "rer", TRAIN: "train", TRANSILIEN: "transilien",
+  TRAM: "tram", CABLE: "cable", NOCTILIEN: "noctilien",
+} as const;
+function transportModeLabel(mode: GlobalMapMode): string {
+  return mode === "BIKE" ? t("nearbyStations.comparison.transportBike") : t(`nearbyStations.modes.${modeKeys[mode]}`);
+}
+const transportBadges = computed(() => new Map(neighborhoods.value.map(item => {
+  const counts = transport.value?.get(item.id)?.modes;
+  return [item.id, GLOBAL_MAP_MODE_ORDER.flatMap(mode => {
+    const count = counts?.[mode] ?? 0;
+    return count > 0 ? [{ mode, count, label: transportModeLabel(mode) }] : [];
+  })] as const;
+})));
+const transportSelection = computed(() => neighborhoods.value.find(item => item.codeIris === selectedCodes.transport));
+const railModes = new Set<GlobalMapMode>(["METRO", "RER", "TRAIN", "TRANSILIEN", "TRAM", "CABLE"]);
+const railIds = computed(() => [...new Set([...transport.value?.values() ?? []].flatMap(item => item.lineIds))]
+  .filter(id => { const line = props.network?.linesById.get(id); return line && railModes.has(line.mode); }).sort());
+const detailedRail = shallowRef<readonly GlobalMapPath[]>([]);
+watch([() => props.network, () => props.loadRailPaths, () => railIds.value.join("|")], ([, load], _, onCleanup) => {
+  let active = true;
+  onCleanup(() => { active = false; });
+  detailedRail.value = [];
+  if (!load) return;
+  for (const id of railIds.value) {
+    void load(id).then(paths => {
+      if (active && paths.length) detailedRail.value = [...detailedRail.value, ...paths];
+    }).catch(() => { /* Keep the GTFS trace from the regional pack when available. */ });
+  }
+}, { immediate: true });
+const railTraces = computed(() => {
+  const network = props.network;
+  const ids = new Set(railIds.value);
+  const valid = (path: GlobalMapPath) => ids.has(path.lineId)
+    && (path.geometrySource === "gtfs" || path.geometrySource === "mixed") && !path.quality.fallback;
+  const details = detailedRail.value.filter(valid);
+  const detailedIds = new Set(details.map(path => path.lineId));
+  const paths = [...details, ...(network?.regionalPaths ?? []).filter(path => valid(path) && !detailedIds.has(path.lineId))];
+  return createVerdictPdfTransitFeatures(network, paths, boundsForGeometries(neighborhoods.value.map(item => item.geometry)));
+});
+function lineBadge(line: GlobalMapLine) {
+  const family = line.mode === "TRAIN" ? "TRANSILIEN" : line.mode === "BIKE" ? undefined : line.mode;
+  const mode = family ? transitFamilyToMode(family) : undefined;
+  const code = transportLineCode(line);
+  const label = /^(?:line:|(?:IDFM:)?C\d{5}$)/iu.test(code) ? transportModeLabel(line.mode) : code;
+  const ref = line.sourceLineId ?? line.id;
+  const presentation = createLinePresentation({
+    id: line.id, ref, family, mode, code: label, shortName: label, color: line.color, textColor: line.textColor,
+  });
+  return { ...presentation, iconUrl: presentation.iconUrl ?? line.pictogram ?? undefined,
+    label, shortName: label, family, mode, id: line.id, ref };
+}
+const selectedTransportLines = computed(() => {
+  const id = transportSelection.value?.id;
+  const lines = (id ? transport.value?.get(id)?.lineIds : []) ?? [];
+  return GLOBAL_MAP_MODE_ORDER.flatMap(mode => {
+    const entries = lines.flatMap(lineId => {
+      const line = props.network?.linesById.get(lineId);
+      return line?.mode === mode ? [line] : [];
+    }).sort((a, b) => transportLineCode(a).localeCompare(transportLineCode(b), undefined, { numeric: true }));
+    return entries.length ? [{ mode, label: transportModeLabel(mode), entries }] : [];
+  });
+});
 const scopeItems = computed(() => neighborhoods.value.filter(item => item.codeIris !== props.geography.selectedCode));
 const scopeArea = computed(() => scopeItems.value.reduce((sum, item) => sum + item.areaM2, 0));
 const scopeGreen = computed(() => summarizeComparisonGreen(scopeItems.value.map(item => item.green)));
@@ -280,7 +385,6 @@ const greenMetric = computed(() => {
       <p v-if="theme === 'transport' && !transport" class="rest-comparison__state" role="status">{{ t(transportError ? 'nearbyStations.comparison.transportError' : 'nearbyStations.comparison.transportLoading') }}</p>
       <p v-if="theme === 'transport' && transportDate" class="rest-comparison__source">{{ t('nearbyStations.comparison.transportDate', { date: date(transportDate.generatedAt), version: transportDate.gtfs ?? t('nearbyStations.comparison.unavailable') }) }}</p>
       <p v-if="theme === 'transport'" class="rest-comparison__source">{{ t('nearbyStations.comparison.transportMethod') }}</p>
-
       <div v-if="theme === 'commerce' || theme === 'economic'" class="rest-comparison__filter-row">
         <label class="rest-comparison__filter">
           {{ t('nearbyStations.comparison.categoryFilter') }}
@@ -291,7 +395,10 @@ const greenMetric = computed(() => {
         </label>
       </div>
 
-      <div class="rest-comparison__layout" :class="{ 'rest-comparison__layout--green': theme === 'green' }">
+      <div class="rest-comparison__layout" :class="{ 'rest-comparison__layout--green': theme === 'green',
+        'rest-comparison__layout--transport': theme === 'transport' && transport,
+        'rest-comparison__layout--economic': theme === 'economic' && economicPlaces }"
+        :style="theme === 'transport' && transport ? { '--map-share': `${mapShare}%` } : undefined">
         <div v-if="theme === 'green'" class="rest-comparison__map-column">
           <div class="rest-comparison__map-actions">
             <NuxtLink v-if="greenFocusUrl" class="rest-comparison__focus-link" :to="greenFocusUrl" data-testid="open-green-focus">{{ t('nearbyStations.comparison.openGreenMap') }}</NuxtLink>
@@ -300,7 +407,37 @@ const greenMetric = computed(() => {
           <ComparisonMap :key="`${geography.commune.code}-green`" :neighborhoods="neighborhoods" :selected-code="selectedCodes.green"
             :metric="greenMetric" @select="selectedCodes.green = $event" />
         </div>
+        <div v-if="theme === 'economic' && economicPlaces" class="rest-comparison__map-column rest-comparison__economic-map">
+          <ComparisonMap :key="`${geography.commune.code}-economic`" :neighborhoods="neighborhoods"
+            :selected-code="selectedCodes.economic" :place-points="economicMapPoints" @select="selectedCodes.economic = $event" />
+        </div>
+        <template v-if="theme === 'transport' && transport">
+          <div class="rest-comparison__map-column rest-comparison__transport-map">
+            <p class="rest-comparison__source">{{ t('nearbyStations.comparison.transportMapHint') }}</p>
+            <ComparisonMap :key="`${geography.commune.code}-transport`" :neighborhoods="neighborhoods"
+              :selected-code="selectedCodes.transport" :transport-badges="transportBadges" :rail-traces="railTraces"
+              @select="selectedCodes.transport = $event" />
+          </div>
+          <div class="rest-comparison__splitter" role="separator" tabindex="0" aria-orientation="vertical"
+            :aria-label="t('common.actions.resizePanel')" :aria-valuenow="mapShare" aria-valuemin="50" aria-valuemax="75"
+            @pointerdown="beginSplitDrag" @pointermove="moveSplitDrag" @pointerup="endSplitDrag"
+            @pointercancel="endSplitDrag" @lostpointercapture="endSplitDrag" @keydown="resizeSplitWithKeyboard">
+            <span aria-hidden="true" />
+          </div>
+        </template>
         <div class="rest-comparison__ranking">
+          <section v-if="theme === 'transport' && transport && transportSelection" class="rest-comparison__transport-details" aria-live="polite">
+            <h3>{{ transportSelection.name }}</h3>
+            <p v-if="!selectedTransportLines.length">{{ t('nearbyStations.comparison.transportNoLines') }}</p>
+            <div v-for="group in selectedTransportLines" :key="group.mode" class="rest-comparison__transport-mode">
+              <strong>{{ group.label }} · {{ n(group.entries.length) }}</strong>
+              <ul>
+                <li v-for="line in group.entries" :key="line.id">
+                  <LineIconBadge :line="lineBadge(line)" compact fallback-until-loaded />
+                </li>
+              </ul>
+            </div>
+          </section>
           <p class="rest-comparison__ranking-title">{{ t('nearbyStations.comparison.ranking', { measure: t(measureKeys[measures[theme]]) }) }}</p>
           <div class="rest-comparison__bars">
             <button v-for="row in visibleRows(theme)" :key="row.item.codeIris" type="button" class="rest-comparison__bar"
@@ -341,7 +478,21 @@ const greenMetric = computed(() => {
 .rest-comparison__filter-row { display: flex; gap: 10px; }
 .rest-comparison__layout { display: grid; min-width: 0; gap: 12px; }
 .rest-comparison__layout--green { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.rest-comparison__layout--economic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+.rest-comparison__economic-map { align-content: start; padding-inline-end: 12px; }
+.rest-comparison__layout--economic > .rest-comparison__ranking { align-content: start; padding-inline-start: 12px; border-inline-start: 1px solid var(--border); }
+.rest-comparison__layout--transport { grid-template-columns: minmax(0, calc(var(--map-share) - 10px)) 20px minmax(0, 1fr); gap: 0; }
+.rest-comparison__layout--transport > .rest-comparison__ranking, .rest-comparison__transport-map { align-content: start; }
+.rest-comparison__splitter { position: relative; display: grid; place-items: center; cursor: col-resize; touch-action: none; user-select: none; }
+.rest-comparison__splitter::before { position: absolute; inset-block: 0; width: 1px; background: var(--border); content: ""; }
+.rest-comparison__splitter span { position: relative; width: 5px; height: 42px; border-radius: 999px; background: var(--muted); }
+.rest-comparison__splitter:hover span, .rest-comparison__splitter:focus-visible span { background: var(--idfm-blue); }
 .rest-comparison__map-column, .rest-comparison__ranking { display: grid; gap: 8px; min-width: 0; }
+.rest-comparison__transport-details { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.rest-comparison__transport-details h3, .rest-comparison__transport-details p { margin: 0; }
+.rest-comparison__transport-mode { display: grid; gap: 5px; font-size: .85rem; }
+.rest-comparison__transport-mode ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.rest-comparison__transport-mode li { display: flex; align-items: center; gap: 5px; padding: 2px 5px; border: 1px solid var(--border); border-radius: 6px; }
 .rest-comparison__map-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rest-comparison__focus-link { justify-self: start; padding: 8px 12px; border: 1px solid #23724d; border-radius: 9px; background: #edf8f1; color: #125333; font-weight: 700; text-decoration: none; }
 .rest-comparison__focus-link:hover { background: #d9f0e1; }
@@ -365,7 +516,11 @@ const greenMetric = computed(() => {
 .rest-comparison__state, .rest-comparison__partial { padding: 8px 10px; border-left: 3px solid #a87116; background: #fff8e8; color: #684707; }
 @media (max-width: 760px) {
   .rest-comparison__heading { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .rest-comparison__layout--green { grid-template-columns: minmax(0, 1fr); }
+  .rest-comparison__layout--green, .rest-comparison__layout--transport, .rest-comparison__layout--economic { grid-template-columns: minmax(0, 1fr); }
+  .rest-comparison__economic-map { padding-inline-end: 0; }
+  .rest-comparison__layout--economic > .rest-comparison__ranking { padding: 12px 0 0; margin-block-start: 12px; border-inline-start: 0; border-block-start: 1px solid var(--border); }
+  .rest-comparison__splitter { display: none; }
+  .rest-comparison__transport-map { border-block-end: 1px solid var(--border); padding-block-end: 12px; margin-block-end: 12px; }
   .rest-comparison__section { padding-block: 17px 19px; }
 }
 </style>

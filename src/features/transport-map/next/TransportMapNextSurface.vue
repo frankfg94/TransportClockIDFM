@@ -66,6 +66,7 @@ import {
 } from "./nextMapConfig";
 import { firstSymbolLayerId, MapLibreDeckOverlayPresenter } from "./deckMapPresenter";
 import { DeckShaderPreparation } from "./deckShaderPreparation";
+import { installDeckMapLibreCompatibility } from "./deckMapLibreCompatibility";
 import { cameraStateToMapLibreView } from "./nextMapCamera";
 import { addMapPresentationLayers, imageryId, buildingsId } from "./mapPresentationStyle";
 import { screenToLonLat, visibleWorldBounds, worldToLonLat } from "../geo/coordinateKernel";
@@ -531,11 +532,6 @@ defineExpose({
   clearRealEstatePurchasePointHover,
 });
 
-type MapLibreDeckCompatibility = MapLibreMap & {
-  painter?: { transform?: unknown };
-  transform?: unknown;
-};
-
 const FALLBACK_VECTOR_SURFACE_STYLE = {
   version: 8,
   sources: {},
@@ -594,23 +590,6 @@ function onStyleData(): void {
   syncRealEstateLayerOrder();
   presenter?.refresh();
   applyMapLocale();
-}
-
-/**
- * @deck.gl/mapbox reads the Mapbox-compatible `map.transform` field from its
- * interleaved custom-layer callback. MapLibre 6 keeps the same transform on
- * its painter instead. Expose a getter only on the local MapLibre instance so
- * Deck can keep the shared WebGL2 context without changing MapLibre's normal
- * camera, tile-cache, or rendering defaults.
- */
-function installDeckMapLibreCompatibility(activeMap: MapLibreMap): void {
-  const compatibleMap = activeMap as MapLibreDeckCompatibility;
-  if (compatibleMap.transform || !compatibleMap.painter?.transform) return;
-  Object.defineProperty(compatibleMap, "transform", {
-    configurable: true,
-    enumerable: false,
-    get: () => compatibleMap.painter?.transform,
-  });
 }
 
 function onMapLoad(): void {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from "vue";
-import { BookUser, Clock3, Footprints, House, RefreshCw, TramFront } from "lucide-vue-next";
+import { ArrowLeftRight, BookUser, Clock3, Footprints, House, RefreshCw, TramFront } from "lucide-vue-next";
 import LineIconBadge from "../../components/LineIconBadge.vue";
 import PlaceAutocompleteInput from "../transport-map/search/PlaceAutocompleteInput.vue";
 import AdressBook from "../address-book/AdressBook.vue";
@@ -17,7 +17,7 @@ const GlobalTransportPlanTravel = defineAsyncComponent(
   () => import("../line-map/GlobalTransportPlanTravel.vue"),
 );
 
-const props = defineProps<{ config: LineOptimizerConfig; title?: string }>();
+const props = defineProps<{ config: LineOptimizerConfig; title?: string; allowEndpointSwap?: boolean }>();
 const { t, d, n } = useI18n();
 const optimizer = useLineOptimizer(props.config);
 const {
@@ -25,6 +25,7 @@ const {
   destinationQuery,
   originPoint,
   destinationPoint,
+  reversed,
   settings,
   result,
   status,
@@ -34,6 +35,7 @@ const {
   winner,
   now,
 } = optimizer;
+const genericConnectionLabels = computed(() => props.config.destinationOptimizer || reversed.value);
 const addressSide = ref<"origin" | "destination">();
 const useProviderWalk = computed({
   get: () => settings.value.walkSeconds === undefined,
@@ -117,7 +119,7 @@ const remaining = computed(() =>
       <h1>{{ title || (config.destinationOptimizer ? t("lineOptimizer.velizyTitle") : t("lineOptimizer.title", { line: config.lineCode })) }}</h1>
       <p>
         {{
-          config.destinationOptimizer ? t(title ? "lineOptimizer.customDescription" : "lineOptimizer.velizyDescription") : t("lineOptimizer.description", {
+          config.destinationOptimizer ? t(title ? "lineOptimizer.customDescription" : "lineOptimizer.velizyDescription") : t(reversed ? "lineOptimizer.reverseDescription" : "lineOptimizer.description", {
             line: config.lineCode,
             connection: config.connectingLineCode,
             station: config.transferName,
@@ -127,7 +129,7 @@ const remaining = computed(() =>
     </header>
 
     <form class="line-optimizer__form" @submit.prevent="optimizer.refresh()">
-      <div class="line-optimizer__addresses">
+      <div class="line-optimizer__addresses" :class="{ 'line-optimizer__addresses--swap': allowEndpointSwap }">
         <div class="line-optimizer__field">
           <label for="optimizer-origin">{{ t("lineOptimizer.origin") }}</label>
           <div class="line-optimizer__address-control">
@@ -146,6 +148,16 @@ const remaining = computed(() =>
           </div>
           <small v-if="originPoint?.label">{{ originPoint.label }}</small>
         </div>
+        <button
+          v-if="allowEndpointSwap"
+          class="line-optimizer__swap"
+          type="button"
+          :aria-label="t('lineOptimizer.swapEndpoints')"
+          :title="t('lineOptimizer.swapEndpoints')"
+          @click="optimizer.swapEndpoints()"
+        >
+          <ArrowLeftRight :size="20" aria-hidden="true" />
+        </button>
         <div class="line-optimizer__field">
           <label for="optimizer-destination">{{ t("lineOptimizer.destination") }}</label>
           <div class="line-optimizer__address-control">
@@ -183,7 +195,7 @@ const remaining = computed(() =>
             :required="!useProviderWalk"
         /></label>
         <label
-          >{{ t(config.destinationOptimizer ? "lineOptimizer.genericTransfer" : "lineOptimizer.transferSeconds")
+          >{{ t(genericConnectionLabels ? "lineOptimizer.genericTransfer" : "lineOptimizer.transferSeconds")
           }}<input
             v-model.number="settings.transferSeconds"
             type="number"
@@ -194,7 +206,7 @@ const remaining = computed(() =>
             :required="!useProviderTransfer"
         /></label>
         <label
-          >{{ t(config.destinationOptimizer ? "lineOptimizer.genericMargin" : "lineOptimizer.marginSeconds")
+          >{{ t(genericConnectionLabels ? "lineOptimizer.genericMargin" : "lineOptimizer.marginSeconds")
           }}<input
             v-model.number="settings.marginSeconds"
             type="number"
@@ -231,7 +243,7 @@ const remaining = computed(() =>
             t("lineOptimizer.limitConnections")
           }}</label
         >
-        <label v-if="!config.destinationOptimizer"
+        <label v-if="!genericConnectionLabels"
           ><input v-model="settings.preferSemiDirect" type="checkbox" />{{
             t("lineOptimizer.preferSemiDirect")
           }}</label
@@ -244,7 +256,7 @@ const remaining = computed(() =>
             >{{ t("lineOptimizer.arrivalDelay")
             }}<input v-model.number="arrivalDelayMinutes" type="number" min="0" max="60" required
           /></label>
-          <label v-if="!config.destinationOptimizer"
+          <label v-if="!genericConnectionLabels"
             >{{ t("lineOptimizer.semiDirectTolerance")
             }}<input
               v-model.number="settings.semiDirectWaitToleranceSeconds"
@@ -287,7 +299,7 @@ const remaining = computed(() =>
         }}
       </p>
       <p v-else-if="status === 'empty' || (result && !winner)">
-        {{ config.destinationOptimizer ? t("lineOptimizer.genericEmpty") : t("lineOptimizer.empty", { line: config.lineCode, station: config.transferName }) }}
+        {{ genericConnectionLabels ? t("lineOptimizer.genericEmpty") : t("lineOptimizer.empty", { line: config.lineCode, station: config.transferName }) }}
       </p>
       <p v-else-if="status === 'idle'">{{ t("lineOptimizer.idle") }}</p>
     </div>
@@ -302,7 +314,7 @@ const remaining = computed(() =>
         <span>{{ t("lineOptimizer.recommendation") }}</span
         ><span class="line-optimizer__wait"
           ><Clock3 :size="16" aria-hidden="true" />{{
-            t(config.destinationOptimizer ? "lineOptimizer.genericWait" : "lineOptimizer.waitAtRer", { duration: duration(winner.waitSeconds) })
+            t(genericConnectionLabels ? "lineOptimizer.genericWait" : "lineOptimizer.waitAtRer", { duration: duration(winner.waitSeconds) })
           }}</span
         >
       </div>
@@ -314,7 +326,7 @@ const remaining = computed(() =>
         <div>
           <span>{{ t("lineOptimizer.totalWaiting") }}</span
           ><OptimizerAnimatedValue :value="duration(winner.totalWaitSeconds)" :itinerary="itineraryIdentity" /><small>{{
-            t(config.destinationOptimizer ? "lineOptimizer.genericBreakdown" : "lineOptimizer.waitingBreakdown", { duration: duration(winner.waitSeconds) })
+            t(genericConnectionLabels ? "lineOptimizer.genericBreakdown" : "lineOptimizer.waitingBreakdown", { duration: duration(winner.waitSeconds) })
           }}</small>
         </div>
       </div>
@@ -465,7 +477,7 @@ const remaining = computed(() =>
         {{ t("lineOptimizer.personalTiming") }}
       </p>
       <details v-if="winner.train.stopNames?.length" class="line-optimizer__stops">
-        <summary>{{ t(config.destinationOptimizer ? "lineOptimizer.genericStops" : "lineOptimizer.stops") }}</summary>
+        <summary>{{ t(genericConnectionLabels ? "lineOptimizer.genericStops" : "lineOptimizer.stops") }}</summary>
         <p>{{ winner.train.stopNames.join(" → ") }}</p>
       </details>
       <p class="line-optimizer__evidence">
@@ -484,9 +496,9 @@ const remaining = computed(() =>
           <thead>
             <tr>
               <th>{{ t("lineOptimizer.home") }}</th>
-              <th>{{ config.destinationOptimizer ? t("lineOptimizer.genericFirst") : config.lineCode }}</th>
-              <th>{{ config.destinationOptimizer ? t("lineOptimizer.genericNext") : t("lineOptimizer.rer", { line: config.connectingLineCode }) }}</th>
-              <th>{{ t(config.destinationOptimizer ? "lineOptimizer.genericWaitColumn" : "lineOptimizer.wait") }}</th>
+              <th>{{ config.destinationOptimizer ? t("lineOptimizer.genericFirst") : reversed ? t("lineOptimizer.rer", { line: config.connectingLineCode }) : config.lineCode }}</th>
+              <th>{{ config.destinationOptimizer ? t("lineOptimizer.genericNext") : reversed ? config.lineCode : t("lineOptimizer.rer", { line: config.connectingLineCode }) }}</th>
+              <th>{{ t(genericConnectionLabels ? "lineOptimizer.genericWaitColumn" : "lineOptimizer.wait") }}</th>
               <th>{{ t("lineOptimizer.arrivalColumn") }}</th>
               <th>{{ t("lineOptimizer.service") }}</th>
             </tr>
@@ -510,7 +522,7 @@ const remaining = computed(() =>
           t("lineOptimizer.updated", { time: clock(result.analyzedAt), count: result.courseCount })
         }}
       </p>
-      <p>{{ t(config.destinationOptimizer ? (settings.minimizeBusTransfers ? "lineOptimizer.genericMethodMinBus" : "lineOptimizer.genericMethod") : "lineOptimizer.method") }}</p>
+      <p>{{ t(config.destinationOptimizer ? (settings.minimizeBusTransfers ? "lineOptimizer.genericMethodMinBus" : "lineOptimizer.genericMethod") : reversed ? "lineOptimizer.reverseMethod" : "lineOptimizer.method") }}</p>
       <p v-if="config.destinationOptimizer && settings.limitConnections">{{ t("lineOptimizer.limitConnectionsMethod") }}</p>
       <p>{{ t(simulationTime ? "lineOptimizer.simulationActive" : "lineOptimizer.autoRefresh") }}</p>
     </footer>
@@ -569,6 +581,14 @@ small {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
+}
+.line-optimizer__addresses--swap {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.line-optimizer__swap {
+  align-self: start;
+  margin-top: 1lh;
+  font-size: 0.95rem;
 }
 .line-optimizer__field {
   min-width: 0;
@@ -813,6 +833,13 @@ td {
 @media (max-width: 600px) {
   .line-optimizer__addresses {
     grid-template-columns: 1fr;
+  }
+  .line-optimizer__swap {
+    justify-self: end;
+    margin-top: 0;
+  }
+  .line-optimizer__swap svg {
+    transform: rotate(90deg);
   }
   .line-optimizer__parameters {
     grid-template-columns: 1fr 1fr;

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useCityEconomicActivity } from "./neighborhood-comparison/useCityEconomicActivity";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useSlots, watch } from "vue";
 import { Activity, BarChart3, BusFront, Check, ChevronRight, Download, Ear, EllipsisVertical, Euro, ExternalLink, Footprints, Gauge, Layers, LoaderCircle, Map as MapIcon, MapPin, Maximize2, Minimize2, Minus, Navigation, Plus, Radar, Route, Satellite, Store, TrainFront, TramFront, Wind, ZoomIn, ZoomOut, X } from "lucide-vue-next";
 import DraggableBottomSheet from "../../components/DraggableBottomSheet.vue";
@@ -1471,24 +1472,8 @@ const cityViewComparisonCityOptions = computed<readonly NearbyCityComparisonCity
   statistics: cityViewAirNoiseCommunes.value,
   departmentNames: irisDataset.value?.departmentNames,
 }));
-// Geometry membership is independent of the selected activity. Reject by
-// bounding box before the exact polygon test and reuse membership on toggles.
-const cityPlacesByNeighborhood = computed(() => {
-  const neighborhoods = cityViewNeighborhoods.value.map((item) => ({ item, bounds: boundsForIrisGeometry(item.geometry) }));
-  const groups = new Map<string, NearbyPlace[]>();
-  for (const place of props.cityViewPlaces ?? []) {
-    const point = lonLatToWorld(place);
-    const match = neighborhoods.find(({ item, bounds }) =>
-      point.x >= bounds.minX && point.x <= bounds.maxX && point.y >= bounds.minY && point.y <= bounds.maxY
-      && pointInIrisGeometry(place, item.geometry));
-    if (!match) continue;
-    const code = match.item.codeIris;
-    const group = groups.get(code);
-    if (group) group.push(place);
-    else groups.set(code, [place]);
-  }
-  return groups;
-});
+const { inventory: cityPlaceInventory } = useCityEconomicActivity(() => cityViewNeighborhoods.value, () => props.cityViewPlaces ?? []);
+const cityPlacesByNeighborhood = computed(() => cityPlaceInventory.value.placesByNeighborhood);
 const cityActivityCounts = computed(() => {
   const counts: Record<string, number> = {};
   const totals: Record<string, number> = {};
@@ -1496,7 +1481,8 @@ const cityActivityCounts = computed(() => {
   if (!cityViewEnabled.value || !activity) return { counts, totals, cityTotal: undefined };
   for (const [code, places] of cityPlacesByNeighborhood.value) {
     totals[code] = places.length;
-    counts[code] = places.filter((place) => isNearbyPlaceActivity(place, activity)).length;
+    counts[code] = activity === "economic" ? cityPlaceInventory.value.counts[code]?.economic ?? 0
+      : places.filter((place) => isNearbyPlaceActivity(place, activity)).length;
   }
   const cityTotal = Object.values(counts).reduce((sum, count) => sum + count, 0);
   return { counts, totals, cityTotal };

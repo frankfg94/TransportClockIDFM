@@ -17,6 +17,7 @@ const config = computed(() =>
     v-if="config"
     :key="`${config.transportType}:${config.lineCode}`"
     :config="config"
+    allow-endpoint-swap
   />
   <main v-else class="optimizer-unsupported">
     <h1>{{ t("lineOptimizer.unsupported") }}</h1>

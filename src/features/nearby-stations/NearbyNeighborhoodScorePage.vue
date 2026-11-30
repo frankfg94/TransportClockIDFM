@@ -1224,6 +1224,7 @@ function selectWalkingPlaces(places: readonly NearbyPlace[]): NearbyPlace[] {
     </div>
     <div v-if="initialOrigin" id="verdict-scope-panel" role="tabpanel" :aria-labelledby="`verdict-tab-${verdictScope}`" tabindex="0">
       <VerdictScopeComparison :origin="comparisonOrigin" :scope="verdictScope" :network="nearby.transportMapNetwork.value"
+        :load-rail-paths="nearby.loadJourneyDetailPaths"
         :transport-ready="!nearby.isScanning.value && !nearby.error.value" :transport-error="Boolean(nearby.error.value)" @report-state="scopeData = $event" />
     <NearbyNeighborhoodScoreCard
       v-if="verdictScope === 'neighborhood'"

@@ -3,8 +3,9 @@ import { summarizeComparisonGreen } from "./neighborhoodComparisonRules";
 import { computed, defineAsyncComponent, ref, shallowRef, watch } from "vue";
 import { useI18n, type TranslationKey } from "../../../i18n";
 import type { TransportMapNetwork } from "../../transport-map/contracts/network";
-import { aggregateComparisonPlacesAsync, aggregateComparisonScopeTransport, comparisonScope, perSquareKilometer } from "./aggregate";
-import type { ComparisonPlaceAggregation } from "./aggregate";
+import type { GlobalMapPath } from "../../transport-map/contracts/manifest";
+import { aggregateComparisonScopeTransport, comparisonScope, perSquareKilometer, type CityPlaceInventory } from "./aggregate";
+import { useCityEconomicActivity } from "./useCityEconomicActivity";
 import { fetchComparisonGeography, fetchComparisonGreenSnapshot, fetchComparisonPlaces } from "./api";
 import { comparisonOriginKey, type ComparisonGreen, type NeighborhoodComparisonGeography, type VerdictScopeData } from "./types";
 
@@ -14,12 +15,14 @@ const props = defineProps<{
   network?: TransportMapNetwork;
   transportReady: boolean;
   transportError?: boolean;
+  loadRailPaths?: (lineId: string) => Promise<GlobalMapPath[]>;
 }>();
 const emit = defineEmits<{ "report-state": [data: VerdictScopeData] }>();
 const { t, n } = useI18n();
 const RestOfCityComparison = defineAsyncComponent(() => import("./RestOfCityComparison.vue"));
 const geography = shallowRef<NeighborhoodComparisonGeography>();
-const places = shallowRef<ComparisonPlaceAggregation>();
+const places = shallowRef<CityPlaceInventory>();
+const { aggregateAsync } = useCityEconomicActivity();
 const placesDate = shallowRef<string>();
 const green = shallowRef<Record<string, ComparisonGreen>>();
 const greenMap = shallowRef<VerdictScopeData["greenMap"]>();
@@ -47,7 +50,7 @@ watch(() => [props.origin?.lat, props.origin?.lon, props.origin?.code] as const,
     await Promise.allSettled([
       fetchComparisonPlaces(data.commune.code)
         .then(async ({ city, manifest }) => {
-          const value = await aggregateComparisonPlacesAsync(data.neighborhoods, city.places, signal);
+          const value = await aggregateAsync(data.neighborhoods, city.places, signal);
           if (!signal.aborted) {
             places.value = value;
             placesDate.value = manifest.generatedAt;
@@ -131,8 +134,9 @@ const sections = computed<{ title: TranslationKey; details: string[] }[]>(() => 
         </article>
       </div>
       <RestOfCityComparison v-else-if="geography" :origin="origin" :geography="geography" :places="places" :places-date="placesDate" :places-status="placesStatus"
+        :economic-places="places?.economicPlacesByNeighborhood"
         :green="green" :green-status="greenStatus" :green-map="greenMap" :canopy-coverage="canopyCoverage"
-        :network="network" :transport-ready="transportReady" :transport-error="transportError" />
+        :network="network" :transport-ready="transportReady" :transport-error="transportError" :load-rail-paths="loadRailPaths" />
     </template>
   </section>
 </template>

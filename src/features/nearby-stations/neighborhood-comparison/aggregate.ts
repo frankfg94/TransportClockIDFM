@@ -26,8 +26,16 @@ export interface ComparisonPlaceAggregation {
 export type ComparisonTheme = "commerce" | "economic" | "green" | "transport";
 export type ComparisonMeasure = "count" | "density" | "diversity" | "area" | "share" | "canopy" | "lines" | "stations";
 
-function createPlaceAggregator(neighborhoods: readonly ComparisonNeighborhood[]) {
+type PlaceNeighborhood = Pick<ComparisonNeighborhood, "codeIris" | "geometry">;
+export type CityPlaceInventory<T extends CompiledPlaceRecord = CompiledPlaceRecord> = ComparisonPlaceAggregation & {
+  placesByNeighborhood: ReadonlyMap<string, readonly T[]>;
+  economicPlacesByNeighborhood: ReadonlyMap<string, readonly { place: T; group: EconomyGroup }[]>;
+};
+
+function createPlaceAggregator<T extends CompiledPlaceRecord>(neighborhoods: readonly PlaceNeighborhood[]) {
   const counts: Record<string, ComparisonPlaceCounts> = {};
+  const placesByNeighborhood = new Map<string, T[]>();
+  const economicPlacesByNeighborhood = new Map<string, { place: T; group: EconomyGroup }[]>();
   const grid = new Map<string, number[]>();
   const cellSize = .01;
   const key = (x: number, y: number) => `${x}:${y}`;
@@ -46,14 +54,18 @@ function createPlaceAggregator(neighborhoods: readonly ComparisonNeighborhood[])
     }
   });
   let assigned = 0, outside = 0, ambiguous = 0;
-  function add(place: CompiledPlaceRecord): void {
+  function add(place: T): void {
     const matches = (grid.get(key(Math.floor(place.lon / cellSize), Math.floor(place.lat / cellSize))) ?? [])
       .map(index => indexed[index]!)
       .filter(({ neighborhood, box }) => place.lon >= box[0] - 1e-9 && place.lon <= box[2] + 1e-9 && place.lat >= box[1] - 1e-9 && place.lat <= box[3] + 1e-9 && (pointInIrisGeometry(place, neighborhood.geometry) || pointOnBoundary(neighborhood.geometry, place)));
     if (!matches.length) { outside++; return; }
     if (matches.length > 1) { ambiguous++; return; }
     assigned++;
-    const target = counts[matches[0]!.neighborhood.codeIris]!;
+    const code = matches[0]!.neighborhood.codeIris;
+    const places = placesByNeighborhood.get(code) ?? [];
+    places.push(place);
+    placesByNeighborhood.set(code, places);
+    const target = counts[code]!;
     if (isNearbyPlaceCommerce(place)) {
       target.commerce++;
       const group = resolveNearbyPlaceGroupId({ ...place, distanceMeters: 0 } as NearbyPlace);
@@ -63,20 +75,25 @@ function createPlaceAggregator(neighborhoods: readonly ComparisonNeighborhood[])
       target.economic++;
       const group = economyGroup(place);
       target.economyGroups[group] = (target.economyGroups[group] ?? 0) + 1;
+      const activities = economicPlacesByNeighborhood.get(code) ?? [];
+      activities.push({ place, group });
+      economicPlacesByNeighborhood.set(code, activities);
     }
   }
-  return { add, result: (sample: number): ComparisonPlaceAggregation => ({ counts, assigned, outside, ambiguous, sample }) };
+  return { add, result: (sample: number): CityPlaceInventory<T> => ({
+    counts, assigned, outside, ambiguous, sample, placesByNeighborhood, economicPlacesByNeighborhood,
+  }) };
 }
 
 /** Classify each source point once; ambiguous boundary points are excluded. */
-export function aggregateComparisonPlaces(neighborhoods: readonly ComparisonNeighborhood[], places: readonly CompiledPlaceRecord[]): ComparisonPlaceAggregation {
-  const aggregator = createPlaceAggregator(neighborhoods);
+export function aggregateComparisonPlaces<T extends CompiledPlaceRecord>(neighborhoods: readonly PlaceNeighborhood[], places: readonly T[]): CityPlaceInventory<T> {
+  const aggregator = createPlaceAggregator<T>(neighborhoods);
   for (const place of places) aggregator.add(place);
   return aggregator.result(places.length);
 }
 
 /** Yield between batches so large municipal files remain responsive on mobile. */
-export async function aggregateComparisonPlacesAsync(neighborhoods: readonly ComparisonNeighborhood[], places: readonly CompiledPlaceRecord[], signal: AbortSignal): Promise<ComparisonPlaceAggregation> {
+export async function aggregateComparisonPlacesAsync(neighborhoods: readonly PlaceNeighborhood[], places: readonly CompiledPlaceRecord[], signal: AbortSignal): Promise<CityPlaceInventory> {
   signal.throwIfAborted();
   const aggregator = createPlaceAggregator(neighborhoods);
   for (let index = 0; index < places.length; index++) {
