@@ -828,61 +828,93 @@ describe("dashboard presets", () => {
     expect(document.body.querySelector(".fullscreen-station-panel")).toBeFalsy();
   });
 
-  it("pauses home refreshes and refreshes only the fullscreen station every 30 seconds", async () => {
-    vi.useFakeTimers();
-    installDashboardMocks({}, {}, { apiConfigured: true });
-    const { fetchBoardDepartures } = await import("../src/services/idfm");
-    const { default: App } = await import("../src/App.vue");
-    const wrapper = mount(App, { attachTo: document.body });
-    const fetchBoardDeparturesMock = vi.mocked(fetchBoardDepartures);
+  it.each(["dashboard button", "direct URL", "dashboard button during a refresh"])(
+    "refreshes only the fullscreen station every 30 seconds from the %s and refreshes the dashboard on close",
+    async (entry) => {
+      vi.useFakeTimers();
+      const direct = entry === "direct URL";
+      installDashboardMocks(
+        direct ? { place: "home", fullscreen: "t10-les-peintres" } : {},
+        {},
+        { apiConfigured: true },
+      );
+      const { fetchBoardDepartures } = await import("../src/services/idfm");
+      const { default: App } = await import("../src/App.vue");
+      const wrapper = mount(App, { attachTo: document.body });
+      const fetchBoardDeparturesMock = vi.mocked(fetchBoardDepartures);
 
-    await flushPromises();
-    fetchBoardDeparturesMock.mockClear();
+      await flushPromises();
+      if (direct) {
+        expect(fetchBoardDeparturesMock.mock.calls.map(([board]) => board.id)).toEqual(["t10-les-peintres"]);
+      } else {
+        if (entry === "dashboard button during a refresh") {
+          fetchBoardDeparturesMock.mockClear();
+          const fetchDepartures = fetchBoardDeparturesMock.getMockImplementation()!;
+          const releaseRequests: Array<() => void> = [];
+          fetchBoardDeparturesMock.mockImplementation(async (board, options) => {
+            await new Promise<void>((resolve) => releaseRequests.push(resolve));
+            return fetchDepartures(board, options);
+          });
+          await vi.advanceTimersByTimeAsync(30_000);
+          const activeRequests = fetchBoardDeparturesMock.mock.calls.filter(([board]) => board.id !== "t10-les-peintres");
+          expect(activeRequests.length).toBeGreaterThan(0);
 
-    await wrapper.get(".mock-fullscreen").trigger("click");
-    await flushPromises();
-    fetchBoardDeparturesMock.mockClear();
+          await wrapper.get(".mock-fullscreen").trigger("click");
+          expect(activeRequests.every(([, options]) => options?.signal?.aborted)).toBe(true);
+          fetchBoardDeparturesMock.mockClear();
+          fetchBoardDeparturesMock.mockImplementation(fetchDepartures);
+          releaseRequests.forEach((release) => release());
+          await flushPromises();
+          expect(fetchBoardDeparturesMock.mock.calls.every(([board]) => board.id === "t10-les-peintres")).toBe(true);
+        } else {
+          await wrapper.get(".mock-fullscreen").trigger("click");
+          await flushPromises();
+        }
+      }
+      fetchBoardDeparturesMock.mockClear();
 
-    await vi.advanceTimersByTimeAsync(29_999);
-    expect(fetchBoardDeparturesMock).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(29_999);
+      expect(fetchBoardDeparturesMock).not.toHaveBeenCalled();
 
-    await vi.advanceTimersByTimeAsync(1);
-    await flushPromises();
+      await vi.advanceTimersByTimeAsync(1);
+      await flushPromises();
 
-    expect(fetchBoardDeparturesMock).toHaveBeenCalledTimes(1);
-    expect(fetchBoardDeparturesMock.mock.calls[0]?.[0].id).toBe(
-      "t10-les-peintres",
-    );
+      expect(fetchBoardDeparturesMock).toHaveBeenCalledTimes(1);
+      expect(fetchBoardDeparturesMock.mock.calls[0]?.[0].id).toBe(
+        "t10-les-peintres",
+      );
 
-    await vi.advanceTimersByTimeAsync(30_000);
-    await flushPromises();
+      await vi.advanceTimersByTimeAsync(30_000);
+      await flushPromises();
 
-    expect(fetchBoardDeparturesMock).toHaveBeenCalledTimes(2);
-    expect(
-      fetchBoardDeparturesMock.mock.calls.every(
-        ([board]) => board.id === "t10-les-peintres",
-      ),
-    ).toBe(true);
+      expect(fetchBoardDeparturesMock).toHaveBeenCalledTimes(2);
+      expect(
+        fetchBoardDeparturesMock.mock.calls.every(
+          ([board]) => board.id === "t10-les-peintres",
+        ),
+      ).toBe(true);
 
-    const closeButton = Array.from(document.body.querySelectorAll("button")).find(
-      (button) => button.getAttribute("aria-label") === "Fermer le panneau",
-    );
-    closeButton?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-    await flushPromises();
-    fetchBoardDeparturesMock.mockClear();
+      fetchBoardDeparturesMock.mockClear();
+      const closeButton = document.body.querySelector<HTMLButtonElement>('button[aria-label="Fermer le panneau"]');
+      expect(closeButton).toBeTruthy();
+      closeButton!.click();
+      await flushPromises();
+      expect(fetchBoardDeparturesMock.mock.calls.some(([board]) => board.id !== "t10-les-peintres")).toBe(true);
+      fetchBoardDeparturesMock.mockClear();
 
-    await vi.advanceTimersByTimeAsync(30_000);
-    await flushPromises();
+      await vi.advanceTimersByTimeAsync(30_000);
+      await flushPromises();
 
-    expect(fetchBoardDeparturesMock.mock.calls.length).toBeGreaterThan(1);
-    expect(
-      fetchBoardDeparturesMock.mock.calls.some(
-        ([board]) => board.id !== "t10-les-peintres",
-      ),
-    ).toBe(true);
+      expect(fetchBoardDeparturesMock.mock.calls.length).toBeGreaterThan(1);
+      expect(
+        fetchBoardDeparturesMock.mock.calls.some(
+          ([board]) => board.id !== "t10-les-peintres",
+        ),
+      ).toBe(true);
 
-    wrapper.unmount();
-  });
+      wrapper.unmount();
+    },
+  );
 
   it("persists a station before directions resolve and hydrates it in the background", async () => {
     let releaseDirections:

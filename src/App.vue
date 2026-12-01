@@ -271,7 +271,9 @@ const draggableBoards = ref<TransitBoardConfig[]>([]);
 const highlightedBoardId = ref<string>();
 const primApiKeyConfigured = __IDFM_API_KEY_CONFIGURED__;
 let refreshTimer: number | undefined;
-let trafficSummaryRequest = 0;
+let trafficSummaryController: AbortController | undefined;
+let homeRefreshGeneration = 0;
+let dashboardInitialized = false;
 const boardCardElements = new Map<string, HTMLElement>();
 let toastTimer: number | undefined;
 let clockTimer: number | undefined;
@@ -291,6 +293,7 @@ const departureServiceTypeCache = new Map<string, Promise<DepartureServiceDetail
 const runPatternRequest = createNetworkScheduler(3, 10_000);
 const boardEnrichmentVersions = new Map<string, symbol>();
 const boardRefreshPromises = new Map<string, Promise<void>>();
+const boardRefreshControllers = new Map<string, AbortController>();
 const boardDirectionHydrationRequests = new Map<string, number>();
 let nextBoardDirectionHydrationRequest = 0;
 const isFullscreenPanelOpen = computed(() => Boolean(fullscreenPanelBoard.value));
@@ -541,7 +544,7 @@ function syncActivePlaceFromRoute(options?: { refresh: boolean }): void {
   const requestedPlaceId = getRoutePlaceId();
   if (requestedPlaceId === AUTO_DASHBOARD_ID) {
     previousRouteWasAuto = true;
-    stopRefreshTimer();
+    if (!isFullscreenPanelOpen.value) stopRefreshTimer();
     let previous: string | null = null;
     try { previous = sessionStorage.getItem(LAST_MANUAL_PLACE_KEY); } catch { /* Storage is optional. */ }
     activePlaceId.value = resolveTransitPlaceId(presetState, previous ?? activePlaceId.value);
@@ -787,11 +790,10 @@ const trafficReportByLineRef = computed(
   () => new Map(trafficReports.value.map((report) => [report.lineRef, report])),
 );
 const dashboardTrafficBoards = computed(() => {
-  if (isAutoDashboard.value) return [];
   const fullscreenBoard = fullscreenPanelBoard.value;
-  return fullscreenBoard && !visibleBoards.value.some((board) => board.id === fullscreenBoard.id)
-    ? [...visibleBoards.value, fullscreenBoard]
-    : visibleBoards.value;
+  if (fullscreenBoard) return [fullscreenBoard];
+  if (isAutoDashboard.value) return [];
+  return visibleBoards.value;
 });
 const filterDashboardTrafficReport = useDashboardTrafficBranches(
   computed(() => settings.value.trafficFilterByDashboardBranches),
@@ -799,9 +801,9 @@ const filterDashboardTrafficReport = useDashboardTrafficBranches(
   trafficReportByLineRef,
 );
 watch(
-  () => fullscreenPanelBoard.value && resolveBoardTrafficLineRef(fullscreenPanelBoard.value),
-  (lineRef) => {
-    if (lineRef && !trafficReportByLineRef.value.has(lineRef)) void refreshTrafficSummary();
+  fullscreenPanelBoard,
+  (board) => {
+    if (board) void refreshTrafficSummary();
   },
 );
 const fullscreenPanelDirections = computed<FullscreenPanelDirection[]>(() =>
@@ -888,7 +890,8 @@ function ensureBoardState(boardId: string): BoardState {
 }
 
 async function refreshBoard(boardId: string): Promise<void> {
-  if (!primApiKeyConfigured || !isPageVisible()) {
+  if (!primApiKeyConfigured || !isPageVisible() ||
+      (fullscreenPanelBoard.value && fullscreenPanelBoard.value.id !== boardId)) {
     return;
   }
 
@@ -901,10 +904,14 @@ async function refreshBoard(boardId: string): Promise<void> {
   const state = ensureBoardState(board.id);
 
   if (state.loading) {
+    const controller = boardRefreshControllers.get(boardId);
     await boardRefreshPromises.get(board.id);
+    if (controller?.signal.aborted) await refreshBoard(boardId);
     return;
   }
 
+  const controller = new AbortController();
+  boardRefreshControllers.set(board.id, controller);
   state.loading = true;
   state.error = undefined;
 
@@ -913,7 +920,7 @@ async function refreshBoard(boardId: string): Promise<void> {
       const version = Symbol(board.id);
       boardEnrichmentVersions.set(board.id, version);
       const publish = (result: BoardDeparturesResult, pending = false) => {
-        if (boardEnrichmentVersions.get(board.id) !== version) return;
+        if (controller.signal.aborted || boardEnrichmentVersions.get(board.id) !== version) return;
         const previous = new Map(state.departures.map((departure) => [createDepartureServiceIdentity(board, departure), departure]));
         const merge = (departure: Departure): Departure => {
           if (board.line.mode === "bus" || (!pending && departure.serviceTypeStatus !== "loading")) return departure;
@@ -935,14 +942,20 @@ async function refreshBoard(boardId: string): Promise<void> {
         }));
         state.updatedAt = new Date();
       };
-      const result = await fetchBoardDepartures(createBoardRequestForSettings(board), { onUpdate: (result) => publish(result, true) });
+      const result = await fetchBoardDepartures(createBoardRequestForSettings(board), {
+        signal: controller.signal,
+        onUpdate: (result) => publish(result, true),
+      });
+      if (controller.signal.aborted) return;
       publish(result, true);
       updateAlarms(reconcileBoardAlarms(board, result.departures, departureAlarms.value));
+      if (fullscreenPanelBoard.value && fullscreenPanelBoard.value.id !== board.id) return;
       // Service labels are optional: never hold back times or other boards.
       void enrichBoardDeparturesWithServiceTypes(board, result, (enriched) => publish(enriched)).then((enriched) => {
         if (boardEnrichmentVersions.get(board.id) === version) publish(enriched);
       }).catch(() => undefined);
     } catch (error) {
+      if (controller.signal.aborted) return;
       state.error = isNavitiaRateLimit(error)
         ? undefined
         : error instanceof Error
@@ -960,6 +973,7 @@ async function refreshBoard(boardId: string): Promise<void> {
   } finally {
     if (boardRefreshPromises.get(board.id) === refreshPromise) {
       boardRefreshPromises.delete(board.id);
+      boardRefreshControllers.delete(board.id);
     }
   }
 }
@@ -1012,8 +1026,11 @@ async function fetchCachedDepartureServiceType(
   let request = departureServiceTypeCache.get(cacheKey);
 
   if (!request) {
-    request = runPatternRequest((signal) => fetchLinePatternView(board, departure, directionGroup, signal))
-      .then(({ pattern }) => ({ serviceType: pattern.serviceType, serviceSection: pattern.serviceSection }))
+    request = runPatternRequest(async (signal) => {
+      if (fullscreenPanelBoard.value && fullscreenPanelBoard.value.id !== board.id) return;
+      const { pattern } = await fetchLinePatternView(board, departure, directionGroup, signal);
+      return { serviceType: pattern.serviceType, serviceSection: pattern.serviceSection };
+    })
       .catch(() => undefined);
     if (departureServiceTypeCache.size >= 256) {
       departureServiceTypeCache.delete(departureServiceTypeCache.keys().next().value!);
@@ -1045,7 +1062,6 @@ function createDepartureServiceTypeCacheKey(
 
 async function refreshAll(): Promise<void> {
   if (!primApiKeyConfigured || !isPageVisible() || isFullscreenPanelOpen.value || isAutoDashboard.value) {
-    refreshing.value = false;
     return;
   }
 
@@ -1053,19 +1069,23 @@ async function refreshAll(): Promise<void> {
     return;
   }
 
+  const generation = ++homeRefreshGeneration;
   refreshing.value = true;
 
   try {
-    await runWithConcurrency(visibleBoards.value, 3, (board) => refreshBoard(board.id));
+    await runWithConcurrency(visibleBoards.value, 3, async (board) => {
+      if (generation === homeRefreshGeneration) await refreshBoard(board.id);
+    });
+    if (generation !== homeRefreshGeneration || isAutoDashboard.value) return;
     void refreshTrafficSummary();
     lastRefresh.value = new Date();
   } finally {
-    refreshing.value = false;
+    if (generation === homeRefreshGeneration) refreshing.value = false;
   }
 }
 
 async function refreshTrafficSummary(): Promise<void> {
-  const requestId = ++trafficSummaryRequest;
+  trafficSummaryController?.abort();
   if (!primApiKeyConfigured || !isPageVisible()) {
     return;
   }
@@ -1073,25 +1093,29 @@ async function refreshTrafficSummary(): Promise<void> {
   const lineRefs = Array.from(new Set(dashboardTrafficBoards.value.map(resolveBoardTrafficLineRef)));
 
   if (lineRefs.length === 0) {
-    if (requestId === trafficSummaryRequest) trafficReports.value = [];
+    trafficReports.value = [];
     return;
   }
 
+  const controller = new AbortController();
+  trafficSummaryController = controller;
   try {
     const params = new URLSearchParams({
       lineRefs: lineRefs.join(","),
       locale: locale.value,
     });
-    const response = await fetch(toServerApiUrl(`/api/traffic?${params}`));
+    const response = await fetch(toServerApiUrl(`/api/traffic?${params}`), { signal: controller.signal });
 
     if (!response.ok) {
       throw new Error(t("app.errors.traffic"));
     }
 
     const payload = (await response.json()) as TrafficResponse;
-    if (requestId === trafficSummaryRequest) trafficReports.value = payload.lines;
+    if (!controller.signal.aborted) trafficReports.value = payload.lines;
   } catch {
-    if (requestId === trafficSummaryRequest) trafficReports.value = [];
+    if (!controller.signal.aborted) trafficReports.value = [];
+  } finally {
+    if (trafficSummaryController === controller) trafficSummaryController = undefined;
   }
 }
 
@@ -1130,10 +1154,15 @@ async function openFullscreenPanel(
     syncRoute?: boolean;
   } = {},
 ): Promise<void> {
-  stopRefreshTimer();
+  homeRefreshGeneration += 1;
+  refreshing.value = false;
+  trafficSummaryController?.abort();
   fullscreenPanelBoard.value = board;
+  for (const [boardId, controller] of boardRefreshControllers) {
+    if (boardId !== board.id) controller.abort();
+  }
   fullscreenPanelPanamDirectionId.value = undefined;
-  startFullscreenRefreshTimer();
+  startRefreshTimer();
 
   if (options.syncRoute !== false) {
     replaceRouteFullscreenPanel(board);
@@ -1205,6 +1234,10 @@ async function closeFullscreenPanel(
   fullscreenPanelRouteDesignOverride.value = undefined;
   fullscreenPanelEnteredNativeFullscreen.value = false;
 
+  if (options.resumeRefresh !== false) {
+    resumeHomeRefreshAfterFullscreenPanel();
+  }
+
   if (shouldExitFullscreen) {
     try {
       await document.exitFullscreen();
@@ -1212,20 +1245,18 @@ async function closeFullscreenPanel(
       // Browser fullscreen can already be gone after ESC or platform gestures.
     }
   }
-
-  if (options.resumeRefresh !== false) {
-    resumeHomeRefreshAfterFullscreenPanel();
-  }
 }
 
 function resumeHomeRefreshAfterFullscreenPanel(): void {
-  if (!primApiKeyConfigured || !isPageVisible()) {
+  if (!isPageVisible()) {
     return;
   }
 
   pageVisible.value = true;
   startRefreshTimer();
-  void refreshAll();
+  void refreshAll().then(async () => {
+    if (await initializeDashboard()) await refreshAll();
+  });
 }
 
 function updateFullscreenPanelDesign(payload: {
@@ -2499,24 +2530,14 @@ function isPageVisible(): boolean {
 function startRefreshTimer(): void {
   stopRefreshTimer();
 
-  if (isFullscreenPanelOpen.value || isAutoDashboard.value) {
+  if (!primApiKeyConfigured || !isPageVisible() ||
+      (!isFullscreenPanelOpen.value && isAutoDashboard.value)) {
     return;
   }
 
   refreshTimer = window.setInterval(() => {
-    void refreshAll();
-  }, REFRESH_INTERVAL_MS);
-}
-
-function startFullscreenRefreshTimer(): void {
-  stopRefreshTimer();
-
-  if (!fullscreenPanelBoard.value) {
-    return;
-  }
-
-  refreshTimer = window.setInterval(() => {
-    refreshFullscreenPanel();
+    if (isFullscreenPanelOpen.value) refreshFullscreenPanel();
+    else void refreshAll();
   }, REFRESH_INTERVAL_MS);
 }
 
@@ -2528,7 +2549,7 @@ function stopRefreshTimer(): void {
 }
 
 function refreshOnReturn(): void {
-  if (!primApiKeyConfigured || !isPageVisible()) {
+  if (!isPageVisible()) {
     return;
   }
 
@@ -2536,13 +2557,12 @@ function refreshOnReturn(): void {
   void synchronizeAlarmState();
 
   if (isFullscreenPanelOpen.value) {
-    startFullscreenRefreshTimer();
+    startRefreshTimer();
     refreshFullscreenPanel();
     return;
   }
 
-  startRefreshTimer();
-  void refreshAll();
+  resumeHomeRefreshAfterFullscreenPanel();
 }
 
 function handleVisibilityChange(): void {
@@ -2586,8 +2606,17 @@ function formatAlarmRemaining(alarm: DepartureAlarm, now: number): string {
   return restMinutes ? `${hours} h ${restMinutes}` : `${hours} h`;
 }
 
-async function migrateStoredCustomBoardDirections(): Promise<void> {
+async function initializeDashboard(): Promise<boolean> {
+  if (dashboardInitialized || isFullscreenPanelOpen.value || !isPageVisible()) return false;
+  dashboardInitialized = true;
+  void loadNetexCacheStatus();
+  void loadGtfsStatus();
+  return primApiKeyConfigured ? migrateStoredCustomBoardDirections() : false;
+}
+
+async function migrateStoredCustomBoardDirections(): Promise<boolean> {
   const migration = await migrateCustomBoardDirectionGroups(preferences, async (board) => {
+    if (isFullscreenPanelOpen.value) return undefined;
     const input = createDirectionDiscoveryInput(board);
 
     if (!input) {
@@ -2609,6 +2638,7 @@ async function migrateStoredCustomBoardDirections(): Promise<void> {
   if (migration.completed || migration.updatedBoardIds.length > 0) {
     saveActiveTransitPreferences();
   }
+  return migration.updatedBoardIds.length > 0;
 }
 
 function createDirectionDiscoveryInput(
@@ -2700,15 +2730,16 @@ onMounted(() => {
   desktopDragEnabled.value = desktopDragBreakpointQuery.matches;
   desktopDragBreakpointQuery.addEventListener("change", handleDesktopDragBreakpointChange);
   clockTimer = window.setInterval(() => {
-    nowTick.value = Date.now();
+    if (pageVisible.value && (!isFullscreenPanelOpen.value ||
+        fullscreenPanelDesign.value === "dense-list" || fullscreenPanelDesign.value === "double-stop")) {
+      nowTick.value = Date.now();
+    }
   }, 1000);
   void synchronizeAlarmState();
-  void loadNetexCacheStatus();
-  void loadGtfsStatus();
 
-  if (primApiKeyConfigured && pageVisible.value) {
-    startRefreshTimer();
-    void migrateStoredCustomBoardDirections().finally(() => {
+  startRefreshTimer();
+  if (!isFullscreenPanelOpen.value) {
+    void initializeDashboard().finally(() => {
       void refreshAll();
     });
   }
@@ -2716,6 +2747,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   frequencyController?.abort();
+  trafficSummaryController?.abort();
+  homeRefreshGeneration += 1;
+  for (const controller of boardRefreshControllers.values()) controller.abort();
   if (typeof document !== "undefined" && originalDocumentTitle !== undefined) {
     document.title = originalDocumentTitle;
     originalDocumentTitle = undefined;
@@ -2754,6 +2788,8 @@ onBeforeUnmount(() => {
     <div
       class="app-content"
       :class="{ 'app-content--locked': !primApiKeyConfigured }"
+      :style="{ visibility: isFullscreenPanelOpen ? 'hidden' : undefined }"
+      :inert="isFullscreenPanelOpen || undefined"
       :aria-hidden="!primApiKeyConfigured"
     >
       <section class="topbar" :aria-label="t('app.title')">
@@ -2890,7 +2926,7 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <WeatherExperience @open-weather="openWeatherModal" />
+      <WeatherExperience :paused="isFullscreenPanelOpen" @open-weather="openWeatherModal" />
       <WeatherForecastModal
         v-if="weatherModalOpen"
         :open="weatherModalOpen"
@@ -3009,7 +3045,7 @@ onBeforeUnmount(() => {
             </section>
 
             <AutoDashboard
-              v-if="isAutoDashboard"
+              v-if="isAutoDashboard && !isFullscreenPanelOpen"
               :display-mode="preferences.boardDisplayMode"
               :closed-summary-mode="preferences.closedDirectionSummaryMode"
               :terminal-directions-only="preferences.terminalDirectionsOnly"
@@ -3021,7 +3057,7 @@ onBeforeUnmount(() => {
               @back="selectTransitPlace(activePlaceId)"
               @show-pattern="openPatternModal"
             />
-            <template v-else>
+            <template v-else-if="!isAutoDashboard">
             <EmptyStationsState
               v-if="visibleBoards.length === 0"
               :place-label="activePlaceLabel"

@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useAppSettings, type WeatherTestMode } from "../app-settings";
 import { advanceWeatherAlert } from "./alertTiming";
 import { useI18n } from "../../i18n";
@@ -12,7 +12,7 @@ import type {
   WeatherSettingsLocation,
 } from "./types";
 
-export function useWeatherExperience() {
+export function useWeatherExperience(isPaused: () => boolean) {
   const { settings } = useAppSettings();
   const { t } = useI18n();
   const weather = ref<WeatherResponse>();
@@ -46,7 +46,7 @@ export function useWeatherExperience() {
       t("settings.options.weatherLocation.custom"),
     ),
   );
-  const enabled = computed(() => settings.value.weatherMode !== "disabled");
+  const enabled = computed(() => !isPaused() && settings.value.weatherMode !== "disabled");
   const testModeEnabled = computed(
     () => settings.value.weatherTestMode !== "off",
   );
@@ -56,13 +56,26 @@ export function useWeatherExperience() {
       : "",
   );
 
-  onMounted(() => {
+  function syncClock(): void {
+    if (clockTimer !== undefined) clearInterval(clockTimer);
+    clockTimer = undefined;
+    if (!enabled.value) return;
+    clock.value = Date.now();
     clockTimer = setInterval(() => {
       clock.value = Date.now();
     }, 1000);
-    if (enabled.value) {
-      void loadWeather();
-    }
+  }
+
+  onMounted(() => {
+    watch(enabled, syncClock, { immediate: true });
+    // Let the dashboard resolve a direct fullscreen URL before loading weather.
+    void nextTick(() => {
+      if (enabled.value && !weather.value && !loading.value) void loadWeather();
+    });
+  });
+
+  watch(isPaused, (paused) => {
+    if (!paused && enabled.value && !weather.value && !loading.value) void loadWeather();
   });
 
   watch(

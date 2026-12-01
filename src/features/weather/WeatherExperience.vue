@@ -18,6 +18,8 @@ import { useI18n } from "../../i18n";
 import { useWeatherExperience } from "./useWeatherExperience";
 import type { WeatherAlert, WeatherConditionKind } from "./types";
 
+const props = defineProps<{ paused?: boolean }>();
+
 const {
   settings,
   weather,
@@ -26,7 +28,7 @@ const {
   alertKey,
   dismissedAlertKey,
   dismissAlert,
-} = useWeatherExperience();
+} = useWeatherExperience(() => props.paused === true);
 const { d, t } = useI18n();
 const emit = defineEmits<{
   "open-weather": [];
