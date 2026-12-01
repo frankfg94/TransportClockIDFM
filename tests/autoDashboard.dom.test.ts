@@ -150,18 +150,39 @@ describe("AUTO dashboard", () => {
     expect(board.props("collapsedDirectionIds")).toEqual(["back"]);
   });
 
-  it("shows a nearby tram even when faster bus cards could fill the dashboard", async () => {
+  it("tries the next stop on a tram line before faster bus cards can fill the dashboard", async () => {
+    const tram = entry("T6", position(80).latitude, "TRAM");
+    tram.memberStations.unshift({
+      ...tram.memberStations[0]!, id: "unresolved", name: "Unresolved stop", lat: position(40).latitude,
+    });
     stations.value = [
       ...Array.from({ length: 15 }, (_, index) => entry(`bus-${index}`, position(10 + index).latitude)),
-      entry("T6", position(80).latitude, "TRAM"),
+      tram,
     ];
+    const lookup = mocks.stations.getMockImplementation()!;
+    mocks.stations.mockImplementation(async (line) =>
+      (await lookup(line)).filter((stop: { label: string }) => stop.label !== "Unresolved stop"));
     mocks.routes.mockImplementation(async (_origin, destinations) =>
-      destinations.map(({ id }: { id: string }) => route(id, id === "T6" ? 120 : 60)));
+      destinations.map(({ id }: { id: string }) => route(id, id === "T6" ? 120 : id === "unresolved" ? 90 : 60)));
     const mounted = dashboard();
     await vi.advanceTimersByTimeAsync(0);
     await settle();
     expect(titles(mounted)).toHaveLength(12);
     expect(titles(mounted)).toContain("T6");
+  });
+
+  it("limits departures to three concurrent cards even during progressive publication", async () => {
+    stations.value = Array.from({ length: 6 }, (_, index) => entry(`bus-${index}`, position(20 + index).latitude));
+    const pending = deferred<{ departures: []; directionGroups: [] }>();
+    mocks.departures.mockReturnValue(pending.promise);
+    const mounted = dashboard();
+    await vi.advanceTimersByTimeAsync(0);
+    await settle();
+    expect(titles(mounted)).toHaveLength(6);
+    expect(mocks.departures).toHaveBeenCalledTimes(3);
+    pending.resolve({ departures: [], directionGroups: [] });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(mocks.departures).toHaveBeenCalledTimes(6);
   });
 
   it("starts as soon as a recent accurate fix is available and uses official references", async () => {

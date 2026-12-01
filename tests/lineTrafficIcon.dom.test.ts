@@ -33,7 +33,7 @@ describe("LineTrafficIcon", () => {
 
     const frame = wrapper.get(".line-traffic-icon__frame rect");
     expect(frame.attributes("pathLength")).toBe("100");
-    expect(frame.attributes("stroke-dasharray")).toBe("102 100");
+    expect(frame.attributes("stroke-dasharray")).toBe("130 100");
 
     await wrapper.setProps({ ready: true });
 

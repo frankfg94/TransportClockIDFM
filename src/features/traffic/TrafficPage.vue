@@ -32,10 +32,8 @@ import {
   getUpcomingTrafficDisruptions,
   type TrafficTimingTab,
 } from "./trafficTiming";
-import {
-  getTrafficAlertPresentation,
-  type TrafficAlertPresentation,
-} from "./trafficPresentation";
+import { getLineTrafficPresentation } from "./lineTrafficPresentation";
+import type { TrafficAlertPresentation } from "./trafficPresentation";
 import type { LineSearchOption, TransitBoardConfig, TransitFamily } from "../../types/transit";
 import type { TransitMode } from "../../types/transit";
 import type {
@@ -51,8 +49,6 @@ import {
   isNavitiaRateLimit,
   navitiaRetryAt,
 } from "../../services/navitiaRateLimit";
-
-type TrafficLineSymbol = TrafficAlertPresentation["symbol"] | "roadwork" | "";
 
 const activeBoards = ref<TransitBoardConfig[]>([]);
 const activeLines = computed(() => groupActiveTrafficLines(activeBoards.value));
@@ -772,44 +768,11 @@ function getLineStatusLabel(report: TrafficLineReport): string {
 }
 
 function getLineDisplayStatus(report: TrafficLineReport): TrafficLineStatus {
-  return hasOnlyUpcomingDisruptions(report) ? "normal" : report.status;
-}
-
-function getLineStatusSymbol(report: TrafficLineReport): TrafficLineSymbol {
-  const currentAlert = getCurrentTrafficAlert(report);
-
-  if (currentAlert) {
-    return currentAlert.symbol;
-  }
-
-  if (hasOnlyUpcomingDisruptions(report)) {
-    return "roadwork";
-  }
-
-  const status = report.status;
-
-  if (status === "disrupted" || status === "error") {
-    return "x";
-  }
-
-  if (status === "planned" || status === "information") {
-    return "!";
-  }
-
-  return "";
+  return getLineTrafficPresentation(report).status;
 }
 
 function hasOnlyUpcomingDisruptions(report: TrafficLineReport): boolean {
-  return (
-    getCurrentDisruptions(report).length === 0 &&
-    getUpcomingDisruptions(report).length > 0
-  );
-}
-
-function getCurrentTrafficAlert(
-  report: TrafficLineReport,
-): TrafficAlertPresentation | undefined {
-  return getTrafficAlertPresentation(getCurrentDisruptions(report));
+  return getLineTrafficPresentation(report).symbol === "roadwork";
 }
 
 function getLineToneClass(
@@ -824,7 +787,7 @@ function getLineToneClass(
 function getLineTone(
   report: TrafficLineReport,
 ): TrafficAlertPresentation["tone"] | undefined {
-  return getCurrentTrafficAlert(report)?.tone;
+  return getLineTrafficPresentation(report).tone;
 }
 </script>
 
@@ -951,9 +914,7 @@ function getLineTone(
                     :animation-order="groupIndex * 3 + lineIndex"
                     :line="line.line"
                     :ready="trafficPolishReady"
-                    :status="getLineDisplayStatus(getLineReport(line))"
-                    :symbol="getLineStatusSymbol(getLineReport(line))"
-                    :tone="getLineTone(getLineReport(line))"
+                    v-bind="getLineTrafficPresentation(getLineReport(line))"
                   />
                 </button>
               </TransitionGroup>
